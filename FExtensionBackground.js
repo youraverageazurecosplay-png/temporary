@@ -131,7 +131,7 @@ new FExtensionBackground();
 
 // ---- Mod menu window -------------------------------------------------------
 // Opens (or focuses) the standalone mod menu window. Triggered by the game page
-// (Insert key) or the extension shortcut declared in manifest.json.
+// (Tab key) or the extension shortcut declared in manifest.json.
 (function () {
     var WIN_KEY = 'iceDodoMod.menuWindowId';
     function openMenu() {

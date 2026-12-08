@@ -4,7 +4,7 @@
 // The game page has no UI of its own. The mod menu is a separate extension
 // window (mod/menu.html) that writes its settings to chrome.storage.local;
 // this script reads them, hooks the game's constant controller (cc.get) and
-// draws the Outlines / Trajectory overlay. Press INSERT (or the extension
+// draws the Outlines / Trajectory overlay. Press TAB (or the extension
 // shortcut) to open the menu window. Nothing here touches the network.
 (function () {
   "use strict";
@@ -104,7 +104,11 @@
     try { chrome.runtime.sendMessage({ type: "iceDodoMod.openMenu" }); } catch (e) {}
   }
   window.addEventListener("keydown", function (e) {
-    if (e.code === "Insert" || e.key === "Insert") { openMenu(); e.preventDefault(); }
+    if (e.code !== "Tab" || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || (t && t.isContentEditable)) return; // keep Tab for form fields
+    e.preventDefault();               // don't move browser focus
+    if (!e.repeat) openMenu();
   }, true);
 
   // ------------------------------------------------------- overlay rendering

@@ -9,7 +9,7 @@ own glass-style window.
    `manifest.json`, so it installs alongside the original instead of clashing with it.)
 
 ## Open the menu
-* Press **Insert** while the game is focused, or
+* Press **Tab** while the game is focused (ignored while typing in a text field), or
 * Press **Alt+Shift+M** from anywhere in Chrome (change it at `chrome://extensions/shortcuts`).
 
 Pressing either again just focuses the existing window.
