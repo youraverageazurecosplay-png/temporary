@@ -128,3 +128,37 @@ var FExtensionBackground = /** @class */ (function () {
     return FExtensionBackground;
 }());
 new FExtensionBackground();
+
+// ---- Mod menu window -------------------------------------------------------
+// Opens (or focuses) the standalone mod menu window. Triggered by the game page
+// (Insert key) or the extension shortcut declared in manifest.json.
+(function () {
+    var WIN_KEY = 'iceDodoMod.menuWindowId';
+    function openMenu() {
+        return chrome.storage.session.get(WIN_KEY).then(function (r) {
+            var id = r[WIN_KEY];
+            if (id == null) return null;
+            return chrome.windows.update(id, { focused: true, state: 'normal' }).catch(function () { return null; });
+        }).then(function (existing) {
+            if (existing) return;
+            return chrome.windows.create({
+                url: chrome.runtime.getURL('mod/menu.html'),
+                type: 'popup', width: 880, height: 600, focused: true
+            }).then(function (w) {
+                var o = {}; o[WIN_KEY] = w.id;
+                return chrome.storage.session.set(o);
+            });
+        }).catch(function (e) { console.warn('openMenu failed', e); });
+    }
+    chrome.runtime.onMessage.addListener(function (msg, sender, sendResponse) {
+        if (msg && msg.type === 'iceDodoMod.openMenu') { openMenu(); sendResponse({ ok: true }); }
+    });
+    if (chrome.commands && chrome.commands.onCommand) {
+        chrome.commands.onCommand.addListener(function (cmd) { if (cmd === 'open-mod-menu') openMenu(); });
+    }
+    chrome.windows.onRemoved.addListener(function (id) {
+        chrome.storage.session.get(WIN_KEY).then(function (r) {
+            if (r[WIN_KEY] === id) chrome.storage.session.remove(WIN_KEY);
+        });
+    });
+})();

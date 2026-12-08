@@ -6,6 +6,12 @@
    "background": {
       "service_worker": "FExtensionBackground.js"
    },
+   "commands": {
+      "open-mod-menu": {
+         "description": "Open the Ice Dodo mod menu",
+         "suggested_key": { "default": "Alt+Shift+M" }
+      }
+   },
    "default_locale": "en",
    "description": "__MSG_extDescription__",
    "externally_connectable": {

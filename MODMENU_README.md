@@ -1,31 +1,46 @@
 # Ice Dodo - Mod Menu build
 
-Same Chrome extension as the original, plus `scripts/modmenu.js` (loaded from `index.html`).
+Same Chrome extension as the original. The game page is untouched/plain; the mod menu is its
+own glass-style window.
 
 ## Install
-1. Unzip, open `chrome://extensions`, enable **Developer mode**.
+1. Open `chrome://extensions`, enable **Developer mode**.
 2. **Load unpacked** and pick this folder. (The store `key`/`update_url` were removed from
    `manifest.json`, so it installs alongside the original instead of clashing with it.)
 
-## Use
-Open the game, press **Insert** (or click the small **MOD** tab). Drag the header to move the panel.
+## Open the menu
+* Press **Insert** while the game is focused, or
+* Press **Alt+Shift+M** from anywhere in Chrome (change it at `chrome://extensions/shortcuts`).
 
-| Option          | What it does |
-|-----------------|--------------|
-| Speed           | Forward speed multiplier (0.25x-4x) |
-| Steering        | Turn-rate multiplier |
-| Jump height     | Jump strength multiplier (0.25x-5x) |
-| Jump distance   | Forward push of a jump (0.25x-5x) |
-| Gravity         | Gravity multiplier (0.1x-2x) |
-| Outlines        | Wireframe boxes round every object in range. Gold = finish, orange = cones, green = jump pads, purple = drift pads, blue = everything else. |
-| Outline range   | How far away outlines are drawn |
-| Trajectory      | Predicted arc + landing ring. Yellow = "if you jump now", pink = current flight |
-| Fullbright      | Brighter lighting |
+Pressing either again just focuses the existing window.
 
-Settings are remembered. Multipliers apply on top of whatever each map sets, so they survive map changes.
+## Using it (Meteor Client style)
+Three columns - **Movement**, **Jumping**, **Render**.
+* **Click** a module to toggle it.
+* **Right-click** it (or press the `>` arrow) to open its settings.
+* Click a column header to collapse it. Use the search box to filter. **Disable all** turns everything off.
+* The bottom-left dot is green while a game tab is open and connected.
+
+| Module      | What it does | Setting |
+|-------------|--------------|---------|
+| Speed       | Run faster | Multiplier |
+| Steering    | Turn sharper/gentler | Multiplier |
+| Jump Boost  | Jump higher | Height |
+| Long Jump   | More distance per jump | Distance |
+| Low Gravity | Fall slower | Gravity |
+| Outlines    | Wireframe boxes round objects (gold = finish, orange = cones, green = jump pads, purple = drift pads, blue = rest) | Range |
+| Trajectory  | Predicted arc + landing ring (yellow = "if you jump now", pink = current flight) | - |
+| Fullbright  | Brighter lighting | - |
+
+Settings persist. Multipliers apply on top of whatever each map sets, so they survive map changes.
+
+## Files
+* `scripts/modmenu.js` - game-side engine (reads settings, hooks the game, draws overlays)
+* `mod/menu.html|css|js` - the menu window
+* `FExtensionBackground.js` - small addition that opens/focuses the menu window
 
 ## Notes
 * Jumping only works in this game while touching a jump pad (and score >= 10), so the jump
-  sliders only matter on maps that have them.
-* Client-side only; it makes no network calls. Using it on public leaderboards or in
-  multiplayer rooms is cheating and could get an account banned - best kept for single-player play.
+  modules only matter on maps that have them.
+* Client-side only; no network calls. Using it on public leaderboards or in multiplayer rooms
+  is cheating and could get an account banned - best kept for single-player play.

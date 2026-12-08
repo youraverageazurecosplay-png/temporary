@@ -1,38 +1,59 @@
 /* eslint-disable */
-// Ice Dodo - Mod Menu
-// Toggle the menu with the INSERT key (or click the small "MOD" tab).
+// Ice Dodo - Mod Menu (game-side engine)
 //
-// Everything here is client-side only: it wraps the game's own constant
-// controller (cc.get) and draws on a transparent overlay canvas. It never
-// touches the network.
+// The game page has no UI of its own. The mod menu is a separate extension
+// window (mod/menu.html) that writes its settings to chrome.storage.local;
+// this script reads them, hooks the game's constant controller (cc.get) and
+// draws the Outlines / Trajectory overlay. Press INSERT (or the extension
+// shortcut) to open the menu window. Nothing here touches the network.
 (function () {
   "use strict";
   if (window.__modMenuLoaded) return;
   window.__modMenuLoaded = true;
 
   // ---------------------------------------------------------------- settings
-  var DEFAULTS = {
-    speed: 1,        // multiplier on cc "speed"
-    jumpHeight: 1,   // multiplier on cc "jumpHeight"
-    jumpSpeed: 1,    // multiplier on cc "jumpSpeed" (jump distance)
-    gravity: 1,      // multiplier on gravity.y
-    steer: 1,        // multiplier on cc "steer"
-    fullbright: false,
-    outlines: false,
-    outlineRange: 150,
-    trajectory: false
+  // Effective values the rest of this file reads. They are derived from the
+  // module config the menu window saves (see applyConfig).
+  var CONFIG_KEY = "iceDodoMod.config";
+  var BEAT_KEY = "iceDodoMod.heartbeat";
+  var S = {
+    speed: 1, steer: 1, jumpHeight: 1, jumpSpeed: 1, gravity: 1,
+    fullbright: false, outlines: false, outlineRange: 150, trajectory: false
   };
-  var STORE_KEY = "iceDodoModMenu.v1";
-  var S = Object.assign({}, DEFAULTS);
-  try {
-    var saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
-    if (saved && typeof saved === "object") {
-      Object.keys(DEFAULTS).forEach(function (k) {
-        if (typeof saved[k] === typeof DEFAULTS[k]) S[k] = saved[k];
-      });
+
+  function applyConfig(cfg) {
+    cfg = cfg || {};
+    function mod(id) { return cfg[id] || {}; }
+    function mul(id, def) {
+      var m = mod(id);
+      if (!m.on) return 1;
+      return typeof m.value === "number" && isFinite(m.value) ? m.value : def;
     }
-  } catch (e) {}
-  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); } catch (e) {} }
+    S.speed = mul("speed", 1.5);
+    S.steer = mul("steer", 1.5);
+    S.jumpHeight = mul("jumpBoost", 1.5);
+    S.jumpSpeed = mul("longJump", 1.5);
+    S.gravity = mul("lowGravity", 0.6);
+    S.fullbright = !!mod("fullbright").on;
+    S.outlines = !!mod("outlines").on;
+    S.outlineRange = typeof mod("outlines").range === "number" ? mod("outlines").range : 150;
+    S.trajectory = !!mod("trajectory").on;
+    applyToGame();
+  }
+
+  var store = (window.chrome && chrome.storage && chrome.storage.local) || null;
+  if (store) {
+    store.get(CONFIG_KEY, function (r) { applyConfig(r && r[CONFIG_KEY]); });
+    chrome.storage.onChanged.addListener(function (changes, area) {
+      if (area === "local" && changes[CONFIG_KEY]) applyConfig(changes[CONFIG_KEY].newValue);
+    });
+    // Let the menu window show whether a game is running.
+    setInterval(function () {
+      var o = {};
+      o[BEAT_KEY] = { t: Date.now(), map: window.currentMapId || "", ready: !!(window.scene && window.player) };
+      try { store.set(o); } catch (e) {}
+    }, 2000);
+  }
 
   // ------------------------------------------- hook the game's constant table
   // The game reads every tunable through cc.get(key, mapValue). Wrapping it
@@ -73,151 +94,17 @@
     } catch (e) { console.warn("[modmenu] refresh failed", e); }
   }
 
-  // --------------------------------------------------------------------- UI
-  var css = [
-    "#imm-root{position:fixed;top:12px;left:12px;z-index:2147483600;font:12px/1.35 system-ui,Segoe UI,Arial,sans-serif;color:#e8eefc;user-select:none}",
-    "#imm-tab{position:fixed;top:12px;left:12px;z-index:2147483600;padding:4px 9px;border-radius:6px;background:rgba(15,20,35,.85);color:#7fd4ff;font:700 11px system-ui,Arial,sans-serif;letter-spacing:.08em;cursor:pointer;border:1px solid rgba(127,212,255,.35)}",
-    "#imm-panel{width:250px;background:rgba(12,16,30,.92);border:1px solid rgba(127,212,255,.35);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.45);overflow:hidden;backdrop-filter:blur(6px)}",
-    "#imm-head{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;background:linear-gradient(90deg,#1b2b4d,#143a52);cursor:move;font-weight:700;letter-spacing:.06em}",
-    "#imm-head small{font-weight:400;opacity:.65;letter-spacing:0}",
-    "#imm-close{cursor:pointer;opacity:.8;padding:0 4px;font-size:15px}",
-    "#imm-body{padding:8px 10px 10px}",
-    "#imm-body h4{margin:10px 0 4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#7fd4ff;opacity:.85}",
-    "#imm-body h4:first-child{margin-top:2px}",
-    ".imm-row{display:flex;align-items:center;justify-content:space-between;margin:5px 0}",
-    ".imm-row label{flex:1}",
-    ".imm-val{width:44px;text-align:right;color:#9fe3b5;font-variant-numeric:tabular-nums}",
-    ".imm-slider{width:100%;margin:0 0 4px;accent-color:#4cc2ff}",
-    ".imm-switch{position:relative;width:34px;height:18px;border-radius:9px;background:#39425c;cursor:pointer;transition:background .15s;flex:none}",
-    ".imm-switch::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}",
-    ".imm-switch.on{background:#2fb26b}",
-    ".imm-switch.on::after{left:18px}",
-    "#imm-reset{margin-top:10px;width:100%;padding:6px;border:0;border-radius:6px;background:#2a3454;color:#e8eefc;cursor:pointer;font:inherit}",
-    "#imm-reset:hover{background:#364170}",
-    "#imm-hint{margin-top:6px;text-align:center;opacity:.5;font-size:10px}",
-    "#imm-overlay{position:fixed;left:0;top:0;pointer-events:none;z-index:2147483000}"
-  ].join("\n");
-
-  var els = {};      // key -> {slider,val} | {sw}
-  var panel, tab, root;
-
-  function el(tag, attrs, kids) {
+  // ---------------------------------------------------- open the menu window
+  function el(tag, attrs) {
     var n = document.createElement(tag);
-    if (attrs) Object.keys(attrs).forEach(function (k) {
-      if (k === "text") n.textContent = attrs[k]; else n.setAttribute(k, attrs[k]);
-    });
-    (kids || []).forEach(function (c) { n.appendChild(c); });
+    if (attrs) Object.keys(attrs).forEach(function (k) { n.setAttribute(k, attrs[k]); });
     return n;
   }
-  function fmt(k, v) {
-    return k === "outlineRange" ? String(Math.round(v)) : v.toFixed(2) + "x";
+  function openMenu() {
+    try { chrome.runtime.sendMessage({ type: "iceDodoMod.openMenu" }); } catch (e) {}
   }
-  function slider(key, label, min, max, step) {
-    var val = el("span", { class: "imm-val", text: fmt(key, S[key]) });
-    var input = el("input", { type: "range", class: "imm-slider", min: min, max: max, step: step });
-    input.value = S[key];
-    input.addEventListener("input", function () {
-      S[key] = parseFloat(input.value);
-      val.textContent = fmt(key, S[key]);
-      save(); applyToGame();
-    });
-    // Don't let a focused slider eat the game's arrow-key controls.
-    input.addEventListener("change", function () { input.blur(); });
-    els[key] = { slider: input, val: val };
-    return el("div", null, [el("div", { class: "imm-row" }, [el("label", { text: label }), val]), input]);
-  }
-  function toggle(key, label, onChange) {
-    var sw = el("div", { class: "imm-switch" + (S[key] ? " on" : ""), role: "switch", tabindex: "-1" });
-    sw.addEventListener("click", function () {
-      S[key] = !S[key];
-      sw.classList.toggle("on", S[key]);
-      save(); applyToGame();
-      if (onChange) onChange();
-    });
-    els[key] = { sw: sw };
-    return el("div", { class: "imm-row" }, [el("label", { text: label }), sw]);
-  }
-
-  function buildMenu() {
-    var style = el("style", { text: css });
-    document.head.appendChild(style);
-
-    tab = el("div", { id: "imm-tab", text: "MOD" });
-    tab.addEventListener("click", function () { setOpen(true); });
-
-    var close = el("span", { id: "imm-close", text: "×" });
-    close.addEventListener("click", function () { setOpen(false); });
-    var head = el("div", { id: "imm-head" }, [
-      el("span", { text: "MOD MENU " }, [el("small", { text: " [Insert]" })]),
-      close
-    ]);
-
-    var reset = el("button", { id: "imm-reset", text: "Reset all" });
-    reset.addEventListener("click", function () {
-      Object.assign(S, DEFAULTS);
-      Object.keys(els).forEach(function (k) {
-        var e = els[k];
-        if (e.slider) { e.slider.value = S[k]; e.val.textContent = fmt(k, S[k]); }
-        if (e.sw) e.sw.classList.toggle("on", !!S[k]);
-      });
-      save(); applyToGame();
-    });
-
-    var body = el("div", { id: "imm-body" }, [
-      el("h4", { text: "Movement" }),
-      slider("speed", "Speed", 0.25, 4, 0.05),
-      slider("steer", "Steering", 0.25, 3, 0.05),
-      el("h4", { text: "Jumping" }),
-      slider("jumpHeight", "Jump height", 0.25, 5, 0.05),
-      slider("jumpSpeed", "Jump distance", 0.25, 5, 0.05),
-      slider("gravity", "Gravity", 0.1, 2, 0.05),
-      el("h4", { text: "Visuals" }),
-      toggle("outlines", "Outlines"),
-      slider("outlineRange", "Outline range", 30, 400, 5),
-      toggle("trajectory", "Trajectory"),
-      toggle("fullbright", "Fullbright"),
-      reset,
-      el("div", { id: "imm-hint", text: "Client-side only. Drag the header to move." })
-    ]);
-
-    panel = el("div", { id: "imm-panel" }, [head, body]);
-    root = el("div", { id: "imm-root" }, [panel]);
-    root.style.display = "none";
-
-    // drag by header
-    var drag = null;
-    head.addEventListener("mousedown", function (e) {
-      if (e.target === close) return;
-      var r = root.getBoundingClientRect();
-      drag = { dx: e.clientX - r.left, dy: e.clientY - r.top };
-      e.preventDefault();
-    });
-    window.addEventListener("mousemove", function (e) {
-      if (!drag) return;
-      root.style.left = Math.max(0, Math.min(window.innerWidth - 60, e.clientX - drag.dx)) + "px";
-      root.style.top = Math.max(0, Math.min(window.innerHeight - 30, e.clientY - drag.dy)) + "px";
-    });
-    window.addEventListener("mouseup", function () { drag = null; });
-
-    document.body.appendChild(tab);
-    document.body.appendChild(root);
-  }
-
-  var open = false;
-  function setOpen(v) {
-    open = v;
-    root.style.display = open ? "block" : "none";
-    tab.style.display = open ? "none" : "block";
-    // keep the tab where the panel was
-    if (!open) { tab.style.left = root.style.left || "12px"; tab.style.top = root.style.top || "12px"; }
-    else { root.style.left = tab.style.left || "12px"; root.style.top = tab.style.top || "12px"; }
-  }
-
   window.addEventListener("keydown", function (e) {
-    if (e.key === "Insert" || e.code === "Insert") {
-      if (root) setOpen(!open);
-      e.preventDefault();
-    }
+    if (e.code === "Insert" || e.key === "Insert") { openMenu(); e.preventDefault(); }
   }, true);
 
   // ------------------------------------------------------- overlay rendering
@@ -478,7 +365,6 @@
 
   // --------------------------------------------------------------- bootstrap
   function init() {
-    buildMenu();
     installHook();
     requestAnimationFrame(frame);
     // The map scripts reset constants when a map loads; re-assert the multipliers shortly after.
