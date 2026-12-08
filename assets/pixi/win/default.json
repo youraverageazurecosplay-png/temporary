@@ -1,0 +1,46 @@
+{
+    "frames": {
+        "default0.png": {
+            "frame": { "x": 0, "y": 0, "w": 35, "h": 35 },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": { "x": 0, "y": 0, "w": 35, "h": 35 },
+            "sourceSize": { "w": 35, "h": 35 }
+        },
+        "default1.png": {
+            "frame": { "x": 35, "y": 0, "w": 35, "h": 35 },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": { "x": 0, "y": 0, "w": 35, "h": 35 },
+            "sourceSize": { "w": 35, "h": 35 }
+        },
+        "default2.png": {
+            "frame": { "x": 0, "y": 35, "w": 35, "h": 35 },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": { "x": 0, "y": 0, "w": 35, "h": 35 },
+            "sourceSize": { "w": 35, "h": 35 }
+        },
+        "default3.png": {
+            "frame": { "x": 35, "y": 35, "w": 35, "h": 35 },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": { "x": 0, "y": 0, "w": 35, "h": 35 },
+            "sourceSize": { "w": 35, "h": 35 }
+        },
+        "default4.png": {
+            "frame": { "x": 0, "y": 70, "w": 35, "h": 35 },
+            "rotated": false,
+            "trimmed": false,
+            "spriteSourceSize": { "x": 0, "y": 0, "w": 35, "h": 35 },
+            "sourceSize": { "w": 35, "h": 35 }
+        }
+    },
+    "meta": {
+        "app": "https://github.com/piskelapp/piskel/",
+        "version": "1.0",
+        "image": "default.png",
+        "format": "RGBA8888",
+        "size": { "w": 70, "h": 105 }
+    }
+}

@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="grammarly" content="false">
+  <link rel="icon" href="/assets/icons/icon128.png">
+
+  <!-- Font (extension starts with ./assets, web starts with /assets, notice the dot) -->
+  <style>
+    @font-face {
+      font-family: 'pixeled';
+      src: url('/assets/fonts/pixeled.ttf') format('truetype');
+    }
+  </style>
+  <script type="module" crossorigin="" src="/classic/app-0OFLChgd.js"></script>
+  <link rel="stylesheet" crossorigin="" href="/classic/app-BHpkXKXJ.css">
+  <title>Ice Dodo - Free Online 3D Parkour Game at IceDodo.io</title>
+  <script type="text/javascript" src="/libraries/cannon.js?v=0.282"></script>
+  <script type="text/javascript" src="/scripts/alias.js?v=0.282"></script>
+  <script type="text/javascript" src="/scripts/const_controller.js?v=0.282"></script>
+  <script type="text/javascript" src="/scripts/start.js?v=0.282"></script>
+  <meta name="description" content="Play Ice Dodo on icedodo.io, the best 3D platformer website. Race against time, compete with friends, and challenge yourself with unique parkour maps. No download required - play directly in your browser!">
+</head>
+
+<body>
+  <div id="app" data-server-rendered="true">
+    <main class="main" style="width:320px !important;" data-v-6506d200="">
+      <div class="popupContainer" id="curtain" data-v-6506d200="">
+        <h1 class="textLarge" data-v-6506d200="">Ice Dodo</h1><img src="/assets/gifs/loading.gif" class="loadingSpinner" data-v-6506d200="" data-v-20d3b8dd="">
+        <p class="textSmall colorBrighter" data-v-6506d200="">0.282 Extension 2026-10-24</p>
+      </div><!---->
+      <div class="pageContainer" data-v-6506d200="">
+        <main class="bootMain" data-v-6506d200="" data-v-5b13b777="">
+          <div data-v-5b13b777="">
+            <h1 class="textLarge" data-v-5b13b777="">Ice Dodo</h1><img src="/assets/gifs/loading.gif" class="loadingSpinner" data-v-5b13b777="" data-v-20d3b8dd="">
+            <p class="textSmall colorBrighter" data-v-5b13b777="">Bringing user data ...</p>
+          </div>
+        </main>
+      </div>
+      <div class="pageContainer" data-v-6506d200="">
+        <main id="gameMain" data-v-6506d200="" data-v-55be2535=""><canvas id="pixiCanvas" data-v-55be2535=""></canvas><canvas id="babylonCanvas" data-v-55be2535=""></canvas>
+          <div id="overlay" data-v-55be2535=""><img id="hudMenuButton" class="hudTopLeft" src="/assets/svgs/arrow-left.svg" data-v-55be2535="">
+            <div id="hudTime" class="textLarge" data-v-55be2535="">0.00s</div>
+            <div id="hudPreviousWorldRecordAndPersonalBest" class="textSmall" data-v-55be2535="">WR 0.00s PB 0.00s</div><img id="hudReplaySvg" data-v-55be2535="">
+            <div id="hudWillSaveReplay" class="textSmall" data-v-55be2535="">??</div><img id="hudPauseButton" class="hudTopLeft" data-v-55be2535="">
+            <div id="hudPauseContainerWrapper" data-v-55be2535="">
+              <div id="hudPauseContainer" data-v-55be2535="">
+                <h1 id="hudPauseText" data-v-55be2535="">Paused</h1>
+                <div data-v-55be2535="">
+                  <div class="buttonSmall" id="hudPauseCaptureScreenshotButton" data-v-55be2535="">Capture Screenshot</div>
+                  <div class="buttonSmall" id="hudPauseCaptureThumbnailButton" data-v-55be2535="">Capture Thumbnail</div>
+                  <div class="buttonSmall" id="hudPauseCaptureHighResolutionButton" data-v-55be2535="">Capture High Res</div>
+                </div>
+              </div>
+            </div><img id="hudToggleSound" class="hudTopRight" data-v-55be2535=""><img id="hudFullScreen" class="hudTopRight" src="/assets/svgs/fullscreen.svg" data-v-55be2535="">
+            <div id="hudFps" class="textSmall" data-v-55be2535="">?? FPS</div>
+            <div id="hudFpsFixButton" class="buttonSmall" data-v-55be2535="">Fix FPS</div>
+            <div id="hudSpectatorHelpContainer" class="textArial" data-v-55be2535=""> Spectator controls: <span id="hudSpectatorHelpHide" class="clickableText" data-v-55be2535="">[Hide hint]</span><br data-v-55be2535=""> WASD, Space, Shift, Mouse Drag, P </div>
+            <div id="hudMessage" data-v-55be2535="">??</div>
+            <div id="hudControlChangeContainer" data-v-55be2535=""><img src="/assets/hud/jump_enabled.png" class="hudControlChangeItem" id="overlayJumpEnabled" alt="Jump enabled" data-v-55be2535=""><img src="/assets/hud/controls_reversed.png" class="hudControlChangeItem" id="overlayControlsReversed" alt="Controls reversed" data-v-55be2535=""><img src="/assets/hud/drift_enabled.png" class="hudControlChangeItem" id="overlayDriftEnabled" alt="Drift enabled" data-v-55be2535=""></div>
+          </div>
+        </main>
+      </div>
+      <div class="pageContainer" data-v-6506d200="">
+        <div id="ending" data-v-6506d200="" data-v-46a609e9="">
+          <div class="endingMajorRow" data-v-46a609e9=""><img class="endingIcon leftSide" src="/assets/svgs/arrow-left.svg" data-v-46a609e9="">
+            <div class="endingTopMiddleContainer" data-v-46a609e9="">
+              <h1 class="textLarge endingMapName" data-v-46a609e9=""><span data-v-46a609e9="">Ice dodo map name</span><!----></h1>
+            </div><img class="endingIcon rightSide" src="/assets/svgs/fullscreen.svg" data-v-46a609e9="">
+          </div>
+          <div class="endingMiddleRow" data-v-46a609e9=""></div>
+          <div class="endingMajorRow" data-v-46a609e9=""><img class="endingIcon leftSide zeroOpacity" src="/assets/svgs/dash.svg" data-v-46a609e9="">
+            <div data-v-46a609e9="">
+              <div class="buttonLarge endingButton" data-v-46a609e9="">Maps [X]</div>
+              <div class="buttonLarge endingButton" data-v-46a609e9="">Restart [_]</div>
+              <div class="buttonLarge endingButton" data-v-46a609e9="">Help</div>
+            </div><img class="endingIcon rightSide zeroOpacity" src="/assets/svgs/dash.svg" data-v-46a609e9="">
+          </div>
+          <div id="endingHorizontalBag" class="bagSpace bagSpaceHorizontal" data-v-46a609e9=""></div>
+          <div class="endingBottomLeftCorner" data-v-46a609e9="">
+            <p class="textArial colorGray3" data-v-46a609e9="">You can toggle ending stats in settings.</p>
+          </div>
+        </div>
+      </div>
+      <div class="pageContainer" data-v-6506d200="">
+        <main class="menuMain" style="height:auto;" data-v-6506d200="" data-v-26b6f601="">
+          <div class="pageNav noHighlight" data-v-26b6f601=""><!---->
+            <div class="hoverGrow" data-v-26b6f601=""><img class="noDrag" src="/assets/svgs/settings.svg" alt="settings" data-v-26b6f601=""><!----></div><!----><!----><!---->
+            <div class="hoverGrow" data-v-26b6f601=""><img class="noDrag" src="/assets/svgs/person-fill.svg" alt="account" data-v-26b6f601=""><!----></div>
+          </div>
+          <div class="menuBody" data-v-26b6f601="">
+            <div class="menuMainInner" style="width:100%;" data-v-26b6f601=""><!---->
+              <div class="experimentalMain" data-v-26b6f601="">
+                <div class="experimentalSameLine experimentalSideArrow" data-v-26b6f601="">
+                  <div class="buttonSmall buttonLeft" data-v-26b6f601=""><img class="cupChangeArrow invertImageColor noDrag hoverGrow" src="/assets/svgs/caret-left-fill.svg" alt="left" data-v-26b6f601=""></div>
+                </div>
+                <div class="experimentalSameLine experimentalGradient" data-v-26b6f601="">
+                  <div class="experimentalLeft" data-v-26b6f601=""><img class="cupImage" src="" data-v-26b6f601="">
+                    <h1 class="textSmall" data-v-26b6f601="">Super awesome cup</h1>
+                  </div>
+                  <div class="experimentalRight" data-v-26b6f601="">
+                    <h1 class="textSmall" data-v-26b6f601="">NA%</h1>
+                    <main class="diffFractionProgressBars" style="width:80px;" data-v-26b6f601="" data-v-6bc00096=""><!--[-->
+                      <div class="cupDiffProgressBarOuter" style="width:100%;" data-v-6bc00096="">
+                        <div class="cupDiffProgressBarInner backgroundColorEasy" style="width:0%;" data-v-6bc00096=""></div>
+                      </div>
+                      <div class="cupDiffProgressBarOuter" style="width:100%;" data-v-6bc00096="">
+                        <div class="cupDiffProgressBarInner backgroundColorMedium" style="width:0%;" data-v-6bc00096=""></div>
+                      </div>
+                      <div class="cupDiffProgressBarOuter" style="width:100%;" data-v-6bc00096="">
+                        <div class="cupDiffProgressBarInner backgroundColorHard" style="width:0%;" data-v-6bc00096=""></div>
+                      </div><!--]-->
+                    </main>
+                  </div>
+                </div>
+                <div class="experimentalSameLine experimentalSideArrow" data-v-26b6f601="">
+                  <div class="buttonSmall buttonRight" data-v-26b6f601=""><img class="cupChangeArrow invertImageColor noDrag hoverGrow" src="/assets/svgs/caret-right-fill.svg" alt="right" data-v-26b6f601=""></div>
+                </div>
+              </div>
+              <div class="mapListingContainer" data-v-26b6f601=""><!--[--><!--]--></div>
+              <main class="classicMenuFooter" data-v-26b6f601="" data-v-b3b3a49e="">
+                <div class="footer" data-v-b3b3a49e=""><img src="/assets/icons/icon128.png" class="gameIcon" style="height:40px;" alt="ice dodo icon" data-v-b3b3a49e="">
+                  <h1 class="textSmall" data-v-b3b3a49e="">Ice Dodo</h1>
+                  <div class="buttonSmall" data-v-b3b3a49e="">How to Play</div>
+                  <div class="buttonSmall" data-v-b3b3a49e="">Credits</div>
+                </div>
+                <div class="linkRow" style="flex-direction:column;" data-v-b3b3a49e=""><a class="clickableText" href="https://feedback.onionfist.com" target="_blank" data-v-b3b3a49e="">Suggestions</a>
+                  <div class="clickableText" data-v-b3b3a49e="">Credits</div><a class="clickableText" href="https://chrome.google.com/webstore/detail/ice-dodo/jhidcpailhmpjpbdbhceiaeeggkalgmd" target="_blank" data-v-b3b3a49e="">Rate us Plz!</a><a class="clickableText" href="https://ice-dodo.fandom.com/wiki/Ice_Dodo_Wiki" data-v-b3b3a49e="">Wiki</a><a class="clickableText" href="https://www.reddit.com/r/IceDodo/" data-v-b3b3a49e="">r/IceDodo</a><a class="clickableText" href="https://party.icedodo.io/" data-v-b3b3a49e="">Iceparty</a><a class="clickableText" href="https://store.steampowered.com/app/3782170/Ice_Dodo/" data-v-b3b3a49e="">Steam</a><a class="clickableText" href="https://onionfist.com/privacy_policy" data-v-b3b3a49e="">Privacy</a><a class="clickableText" href="https://onionfist.com/terms_of_service" data-v-b3b3a49e="">Terms</a><a class="clickableText" href="https://elytrix.io/" data-v-b3b3a49e="">Elytrix.io</a>
+                </div><br data-v-b3b3a49e=""><br data-v-b3b3a49e="">
+              </main><!---->
+            </div>
+          </div>
+        </main>
+      </div>
+      <div class="pageContainer" data-v-6506d200="">
+        <main class="limitMaxWidthOuter" data-v-6506d200="" data-v-9091d02a="">
+          <div class="limitMaxWidthInner" data-v-9091d02a="">
+            <div class="titleWithIcon" data-v-9091d02a="" data-v-3e1d2f16="">
+              <div class="backButton" data-v-3e1d2f16=""><img src="/assets/svgs/arrow-left.svg" data-v-3e1d2f16=""></div>
+              <h1 class="textLarge" data-v-3e1d2f16="">Account</h1>
+            </div>
+            <div class="syncMain" data-v-9091d02a="">
+              <div class="accountSectionHeader" data-v-9091d02a="">
+                <p class="textSmall colorPinkDark" data-v-9091d02a="">Account</p>
+                <div class="buttonSmall" data-v-9091d02a=""> Sign in </div>
+                <div class="buttonSmall" data-v-9091d02a=""> Sign up </div>
+              </div>
+              <p class="checkMarkRow" data-v-9091d02a=""><img class="smallCheckMark" src="/assets/svgs/check.svg" data-v-9091d02a=""><span class="colorGray3" data-v-9091d02a="">Save replays</span></p>
+              <p class="checkMarkRow" data-v-9091d02a=""><img class="smallCheckMark" src="/assets/svgs/check.svg" data-v-9091d02a=""><span class="colorGray3" data-v-9091d02a="">Sync across devices</span></p>
+              <p class="checkMarkRow" data-v-9091d02a=""><img class="smallCheckMark" src="/assets/svgs/check.svg" data-v-9091d02a=""><span class="colorGray3" data-v-9091d02a="">Go on leaderboards</span></p>
+              <p class="checkMarkRow" data-v-9091d02a=""><img class="smallCheckMark" src="/assets/svgs/check.svg" data-v-9091d02a=""><span class="colorGray3" data-v-9091d02a="">Make custom maps</span></p>
+            </div>
+          </div>
+        </main>
+      </div>
+      <div class="pageContainer" data-v-6506d200="">
+        <main class="limitMaxWidthOuter" data-v-6506d200="" data-v-2526ae42="">
+          <div class="limitMaxWidthInner" data-v-2526ae42="">
+            <div class="titleWithIcon" data-v-2526ae42="" data-v-3e1d2f16="">
+              <div class="backButton" data-v-3e1d2f16=""><img src="/assets/svgs/arrow-left.svg" data-v-3e1d2f16=""></div>
+              <h1 class="textLarge" data-v-3e1d2f16="">Credits</h1>
+            </div>
+            <div class="creditsMain" data-v-2526ae42="">
+              <p class="textLarge" data-v-2526ae42="">Developer</p>
+              <p class="textArial" data-v-2526ae42="">Jason</p>
+              <ul style="text-align:left;" data-v-2526ae42="">
+                <li data-v-2526ae42="">Email: onionfist1500 [at] gmail [dot] com</li>
+                <li data-v-2526ae42=""><span data-v-2526ae42="">Instagram:</span><a href="https://www.instagram.com/seojoon.y/" target="_blank" class="clickableText textArial" data-v-2526ae42="">@seojoon.y</a></li>
+              </ul>
+              <p class="textLarge" data-v-2526ae42="">Music</p>
+              <p class="textArial" data-v-2526ae42="">Valkyrie, Pneumatic Tokyo, Stairways, Uprise, Microburst, and Bloom by EnV</p>
+              <p class="textArial" data-v-2526ae42="">Ice Dodo Theme and Down Caves by ColBreakz</p>
+              <p class="textArial" data-v-2526ae42="">Dodosynthesis and Brink by The Insolence Watches You</p>
+              <p class="textLarge" data-v-2526ae42="">Map makers</p>
+              <p class="textMedium" data-v-2526ae42="">Ultra (50+ Maps Made)</p>
+              <p class="textArial" data-v-2526ae42=""> rocky707 (63), Dododo73 (54) </p>
+              <p class="textMedium" data-v-2526ae42="">Legendary (30+ Maps Made)</p>
+              <p class="textArial" data-v-2526ae42=""> skilledandkilled (31), awehero (30) </p>
+              <p class="textMedium" data-v-2526ae42="">Expert (20+ Maps Made)</p>
+              <p class="textArial" data-v-2526ae42=""> Darrk_77 (28), Carrots (27), uPilot (27), MooshMM (25), Zhou Yu (23), David Ye (22), Painkiller (22), TimTam (22), Bumpo (21), Xdoomination (21), Wienerdog (20) </p>
+              <p class="textMedium" data-v-2526ae42="">Advanced (10+ Maps Made)</p>
+              <p class="textArial" data-v-2526ae42=""> ABC123 (18), cfurby27 (18), Kazil (18), jay (16), Jerwo (16), The Insolence Watches You (14), rytai3 (13), catfishpie (13), DestroyerBall (13), Ghoullsh (13), AnimeFan (12), Thero (12), Grebber (11) </p>
+              <p class="textMedium" data-v-2526ae42="">Intermediate (5+ Maps Made)</p>
+              <p class="textArial" data-v-2526ae42=""> Ananas_Smurf (9), Beta (9), ChappJack (9), jaspko (8), Hamster D0D0 (7), artem.ss (6), Bong (6), Cr43zy (6), heck (6), ItsDukki (6), Moose_ManOK (6) </p>
+              <p class="textMedium" data-v-2526ae42="">Beginner (2+ Maps Made)</p>
+              <p class="textArial" data-v-2526ae42=""> Bearded Baby (4), Born2BW (4), Brimstone (4), D王[ML] (4), Dabossgama (4), EpicTaco (4), June (4), Maple and Co. Mapmaking (4), Sungjoon (4), Thasi (4), wuk903 (4), Zoni (4), applepear (3), asfhgsfhkj (3), bean (3), DONKEYDUO (3), DonW15 (3), happyhockey (3), MTHW (3), Revelboy (3), SourLemons (3), SupaSnugz (3), A KittenIsh Exponent (2), aethertrix (2), anperson (2), Dancing Axolotl (2), DRV (2), FNX (2), Gopher (2), Helloe (2), honk (2), lil_debbie68 (2), PixlRacoon (2), pluh (2), Rycha (2), sharkfinnnn (2), Squirrel (2), TesT (2), TomTEC (2), Usern (2) </p>
+              <p class="textMedium" data-v-2526ae42="">First Time (1 Map Made)</p>
+              <p class="textArial" data-v-2526ae42=""> !Vanta! (1), AverageMariso (1), Burgerhero48 (1), Butta_Knife (1), Cyan (1), DaEpicDuck (1), datoneguy246 (1), engod12 (1), Golden (1), Have2go2p (1), Hotdoggo (1), Ice Chicken (1), Jennetkness566 (1), Killugon (1), Legendary Omnipotent Entity (1), Liam (1), Loeh (1), Maplez (1), massdebater6969 (1), MasterMinx9000 (1), Matt B (1), Milesrad (1), MrMaas (1), Neonturtle (1), netsergue2 (1), Ninjisawesome (1), P!%89 (1), PepsiPenguin (1), Possible Panda (1), PsychoticSilver (1), Racoonboy2123 (1), Rionte (1), RobotDestroyer39 (1), ScoopsJam (1), shockwave890266 (1), Skywolf (1), Sonictheepic69 (1), Soviet Coconut (1), Stevo (1), Sully (1), Sunny Chen (1), unfortxnate (1), Waffle (1), Zetta-Ray (1) </p>
+              <p class="textLarge" data-v-2526ae42="">Programmer interns</p>
+              <p class="textArial" data-v-2526ae42="">Awehero, Gui (map editor)</p>
+              <p class="textLarge" data-v-2526ae42="">Pixel art</p>
+              <p class="textArial" data-v-2526ae42="">ItsYaBoiPoppin, Furby, Bumpo, Daniel, Painkiller, The Unsuspicious Imposter, anperson, Thero, Catfishpie, The Insolence Watches You, legendofme, supasnugz, ABC123, donkeyduo, beanos, FNX, Shogun, Future Pro, JayTheMystic, Destroyer, dwn, Ghoul, dwn, jAy, Unknown66, thezoomerguy, RunningOutOfSpaceToTypeInMyUsern, hotasiankid, skilledandkilled, Rocky707, Maplette, TemChez</p>
+              <p class="textLarge" data-v-2526ae42="">Special thanks</p>
+              <p class="textArial" data-v-2526ae42="">Furby, sungjoon, parke, sleepyhatake, skywolf, masterclutch, Golden, Rocky707, Thero, Jerome</p>
+              <p class="textLarge" data-v-2526ae42="">Partners</p>
+              <p class="textArial" data-v-2526ae42="">Doppler, Kristian</p>
+            </div>
+          </div>
+        </main>
+      </div>
+      <div class="pageContainer" data-v-6506d200="">
+        <main class="limitMaxWidthOuter" data-v-6506d200="" data-v-501b6142="">
+          <div class="limitMaxWidthInner" data-v-501b6142="">
+            <div class="titleWithIcon" data-v-501b6142="" data-v-3e1d2f16="">
+              <div class="backButton" data-v-3e1d2f16=""><img src="/assets/svgs/arrow-left.svg" data-v-3e1d2f16=""></div>
+              <h1 class="textLarge" data-v-3e1d2f16="">Settings</h1>
+            </div>
+            <div class="settingsMain" data-v-501b6142=""><!--[-->
+              <div data-v-501b6142="">
+                <main class="settingsItemMain" data-v-501b6142="" data-v-e6ff73ba="">
+                  <p class="textSmall" data-v-e6ff73ba="">Sound</p><!--[-->
+                  <div class="buttonSmall" data-v-e6ff73ba="">on</div>
+                  <div class="buttonSmall" data-v-e6ff73ba="">off</div><!--]-->
+                </main>
+              </div>
+              <div data-v-501b6142="">
+                <main class="settingsItemMain" data-v-501b6142="" data-v-e6ff73ba="">
+                  <p class="textSmall" data-v-e6ff73ba="">Auto Restart</p><!--[-->
+                  <div class="buttonSmall" data-v-e6ff73ba="">on</div>
+                  <div class="buttonSmall" data-v-e6ff73ba="">off</div><!--]-->
+                </main>
+              </div>
+              <div data-v-501b6142="">
+                <main class="settingsItemMain" data-v-501b6142="" data-v-e6ff73ba="">
+                  <p class="textSmall" data-v-e6ff73ba="">Save replay</p><!--[-->
+                  <div class="buttonSmall" data-v-e6ff73ba="">on</div>
+                  <div class="buttonSmall" data-v-e6ff73ba="">off</div><!--]-->
+                </main>
+              </div>
+              <div data-v-501b6142="">
+                <main class="settingsItemMain" data-v-501b6142="" data-v-e6ff73ba="">
+                  <p class="textSmall" data-v-e6ff73ba="">Galaxy</p><!--[-->
+                  <div class="buttonSmall" data-v-e6ff73ba="">on</div>
+                  <div class="buttonSmall" data-v-e6ff73ba="">off</div><!--]-->
+                </main>
+              </div>
+              <div data-v-501b6142="">
+                <main class="settingsItemMain" data-v-501b6142="" data-v-e6ff73ba="">
+                  <p class="textSmall" data-v-e6ff73ba="">Wide menu</p><!--[-->
+                  <div class="buttonSmall" data-v-e6ff73ba="">on</div>
+                  <div class="buttonSmall" data-v-e6ff73ba="">off</div><!--]-->
+                </main>
+              </div>
+              <div data-v-501b6142="">
+                <main class="settingsItemMain" data-v-501b6142="" data-v-e6ff73ba="">
+                  <p class="textSmall" data-v-e6ff73ba="">Swarm</p><!--[-->
+                  <div class="buttonSmall" data-v-e6ff73ba="">on</div>
+                  <div class="buttonSmall" data-v-e6ff73ba="">off</div><!--]-->
+                </main>
+              </div>
+              <div data-v-501b6142="">
+                <main class="settingsItemMain" data-v-501b6142="" data-v-e6ff73ba="">
+                  <p class="textSmall" data-v-e6ff73ba="">Ending Stats</p><!--[-->
+                  <div class="buttonSmall" data-v-e6ff73ba="">on</div>
+                  <div class="buttonSmall" data-v-e6ff73ba="">off</div><!--]-->
+                </main>
+              </div>
+              <div data-v-501b6142="">
+                <main class="settingsItemMain" data-v-501b6142="" data-v-e6ff73ba="">
+                  <p class="textSmall" data-v-e6ff73ba="">Render Loop</p><!--[-->
+                  <div class="buttonSmall" data-v-e6ff73ba="">vsync</div>
+                  <div class="buttonSmall" data-v-e6ff73ba="">fixed</div><!--]-->
+                </main>
+              </div>
+              <div data-v-501b6142="">
+                <main class="settingsItemMain" data-v-501b6142="" data-v-e6ff73ba="">
+                  <p class="textSmall" data-v-e6ff73ba="">Fov Level</p><!--[-->
+                  <div class="buttonSmall" data-v-e6ff73ba="">x1</div>
+                  <div class="buttonSmall" data-v-e6ff73ba="">x2</div>
+                  <div class="buttonSmall" data-v-e6ff73ba="">x3</div><!--]-->
+                </main>
+              </div>
+              <div data-v-501b6142="">
+                <main class="settingsItemMain" data-v-501b6142="" data-v-e6ff73ba="">
+                  <p class="textSmall" data-v-e6ff73ba="">Song</p><!--[-->
+                  <div class="buttonSmall" data-v-e6ff73ba="">Cup</div>
+                  <div class="buttonSmall" data-v-e6ff73ba="">Uprise</div>
+                  <div class="buttonSmall" data-v-e6ff73ba="">Bloom</div>
+                  <div class="buttonSmall" data-v-e6ff73ba="">Dodo Synthesis</div>
+                  <div class="buttonSmall" data-v-e6ff73ba="">Brink</div><!--]-->
+                </main>
+              </div><!--]--><br data-v-501b6142="">
+              <div class="collapsible" data-v-501b6142="" data-v-46bab7ee="">
+                <div class="header" data-v-46bab7ee=""><span class="textSmall colorPink" data-v-46bab7ee="">Advanced</span><img class="chevron invertImageColor noDrag hoverGrow noHighlight" src="/assets/svgs/chevron-down.svg" data-v-46bab7ee=""></div>
+                <div class="collapsed content" data-v-46bab7ee=""><!--[--><input class="inputSmall" value="" placeholder="Enter cheat code" data-v-501b6142="">
+                  <div class="buttonSmall" data-v-501b6142="">Go</div>
+                  <p class="colorGray3" data-v-501b6142="" data-v-338eb352="">Ice Dodo 0.282 Extension 2026-10-24 (dev)</p><!--]-->
+                </div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+      <div class="pageContainer" data-v-6506d200="">
+        <main class="limitMaxWidthOuter" data-v-6506d200="" data-v-50937022="">
+          <div class="limitMaxWidthInner" data-v-50937022="">
+            <div class="titleWithIcon" data-v-50937022="" data-v-3e1d2f16="">
+              <div class="backButton" data-v-3e1d2f16=""><img src="/assets/svgs/arrow-left.svg" data-v-3e1d2f16=""></div>
+              <h1 class="textLarge" data-v-3e1d2f16="">Choose a cup</h1>
+            </div>
+            <div class="cupsMain" data-v-50937022="">
+              <div class="cupsGridThin" data-v-50937022=""><!--[-->
+                <div class="cupElement hoverGrow" data-v-50937022="">
+                  <div class="cupElementUpperRow" data-v-50937022=""><img src="/assets/skins/easy.png" data-v-50937022=""></div>
+                  <main class="tieredProgressBar" data-v-50937022="" data-v-ef03622d="">
+                    <div class="tieredProgressBarOuter" data-v-ef03622d="">
+                      <div class="backgroundColorEasy tieredProgressBarInner" style="width:0%;" data-v-ef03622d=""></div>
+                    </div>
+                  </main>
+                </div>
+                <div class="cupElement hoverGrow" data-v-50937022="">
+                  <div class="cupElementUpperRow" data-v-50937022=""><img src="/assets/skins/medium.png" data-v-50937022=""></div>
+                  <main class="tieredProgressBar" data-v-50937022="" data-v-ef03622d="">
+                    <div class="tieredProgressBarOuter" data-v-ef03622d="">
+                      <div class="backgroundColorEasy tieredProgressBarInner" style="width:0%;" data-v-ef03622d=""></div>
+                    </div>
+                  </main>
+                </div>
+                <div class="cupElement hoverGrow" data-v-50937022="">
+                  <div class="cupElementUpperRow" data-v-50937022=""><img src="/assets/skins/hard.png" data-v-50937022=""></div>
+                  <main class="tieredProgressBar" data-v-50937022="" data-v-ef03622d="">
+                    <div class="tieredProgressBarOuter" data-v-ef03622d="">
+                      <div class="backgroundColorEasy tieredProgressBarInner" style="width:0%;" data-v-ef03622d=""></div>
+                    </div>
+                  </main>
+                </div><!--]-->
+              </div>
+              <p class="cupDescription textArial" data-v-50937022="">Hover over a cup to see details.</p><br data-v-50937022="">
+            </div>
+          </div>
+        </main>
+      </div>
+      <div class="pageContainer" data-v-6506d200="">
+        <main class="overviewMain" data-v-6506d200="" data-v-3f7bcabd="">
+          <div class="overviewLeftEdge" data-v-3f7bcabd=""><img class="backButton" src="/assets/svgs/arrow-left.svg" data-v-3f7bcabd=""></div>
+          <div class="overviewFirstColumn" data-v-3f7bcabd=""><img class="overviewThumbnail" src="" alt="map thumbnail" data-v-3f7bcabd="">
+            <p class="textSmall colorGray5" data-v-3f7bcabd=""><span data-v-3f7bcabd="" data-v-26a8b429="">Loading</span></p><!---->
+            <div class="collapsible" data-v-3f7bcabd="" data-v-46bab7ee="">
+              <div class="header" data-v-46bab7ee=""><span class="textSmall colorPink" data-v-46bab7ee="">About this map</span><img class="chevron invertImageColor noDrag hoverGrow noHighlight" src="/assets/svgs/chevron-up.svg" data-v-46bab7ee=""></div>
+              <div class="content" data-v-46bab7ee=""><!--[-->
+                <p class="textSmall textLeftRight" data-v-3f7bcabd=""><span class="textLeft colorGray3" data-v-3f7bcabd="">Clicks:</span><span class="textRight colorGray5" data-v-3f7bcabd=""></span></p>
+                <p class="textSmall textLeftRight" data-v-3f7bcabd=""><span class="textLeft colorGray3" data-v-3f7bcabd="">Length:</span><span class="textRight colorGray5" data-v-3f7bcabd="">0.00s</span></p>
+                <p class="textSmall textLeftRight" data-v-3f7bcabd=""><span class="textLeft colorGray3" data-v-3f7bcabd="">Diff:</span><span class="textRight colorGray5" data-v-3f7bcabd=""></span></p>
+                <p class="textSmall textLeftRight" data-v-3f7bcabd=""><span class="textLeft colorGray3" data-v-3f7bcabd="">Cup:</span><span class="textRight colorGray5" data-v-3f7bcabd="">?</span></p>
+                <p class="textSmall textLeftRight" data-v-3f7bcabd=""><span class="textLeft colorGray3" data-v-3f7bcabd="">MapID:</span><span class="textRight colorGray5" data-v-3f7bcabd=""></span></p>
+                <p class="textSmall textLeftRight" data-v-3f7bcabd=""><span class="textLeft colorGray2" data-v-3f7bcabd="">Sections:</span><span class="textRight colorGray3" data-v-3f7bcabd=""></span></p>
+                <p class="textSmall textLeftRight" data-v-3f7bcabd=""><span class="textLeft colorGray2" data-v-3f7bcabd="">Platforms:</span><span class="textRight colorGray3" data-v-3f7bcabd=""></span></p>
+                <p class="textSmall textLeftRight" data-v-3f7bcabd=""><span class="textLeft colorGray2" data-v-3f7bcabd="">Endings:</span><span class="textRight colorGray3" data-v-3f7bcabd=""></span></p>
+                <p class="textSmall textLeftRight" data-v-3f7bcabd=""><span class="textLeft colorGray2" data-v-3f7bcabd="">Cones:</span><span class="textRight colorGray3" data-v-3f7bcabd=""></span></p>
+                <p class="textSmall textLeftRight" data-v-3f7bcabd=""><span class="textLeft colorGray2" data-v-3f7bcabd="">Spheres:</span><span class="textRight colorGray3" data-v-3f7bcabd=""></span></p>
+                <p class="textSmall textLeftRight" data-v-3f7bcabd=""><span class="textLeft colorGray2" data-v-3f7bcabd="">Cylinders:</span><span class="textRight colorGray3" data-v-3f7bcabd=""></span></p>
+                <p class="textSmall textLeftRight" data-v-3f7bcabd=""><span class="textLeft colorGray2" data-v-3f7bcabd="">Ornaments:</span><span class="textRight colorGray3" data-v-3f7bcabd=""></span></p><!--]-->
+              </div>
+            </div>
+            <div class="collapsible" data-v-3f7bcabd="" data-v-46bab7ee="">
+              <div class="header" data-v-46bab7ee=""><span class="textSmall colorPink" data-v-46bab7ee="">Moderator actions</span><img class="chevron invertImageColor noDrag hoverGrow noHighlight" src="/assets/svgs/chevron-up.svg" data-v-46bab7ee=""></div>
+              <div class="content" data-v-46bab7ee=""><!--[-->
+                <div class="buttonSmall hoverPink" data-v-3f7bcabd="">Upload map thumbnail</div>
+                <div class="buttonSmall hoverPink" data-v-3f7bcabd="">Manage Bans</div><!--]-->
+              </div>
+            </div><br data-v-3f7bcabd=""><br data-v-3f7bcabd="">
+          </div>
+          <div class="overviewSecondColumn" data-v-3f7bcabd=""><!---->
+            <div class="textLarge" data-v-3f7bcabd=""></div><!----><!---->
+            <div class="buttonSmall hoverPink" data-v-3f7bcabd="">Spectate</div>
+            <div class="buttonSmall hoverPink" data-v-3f7bcabd="">Play</div>
+            <div class="collapsible" data-v-3f7bcabd="" data-v-46bab7ee="">
+              <div class="header" data-v-46bab7ee=""><span class="textSmall colorPink" data-v-46bab7ee="">World record history</span><img class="chevron invertImageColor noDrag hoverGrow noHighlight" src="/assets/svgs/chevron-up.svg" data-v-46bab7ee=""></div>
+              <div class="content" data-v-46bab7ee=""><!--[-->
+                <main data-v-3f7bcabd="" data-v-7e0c00f3="">
+                  <div class="replayMain" data-v-7e0c00f3="">
+                    <div data-v-7e0c00f3="">
+                      <p class="textSmall" data-v-7e0c00f3="">No results. Be the first to save a replay!</p>
+                    </div>
+                  </div>
+                </main><!--]-->
+              </div>
+            </div>
+            <div class="collapsible" data-v-3f7bcabd="" data-v-46bab7ee="">
+              <div class="header" data-v-46bab7ee=""><span class="textSmall colorPink" data-v-46bab7ee="">Speedrun leaderboard</span><img class="chevron invertImageColor noDrag hoverGrow noHighlight" src="/assets/svgs/chevron-up.svg" data-v-46bab7ee=""></div>
+              <div class="content" data-v-46bab7ee=""><!--[-->
+                <main data-v-3f7bcabd="" data-v-7e0c00f3="">
+                  <div class="replayMain" data-v-7e0c00f3="">
+                    <div data-v-7e0c00f3="">
+                      <p class="textSmall" data-v-7e0c00f3="">No results. Be the first to save a replay!</p>
+                    </div>
+                  </div>
+                </main><!--]-->
+              </div>
+            </div>
+            <div class="collapsible" data-v-3f7bcabd="" data-v-46bab7ee="">
+              <div class="header" data-v-46bab7ee=""><span class="textSmall colorPink" data-v-46bab7ee="">Completions leaderboard</span><img class="chevron invertImageColor noDrag hoverGrow noHighlight" src="/assets/svgs/chevron-down.svg" data-v-46bab7ee=""></div>
+              <div class="collapsed content" data-v-46bab7ee=""><!--[-->
+                <main data-v-3f7bcabd="" data-v-d02d23af="">
+                  <div class="replayMain" data-v-d02d23af=""><!--[--><!--]--></div>
+                </main><!--]-->
+              </div>
+            </div><br data-v-3f7bcabd=""><br data-v-3f7bcabd="">
+          </div>
+          <div class="overviewRightEdge" data-v-3f7bcabd=""><img class="backButton" src="/assets/svgs/arrow-left.svg" data-v-3f7bcabd=""></div>
+        </main>
+      </div>
+      <div class="pageContainer" data-v-6506d200="">
+        <main data-v-6506d200="" data-v-13c85fda="">
+          <div class="titleWithIcon" data-v-13c85fda="" data-v-3e1d2f16="">
+            <div class="backButton" data-v-3e1d2f16=""><img src="/assets/svgs/arrow-left.svg" data-v-3e1d2f16=""></div>
+            <h1 class="textLarge" data-v-3e1d2f16="">Username change</h1>
+          </div>
+          <div class="usernameRenameMain" data-v-13c85fda="">
+            <p data-v-13c85fda=""><span class="colorGray3" data-v-13c85fda="">Allowed:</span><span class="colorGray5" data-v-13c85fda="">a-z , _ , 0-9</span></p>
+            <p data-v-13c85fda=""><span class="colorGray3" data-v-13c85fda="">Length:</span><span class="colorGray5" data-v-13c85fda="">4 to 13 characters long</span></p>
+            <p data-v-13c85fda=""><span class="colorGray3" data-v-13c85fda="">Cooldown:</span><span class="colorGray5" data-v-13c85fda="">3 days</span></p>
+            <p data-v-13c85fda=""><span class="colorGray3" data-v-13c85fda="">Bad words:</span><span class="colorGray5" data-v-13c85fda="">Name will reset permanently</span></p><input value="" class="inputSmall" type="text" maxlength="13" data-v-13c85fda="">
+            <div class="buttonSmall" data-v-13c85fda=""> Cancel </div>
+            <div class="buttonSmall" data-v-13c85fda=""> Confirm </div><!----><br data-v-13c85fda="">
+          </div>
+        </main>
+      </div>
+      <div class="pageContainer" data-v-6506d200="">
+        <main class="limitMaxWidthOuter" data-v-6506d200="" data-v-cd656519="">
+          <div class="limitMaxWidthInner" data-v-cd656519="">
+            <div class="titleWithIcon" data-v-cd656519="" data-v-3e1d2f16="">
+              <div class="backButton" data-v-3e1d2f16=""><img src="/assets/svgs/arrow-left.svg" data-v-3e1d2f16=""></div>
+              <h1 class="textLarge" data-v-3e1d2f16="">Map Search</h1>
+            </div>
+            <div class="finderMain" data-v-cd656519="">
+              <div class="searchMethodRow" data-v-cd656519=""><!--[-->
+                <div class="isSelectedButton buttonSmall noHighlight" data-v-cd656519="">Name</div>
+                <div class="buttonSmall noHighlight" data-v-cd656519="">Difficulty</div>
+                <div class="buttonSmall noHighlight" data-v-cd656519="">New</div>
+                <div class="buttonSmall noHighlight" data-v-cd656519="">Vault</div>
+                <div class="buttonSmall noHighlight" data-v-cd656519="">Unbeaten</div>
+                <div class="buttonSmall noHighlight" data-v-cd656519="">Random</div>
+                <div class="buttonSmall noHighlight" data-v-cd656519="">Completion</div>
+                <div class="buttonSmall noHighlight" data-v-cd656519="">Broken</div><!--]-->
+              </div>
+              <div data-v-cd656519="">
+                <p class="textArial" data-v-cd656519="">Enter Map Name or ID</p>
+                <div class="searchInputRow" data-v-cd656519=""><input class="inputSmall" type="text" maxlength="16" value="" data-v-cd656519="">
+                  <div class="buttonSmall" data-v-cd656519="">Search</div>
+                </div>
+              </div><br data-v-cd656519="">
+              <div data-v-cd656519="">
+                <h2 class="textArial" data-v-cd656519="">No results</h2>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+      <div class="pageContainer" data-v-6506d200="">
+        <main class="limitMaxWidthOuter" data-v-6506d200="" data-v-622c2bb0="">
+          <div class="limitMaxWidthInner" data-v-622c2bb0="">
+            <div class="titleWithIcon" data-v-622c2bb0="" data-v-3e1d2f16="">
+              <div class="backButton" data-v-3e1d2f16=""><img src="/assets/svgs/arrow-left.svg" data-v-3e1d2f16=""></div>
+              <h1 class="textLarge" data-v-3e1d2f16="">Achievements</h1>
+            </div>
+            <div class="achievementsMain" data-v-622c2bb0="">
+              <h1 class="textLarge colorPink" data-v-622c2bb0="">Overall</h1>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Overall</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+                <p class="textSmall" data-v-622c2bb0="">Note: Vault cup not included</p>
+              </div>
+              <div class="achievementsSpacer" data-v-622c2bb0=""></div>
+              <h1 class="textLarge colorPink" data-v-622c2bb0="">By Cup</h1><!--[-->
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Easy Maps</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Medium Maps</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Hard Maps</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Pilot Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Ye Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Jay Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Tim Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Golden Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Rocky Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">June Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Bean Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Fish Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Furby Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Abc Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Crazy Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Kazil Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Mango Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Sleepy Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Moosh Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Thero Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Awehero Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Doom Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Carrot Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Dark Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Rytai Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Ghoul Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Zhou Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Insolence Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Skilled Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Squirrel Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">PainBumpo Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Modded Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Collab Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Dodo Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Og Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Vault Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Broken Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div>
+              <div data-v-622c2bb0="">
+                <main class="achievementsRowMain" data-v-622c2bb0="" data-v-430e6b25="">
+                  <div class="progressText" data-v-430e6b25=""><span class="textSmall progressTextName" data-v-430e6b25="">Ultrahard Cup</span><span class="textSmall progressTextPoints" data-v-430e6b25="">0 pt</span><span class="textSmall progressTextPercent" data-v-430e6b25="">NA</span></div>
+                  <div class="progressBarOuter" style="width:250px;" data-v-430e6b25="">
+                    <div class="progressBarInner" style="width:NaNpx;" data-v-430e6b25=""></div>
+                  </div>
+                </main>
+              </div><!--]-->
+              <div class="achievementsSpacer" data-v-622c2bb0=""></div>
+              <h1 class="textLarge colorPink" data-v-622c2bb0="">By Difficulty</h1><!--[--><!--]-->
+            </div>
+          </div>
+        </main>
+      </div>
+      <div class="pageContainer" data-v-6506d200="">
+        <main class="limitMaxWidthOuter" data-v-6506d200="" data-v-be82d1b1="">
+          <div class="limitMaxWidthInner" data-v-be82d1b1="">
+            <div class="titleWithIcon" data-v-be82d1b1="" data-v-3e1d2f16="">
+              <div class="backButton" data-v-3e1d2f16=""><img src="/assets/svgs/arrow-left.svg" data-v-3e1d2f16=""></div>
+              <h1 class="textLarge" data-v-3e1d2f16="">Skins</h1>
+            </div>
+            <div class="skinsMain" data-v-be82d1b1=""><!--[--><!--]--></div>
+            <div class="wingsMain" data-v-be82d1b1="">
+              <h1 class="textLarge" data-v-be82d1b1="">Wings</h1>
+              <div class="wingItems" data-v-be82d1b1=""><!--[-->
+                <div class="isSelected wingItem" data-v-be82d1b1=""><img class="wingImage noDrag" src="/assets/wings/default.png" data-v-be82d1b1="">
+                  <div class="textSmall" data-v-be82d1b1="">Default</div>
+                </div>
+                <div class="wingItem" data-v-be82d1b1=""><img class="wingImage noDrag" src="/assets/wings/cobweb.png" data-v-be82d1b1="">
+                  <div class="textSmall" data-v-be82d1b1="">Cobweb</div>
+                </div>
+                <div class="wingItem" data-v-be82d1b1=""><img class="wingImage noDrag" src="/assets/wings/scaffold.png" data-v-be82d1b1="">
+                  <div class="textSmall" data-v-be82d1b1="">Scaffold</div>
+                </div>
+                <div class="wingItem" data-v-be82d1b1=""><img class="wingImage noDrag" src="/assets/wings/invisible.png" data-v-be82d1b1="">
+                  <div class="textSmall" data-v-be82d1b1="">Invisible</div>
+                </div><!--]-->
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </main>
+  </div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,3247 @@
+.noAntiAlias[data-v-46bab7ee] {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+}
+.noScrollbar[data-v-46bab7ee] {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.noScrollbar[data-v-46bab7ee]::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+.noDrag[data-v-46bab7ee] {
+  user-drag: none;
+  -webkit-user-drag: none;
+}
+.noHighlight[data-v-46bab7ee] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hoverGrow[data-v-46bab7ee] {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.hoverGrow[data-v-46bab7ee]:hover {
+  transform: scale(1.25);
+}
+.invertColor[data-v-46bab7ee] {
+  filter: invert(100%);
+}
+.hoverOutline[data-v-46bab7ee] {
+  cursor: pointer;
+}
+.hoverOutline[data-v-46bab7ee]:hover {
+  outline: 3px solid #fff;
+}
+.zeroOpacity[data-v-46bab7ee] {
+  opacity: 0;
+}
+.colorEasy[data-v-46bab7ee] {
+  color: #0FC47A;
+}
+.backgroundColorEasy[data-v-46bab7ee] {
+  background-color: #0FC47A;
+}
+.colorMedium[data-v-46bab7ee] {
+  color: #FFDF4C;
+}
+.backgroundColorMedium[data-v-46bab7ee] {
+  background-color: #FFDF4C;
+}
+.colorHard[data-v-46bab7ee] {
+  color: #FF4447;
+}
+.backgroundColorHard[data-v-46bab7ee] {
+  background-color: #FF4447;
+}
+.colorDarker[data-v-46bab7ee] {
+  color: #333333;
+}
+.colorDark[data-v-46bab7ee] {
+  color: #18314F;
+}
+.colorBright[data-v-46bab7ee] {
+  color: #384E77;
+}
+.colorBrighter[data-v-46bab7ee] {
+  color: #E6F9AF;
+}
+.colorPink[data-v-46bab7ee] {
+  color: #C546C4;
+}
+.colorPinkDark[data-v-46bab7ee] {
+  color: #F421A7;
+}
+.colorP1[data-v-46bab7ee] {
+  color: #70E36D;
+}
+.colorP2[data-v-46bab7ee] {
+  color: #5CBDAE;
+}
+.colorP3[data-v-46bab7ee] {
+  color: #5B7CE3;
+}
+.colorWhite[data-v-46bab7ee] {
+  color: #FFFFFF;
+}
+.colorGreen[data-v-46bab7ee] {
+  color: #56e04c;
+}
+.backgroundColorGreen[data-v-46bab7ee] {
+  background-color: #56e04c;
+}
+.colorRed[data-v-46bab7ee] {
+  color: #e04c4f !important;
+}
+.backgroundColorRed[data-v-46bab7ee] {
+  background-color: #e04c4f;
+}
+.colorOrange[data-v-46bab7ee] {
+  color: #e0804c;
+}
+.backgroundColorOrange[data-v-46bab7ee] {
+  background-color: #e0804c;
+}
+.colorRed[data-v-46bab7ee] {
+  color: #e04c4f !important;
+}
+.colorRed[data-v-46bab7ee] * {
+  color: #e04c4f !important;
+}
+.colorGray1[data-v-46bab7ee] {
+  color: #222222;
+}
+.colorGray2[data-v-46bab7ee] {
+  color: #333333;
+}
+.colorGray3[data-v-46bab7ee] {
+  color: #777777;
+}
+.colorGray4[data-v-46bab7ee] {
+  color: #bbbbbb;
+}
+.colorGray5[data-v-46bab7ee] {
+  color: #eeeeee;
+}
+.done_z[data-v-46bab7ee] * {
+  color: #CFA569 !important;
+}
+.done_z_background[data-v-46bab7ee] {
+  background-color: #CFA569 !important;
+}
+.done_a[data-v-46bab7ee] * {
+  color: #70E36D !important;
+}
+.done_a_background[data-v-46bab7ee] {
+  background-color: #70E36D !important;
+}
+.done_b[data-v-46bab7ee] * {
+  color: #5CBDAE !important;
+}
+.done_b_background[data-v-46bab7ee] {
+  background-color: #5CBDAE !important;
+}
+.done_c[data-v-46bab7ee] * {
+  color: #5B7CE3 !important;
+}
+.done_c_background[data-v-46bab7ee] {
+  background-color: #5B7CE3 !important;
+}
+.done_d[data-v-46bab7ee] * {
+  color: #965be3 !important;
+}
+.done_d_background[data-v-46bab7ee] {
+  background-color: #965be3 !important;
+}
+.done_e[data-v-46bab7ee] * {
+  color: #e35b9d !important;
+}
+.done_e_background[data-v-46bab7ee] {
+  background-color: #e35b9d !important;
+}
+.done_f[data-v-46bab7ee] * {
+  color: white;
+  text-decoration: underline;
+  text-decoration-color: #E6655C;
+  text-decoration-thickness: 3px;
+}
+.done_f_background[data-v-46bab7ee] {
+  background-color: white !important;
+}
+.buttonLarge[data-v-46bab7ee] {
+  user-select: none;
+  -webkit-user-select: none;
+  flex: 1;
+  flex-grow: 0;
+  font-family: "pixeled";
+  font-size: 18px;
+  display: inline-block;
+  border: 4px solid white;
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  margin: 6px 4px;
+  font-size: 18px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 0px 10px white;
+  border-radius: 10px;
+}
+.buttonLarge[data-v-46bab7ee]:hover {
+  background: #8A0468;
+  box-shadow: inset 0 0 20px #C546C4;
+  color: white;
+}
+.buttonSmall[data-v-46bab7ee] {
+  text-decoration: none;
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: #bbbbbb;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.buttonSmall[data-v-46bab7ee]:hover {
+  background: #8A0468;
+  box-shadow: inset 0 0 20px #C546C4;
+  color: white;
+}
+.buttonSmall.isSelectedButton[data-v-46bab7ee] {
+  border-color: #E6F9AF;
+  color: #E6F9AF;
+}
+.buttonSmall.isDisabledButton[data-v-46bab7ee] {
+  border-color: #333333;
+  color: #333333;
+  cursor: not-allowed;
+}
+.buttonSmall.isDisabledButton[data-v-46bab7ee]:hover {
+  background: none;
+  box-shadow: none;
+  color: #333333;
+}
+.textSmall[data-v-46bab7ee] {
+  font-size: 10px;
+  line-height: 20px;
+  margin: 5px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.textMedium[data-v-46bab7ee] {
+  font-size: 14px;
+  line-height: 28px;
+  margin: 7px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.textLarge[data-v-46bab7ee] {
+  font-size: 18px;
+  line-height: 36px;
+  margin: 9px 0px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.textArial[data-v-46bab7ee] {
+  font-size: 18px !important;
+  font-family: "Arial", sans-serif !important;
+  font-weight: normal !important;
+}
+.clickableText[data-v-46bab7ee] {
+  text-decoration: none;
+  cursor: pointer;
+  color: #CFA569;
+}
+.clickableText[data-v-46bab7ee]:hover {
+  color: white;
+}
+.inputSmall[data-v-46bab7ee] {
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+  background: black;
+  border: 2px solid white;
+  color: white;
+  padding: 5px;
+  text-align: center;
+}
+.inputSmall[data-v-46bab7ee]:hover {
+  border-color: #C546C4;
+}
+.inputSmall[data-v-46bab7ee]:focus {
+  outline: none;
+  border-color: yellow;
+}
+.selectSmall[data-v-46bab7ee] {
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+  background: black;
+  border: 2px solid white;
+  color: white;
+  padding: 5px;
+  text-align: center;
+}
+.selectSmall[data-v-46bab7ee]:hover {
+  border-color: #C546C4;
+}
+.selectSmall[data-v-46bab7ee]:focus {
+  outline: none;
+  border-color: yellow;
+}
+.invertImageColor[data-v-46bab7ee] {
+  filter: invert(100%);
+}
+.pageContainer[data-v-46bab7ee] {
+  display: none;
+}
+.pageContainer.isVisible[data-v-46bab7ee] {
+  display: block;
+}
+[data-v-46bab7ee] .htmlContents * {
+  font-family: "Arial";
+  font-size: 18px;
+}
+[data-v-46bab7ee] .htmlContents a {
+  color: orange;
+  text-decoration: none;
+}
+[data-v-46bab7ee] .htmlContents a:hover {
+  color: yellow;
+}
+[data-v-46bab7ee] .noAntiAliasGlobal {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+}
+.textAndInput[data-v-46bab7ee] {
+  display: inline-flex;
+  width: 320px;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.textAndInput p[data-v-46bab7ee] {
+  text-align: left;
+}
+.textAndInput input[data-v-46bab7ee], .textAndInput select[data-v-46bab7ee] {
+  width: 140px;
+}
+.checkboxSmall[data-v-46bab7ee] {
+  /* Double-sized Checkboxes */
+  -ms-transform: scale(2); /* IE */
+  -moz-transform: scale(2); /* FF */
+  -webkit-transform: scale(2); /* Safari and Chrome */
+  -o-transform: scale(2); /* Opera */
+  transform: scale(2);
+  padding: 10px;
+  margin: 20px;
+}
+.popupContainer[data-v-46bab7ee] {
+  background: rgba(0, 0, 0, 0.8);
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#curtain[data-v-46bab7ee] {
+  background: black;
+  flex-direction: column;
+}
+.textLeftRight[data-v-46bab7ee] {
+  display: flex;
+  justify-content: space-between;
+}
+.textLeftRight .textRight[data-v-46bab7ee] {
+  text-align: right;
+}
+.limitMaxWidthOuter[data-v-46bab7ee] {
+  text-align: center;
+  max-height: 100vh;
+  overflow-y: scroll;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.limitMaxWidthOuter[data-v-46bab7ee]::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+.limitMaxWidthOuter .limitMaxWidthInner[data-v-46bab7ee] {
+  display: inline-block;
+  width: 100%;
+  min-width: 320px;
+  max-width: 680px;
+}
+.progressBarOuter[data-v-46bab7ee] {
+  display: inline-block;
+  background-color: #384E77;
+  margin-bottom: 16px;
+}
+.progressBarOuter .progressBarInner[data-v-46bab7ee] {
+  height: 10px;
+  background-color: #E6F9AF;
+}
+.cupProgressBarOuter[data-v-46bab7ee] {
+  display: inline-block;
+  background-color: #384E77;
+}
+.cupProgressBarOuter .cupProgressBarInner[data-v-46bab7ee] {
+  height: 6px;
+  background-color: #E6F9AF;
+}
+.mapListingDiffRow[data-v-46bab7ee] {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 7px;
+  border-radius: 10px;
+  text-align: right;
+}
+.collapsible[data-v-46bab7ee] {
+  width: 100%;
+}
+.collapsible .header[data-v-46bab7ee] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.collapsible .header .chevron[data-v-46bab7ee] {
+  width: 20px;
+  height: 20px;
+}
+.collapsible .content[data-v-46bab7ee] {
+  overflow: hidden;
+}
+.collapsible .content.collapsed[data-v-46bab7ee] {
+  max-height: 0;
+}.noAntiAlias[data-v-4d54fde5] {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+}
+.noScrollbar[data-v-4d54fde5] {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.noScrollbar[data-v-4d54fde5]::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+.noDrag[data-v-4d54fde5] {
+  user-drag: none;
+  -webkit-user-drag: none;
+}
+.noHighlight[data-v-4d54fde5] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hoverGrow[data-v-4d54fde5] {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.hoverGrow[data-v-4d54fde5]:hover {
+  transform: scale(1.25);
+}
+.invertColor[data-v-4d54fde5] {
+  filter: invert(100%);
+}
+.hoverOutline[data-v-4d54fde5] {
+  cursor: pointer;
+}
+.hoverOutline[data-v-4d54fde5]:hover {
+  outline: 3px solid #fff;
+}
+.zeroOpacity[data-v-4d54fde5] {
+  opacity: 0;
+}
+.colorEasy[data-v-4d54fde5] {
+  color: #0FC47A;
+}
+.backgroundColorEasy[data-v-4d54fde5] {
+  background-color: #0FC47A;
+}
+.colorMedium[data-v-4d54fde5] {
+  color: #FFDF4C;
+}
+.backgroundColorMedium[data-v-4d54fde5] {
+  background-color: #FFDF4C;
+}
+.colorHard[data-v-4d54fde5] {
+  color: #FF4447;
+}
+.backgroundColorHard[data-v-4d54fde5] {
+  background-color: #FF4447;
+}
+.colorDarker[data-v-4d54fde5] {
+  color: #333333;
+}
+.colorDark[data-v-4d54fde5] {
+  color: #18314F;
+}
+.colorBright[data-v-4d54fde5] {
+  color: #384E77;
+}
+.colorBrighter[data-v-4d54fde5] {
+  color: #E6F9AF;
+}
+.colorPink[data-v-4d54fde5] {
+  color: #C546C4;
+}
+.colorPinkDark[data-v-4d54fde5] {
+  color: #F421A7;
+}
+.colorP1[data-v-4d54fde5] {
+  color: #70E36D;
+}
+.colorP2[data-v-4d54fde5] {
+  color: #5CBDAE;
+}
+.colorP3[data-v-4d54fde5] {
+  color: #5B7CE3;
+}
+.colorWhite[data-v-4d54fde5] {
+  color: #FFFFFF;
+}
+.colorGreen[data-v-4d54fde5] {
+  color: #56e04c;
+}
+.backgroundColorGreen[data-v-4d54fde5] {
+  background-color: #56e04c;
+}
+.colorRed[data-v-4d54fde5] {
+  color: #e04c4f !important;
+}
+.backgroundColorRed[data-v-4d54fde5] {
+  background-color: #e04c4f;
+}
+.colorOrange[data-v-4d54fde5] {
+  color: #e0804c;
+}
+.backgroundColorOrange[data-v-4d54fde5] {
+  background-color: #e0804c;
+}
+.colorRed[data-v-4d54fde5] {
+  color: #e04c4f !important;
+}
+.colorRed[data-v-4d54fde5] * {
+  color: #e04c4f !important;
+}
+.colorGray1[data-v-4d54fde5] {
+  color: #222222;
+}
+.colorGray2[data-v-4d54fde5] {
+  color: #333333;
+}
+.colorGray3[data-v-4d54fde5] {
+  color: #777777;
+}
+.colorGray4[data-v-4d54fde5] {
+  color: #bbbbbb;
+}
+.colorGray5[data-v-4d54fde5] {
+  color: #eeeeee;
+}
+.done_z[data-v-4d54fde5] * {
+  color: #CFA569 !important;
+}
+.done_z_background[data-v-4d54fde5] {
+  background-color: #CFA569 !important;
+}
+.done_a[data-v-4d54fde5] * {
+  color: #70E36D !important;
+}
+.done_a_background[data-v-4d54fde5] {
+  background-color: #70E36D !important;
+}
+.done_b[data-v-4d54fde5] * {
+  color: #5CBDAE !important;
+}
+.done_b_background[data-v-4d54fde5] {
+  background-color: #5CBDAE !important;
+}
+.done_c[data-v-4d54fde5] * {
+  color: #5B7CE3 !important;
+}
+.done_c_background[data-v-4d54fde5] {
+  background-color: #5B7CE3 !important;
+}
+.done_d[data-v-4d54fde5] * {
+  color: #965be3 !important;
+}
+.done_d_background[data-v-4d54fde5] {
+  background-color: #965be3 !important;
+}
+.done_e[data-v-4d54fde5] * {
+  color: #e35b9d !important;
+}
+.done_e_background[data-v-4d54fde5] {
+  background-color: #e35b9d !important;
+}
+.done_f[data-v-4d54fde5] * {
+  color: white;
+  text-decoration: underline;
+  text-decoration-color: #E6655C;
+  text-decoration-thickness: 3px;
+}
+.done_f_background[data-v-4d54fde5] {
+  background-color: white !important;
+}
+.buttonLarge[data-v-4d54fde5] {
+  user-select: none;
+  -webkit-user-select: none;
+  flex: 1;
+  flex-grow: 0;
+  font-family: "pixeled";
+  font-size: 18px;
+  display: inline-block;
+  border: 4px solid white;
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  margin: 6px 4px;
+  font-size: 18px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 0px 10px white;
+  border-radius: 10px;
+}
+.buttonLarge[data-v-4d54fde5]:hover {
+  background: #8A0468;
+  box-shadow: inset 0 0 20px #C546C4;
+  color: white;
+}
+.buttonSmall[data-v-4d54fde5] {
+  text-decoration: none;
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: #bbbbbb;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.buttonSmall[data-v-4d54fde5]:hover {
+  background: #8A0468;
+  box-shadow: inset 0 0 20px #C546C4;
+  color: white;
+}
+.buttonSmall.isSelectedButton[data-v-4d54fde5] {
+  border-color: #E6F9AF;
+  color: #E6F9AF;
+}
+.buttonSmall.isDisabledButton[data-v-4d54fde5] {
+  border-color: #333333;
+  color: #333333;
+  cursor: not-allowed;
+}
+.buttonSmall.isDisabledButton[data-v-4d54fde5]:hover {
+  background: none;
+  box-shadow: none;
+  color: #333333;
+}
+.textSmall[data-v-4d54fde5] {
+  font-size: 10px;
+  line-height: 20px;
+  margin: 5px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.textMedium[data-v-4d54fde5] {
+  font-size: 14px;
+  line-height: 28px;
+  margin: 7px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.textLarge[data-v-4d54fde5] {
+  font-size: 18px;
+  line-height: 36px;
+  margin: 9px 0px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.textArial[data-v-4d54fde5] {
+  font-size: 18px !important;
+  font-family: "Arial", sans-serif !important;
+  font-weight: normal !important;
+}
+.clickableText[data-v-4d54fde5] {
+  text-decoration: none;
+  cursor: pointer;
+  color: #CFA569;
+}
+.clickableText[data-v-4d54fde5]:hover {
+  color: white;
+}
+.inputSmall[data-v-4d54fde5] {
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+  background: black;
+  border: 2px solid white;
+  color: white;
+  padding: 5px;
+  text-align: center;
+}
+.inputSmall[data-v-4d54fde5]:hover {
+  border-color: #C546C4;
+}
+.inputSmall[data-v-4d54fde5]:focus {
+  outline: none;
+  border-color: yellow;
+}
+.selectSmall[data-v-4d54fde5] {
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+  background: black;
+  border: 2px solid white;
+  color: white;
+  padding: 5px;
+  text-align: center;
+}
+.selectSmall[data-v-4d54fde5]:hover {
+  border-color: #C546C4;
+}
+.selectSmall[data-v-4d54fde5]:focus {
+  outline: none;
+  border-color: yellow;
+}
+.invertImageColor[data-v-4d54fde5] {
+  filter: invert(100%);
+}
+.pageContainer[data-v-4d54fde5] {
+  display: none;
+}
+.pageContainer.isVisible[data-v-4d54fde5] {
+  display: block;
+}
+[data-v-4d54fde5] .htmlContents * {
+  font-family: "Arial";
+  font-size: 18px;
+}
+[data-v-4d54fde5] .htmlContents a {
+  color: orange;
+  text-decoration: none;
+}
+[data-v-4d54fde5] .htmlContents a:hover {
+  color: yellow;
+}
+[data-v-4d54fde5] .noAntiAliasGlobal {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+}
+.textAndInput[data-v-4d54fde5] {
+  display: inline-flex;
+  width: 320px;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.textAndInput p[data-v-4d54fde5] {
+  text-align: left;
+}
+.textAndInput input[data-v-4d54fde5], .textAndInput select[data-v-4d54fde5] {
+  width: 140px;
+}
+.checkboxSmall[data-v-4d54fde5] {
+  /* Double-sized Checkboxes */
+  -ms-transform: scale(2); /* IE */
+  -moz-transform: scale(2); /* FF */
+  -webkit-transform: scale(2); /* Safari and Chrome */
+  -o-transform: scale(2); /* Opera */
+  transform: scale(2);
+  padding: 10px;
+  margin: 20px;
+}
+.popupContainer[data-v-4d54fde5] {
+  background: rgba(0, 0, 0, 0.8);
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#curtain[data-v-4d54fde5] {
+  background: black;
+  flex-direction: column;
+}
+.textLeftRight[data-v-4d54fde5] {
+  display: flex;
+  justify-content: space-between;
+}
+.textLeftRight .textRight[data-v-4d54fde5] {
+  text-align: right;
+}
+.limitMaxWidthOuter[data-v-4d54fde5] {
+  text-align: center;
+  max-height: 100vh;
+  overflow-y: scroll;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.limitMaxWidthOuter[data-v-4d54fde5]::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+.limitMaxWidthOuter .limitMaxWidthInner[data-v-4d54fde5] {
+  display: inline-block;
+  width: 100%;
+  min-width: 320px;
+  max-width: 680px;
+}
+.progressBarOuter[data-v-4d54fde5] {
+  display: inline-block;
+  background-color: #384E77;
+  margin-bottom: 16px;
+}
+.progressBarOuter .progressBarInner[data-v-4d54fde5] {
+  height: 10px;
+  background-color: #E6F9AF;
+}
+.cupProgressBarOuter[data-v-4d54fde5] {
+  display: inline-block;
+  background-color: #384E77;
+}
+.cupProgressBarOuter .cupProgressBarInner[data-v-4d54fde5] {
+  height: 6px;
+  background-color: #E6F9AF;
+}
+.mapListingDiffRow[data-v-4d54fde5] {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 7px;
+  border-radius: 10px;
+  text-align: right;
+}
+ul[data-v-4d54fde5] {
+  text-align: left;
+  font-size: 18px !important;
+  font-family: "Arial", sans-serif !important;
+  font-weight: normal !important;
+  color: #777777;
+}.noAntiAlias[data-v-20d3b8dd] {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+}
+.noScrollbar[data-v-20d3b8dd] {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.noScrollbar[data-v-20d3b8dd]::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+.noDrag[data-v-20d3b8dd] {
+  user-drag: none;
+  -webkit-user-drag: none;
+}
+.noHighlight[data-v-20d3b8dd] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hoverGrow[data-v-20d3b8dd] {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.hoverGrow[data-v-20d3b8dd]:hover {
+  transform: scale(1.25);
+}
+.invertColor[data-v-20d3b8dd] {
+  filter: invert(100%);
+}
+.hoverOutline[data-v-20d3b8dd] {
+  cursor: pointer;
+}
+.hoverOutline[data-v-20d3b8dd]:hover {
+  outline: 3px solid #fff;
+}
+.zeroOpacity[data-v-20d3b8dd] {
+  opacity: 0;
+}
+.colorEasy[data-v-20d3b8dd] {
+  color: #0FC47A;
+}
+.backgroundColorEasy[data-v-20d3b8dd] {
+  background-color: #0FC47A;
+}
+.colorMedium[data-v-20d3b8dd] {
+  color: #FFDF4C;
+}
+.backgroundColorMedium[data-v-20d3b8dd] {
+  background-color: #FFDF4C;
+}
+.colorHard[data-v-20d3b8dd] {
+  color: #FF4447;
+}
+.backgroundColorHard[data-v-20d3b8dd] {
+  background-color: #FF4447;
+}
+.colorDarker[data-v-20d3b8dd] {
+  color: #333333;
+}
+.colorDark[data-v-20d3b8dd] {
+  color: #18314F;
+}
+.colorBright[data-v-20d3b8dd] {
+  color: #384E77;
+}
+.colorBrighter[data-v-20d3b8dd] {
+  color: #E6F9AF;
+}
+.colorPink[data-v-20d3b8dd] {
+  color: #C546C4;
+}
+.colorPinkDark[data-v-20d3b8dd] {
+  color: #F421A7;
+}
+.colorP1[data-v-20d3b8dd] {
+  color: #70E36D;
+}
+.colorP2[data-v-20d3b8dd] {
+  color: #5CBDAE;
+}
+.colorP3[data-v-20d3b8dd] {
+  color: #5B7CE3;
+}
+.colorWhite[data-v-20d3b8dd] {
+  color: #FFFFFF;
+}
+.colorGreen[data-v-20d3b8dd] {
+  color: #56e04c;
+}
+.backgroundColorGreen[data-v-20d3b8dd] {
+  background-color: #56e04c;
+}
+.colorRed[data-v-20d3b8dd] {
+  color: #e04c4f !important;
+}
+.backgroundColorRed[data-v-20d3b8dd] {
+  background-color: #e04c4f;
+}
+.colorOrange[data-v-20d3b8dd] {
+  color: #e0804c;
+}
+.backgroundColorOrange[data-v-20d3b8dd] {
+  background-color: #e0804c;
+}
+.colorRed[data-v-20d3b8dd] {
+  color: #e04c4f !important;
+}
+.colorRed[data-v-20d3b8dd] * {
+  color: #e04c4f !important;
+}
+.colorGray1[data-v-20d3b8dd] {
+  color: #222222;
+}
+.colorGray2[data-v-20d3b8dd] {
+  color: #333333;
+}
+.colorGray3[data-v-20d3b8dd] {
+  color: #777777;
+}
+.colorGray4[data-v-20d3b8dd] {
+  color: #bbbbbb;
+}
+.colorGray5[data-v-20d3b8dd] {
+  color: #eeeeee;
+}
+.done_z[data-v-20d3b8dd] * {
+  color: #CFA569 !important;
+}
+.done_z_background[data-v-20d3b8dd] {
+  background-color: #CFA569 !important;
+}
+.done_a[data-v-20d3b8dd] * {
+  color: #70E36D !important;
+}
+.done_a_background[data-v-20d3b8dd] {
+  background-color: #70E36D !important;
+}
+.done_b[data-v-20d3b8dd] * {
+  color: #5CBDAE !important;
+}
+.done_b_background[data-v-20d3b8dd] {
+  background-color: #5CBDAE !important;
+}
+.done_c[data-v-20d3b8dd] * {
+  color: #5B7CE3 !important;
+}
+.done_c_background[data-v-20d3b8dd] {
+  background-color: #5B7CE3 !important;
+}
+.done_d[data-v-20d3b8dd] * {
+  color: #965be3 !important;
+}
+.done_d_background[data-v-20d3b8dd] {
+  background-color: #965be3 !important;
+}
+.done_e[data-v-20d3b8dd] * {
+  color: #e35b9d !important;
+}
+.done_e_background[data-v-20d3b8dd] {
+  background-color: #e35b9d !important;
+}
+.done_f[data-v-20d3b8dd] * {
+  color: white;
+  text-decoration: underline;
+  text-decoration-color: #E6655C;
+  text-decoration-thickness: 3px;
+}
+.done_f_background[data-v-20d3b8dd] {
+  background-color: white !important;
+}
+.buttonLarge[data-v-20d3b8dd] {
+  user-select: none;
+  -webkit-user-select: none;
+  flex: 1;
+  flex-grow: 0;
+  font-family: "pixeled";
+  font-size: 18px;
+  display: inline-block;
+  border: 4px solid white;
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  margin: 6px 4px;
+  font-size: 18px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 0px 10px white;
+  border-radius: 10px;
+}
+.buttonLarge[data-v-20d3b8dd]:hover {
+  background: #8A0468;
+  box-shadow: inset 0 0 20px #C546C4;
+  color: white;
+}
+.buttonSmall[data-v-20d3b8dd] {
+  text-decoration: none;
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: #bbbbbb;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.buttonSmall[data-v-20d3b8dd]:hover {
+  background: #8A0468;
+  box-shadow: inset 0 0 20px #C546C4;
+  color: white;
+}
+.buttonSmall.isSelectedButton[data-v-20d3b8dd] {
+  border-color: #E6F9AF;
+  color: #E6F9AF;
+}
+.buttonSmall.isDisabledButton[data-v-20d3b8dd] {
+  border-color: #333333;
+  color: #333333;
+  cursor: not-allowed;
+}
+.buttonSmall.isDisabledButton[data-v-20d3b8dd]:hover {
+  background: none;
+  box-shadow: none;
+  color: #333333;
+}
+.textSmall[data-v-20d3b8dd] {
+  font-size: 10px;
+  line-height: 20px;
+  margin: 5px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.textMedium[data-v-20d3b8dd] {
+  font-size: 14px;
+  line-height: 28px;
+  margin: 7px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.textLarge[data-v-20d3b8dd] {
+  font-size: 18px;
+  line-height: 36px;
+  margin: 9px 0px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.textArial[data-v-20d3b8dd] {
+  font-size: 18px !important;
+  font-family: "Arial", sans-serif !important;
+  font-weight: normal !important;
+}
+.clickableText[data-v-20d3b8dd] {
+  text-decoration: none;
+  cursor: pointer;
+  color: #CFA569;
+}
+.clickableText[data-v-20d3b8dd]:hover {
+  color: white;
+}
+.inputSmall[data-v-20d3b8dd] {
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+  background: black;
+  border: 2px solid white;
+  color: white;
+  padding: 5px;
+  text-align: center;
+}
+.inputSmall[data-v-20d3b8dd]:hover {
+  border-color: #C546C4;
+}
+.inputSmall[data-v-20d3b8dd]:focus {
+  outline: none;
+  border-color: yellow;
+}
+.selectSmall[data-v-20d3b8dd] {
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+  background: black;
+  border: 2px solid white;
+  color: white;
+  padding: 5px;
+  text-align: center;
+}
+.selectSmall[data-v-20d3b8dd]:hover {
+  border-color: #C546C4;
+}
+.selectSmall[data-v-20d3b8dd]:focus {
+  outline: none;
+  border-color: yellow;
+}
+.invertImageColor[data-v-20d3b8dd] {
+  filter: invert(100%);
+}
+.pageContainer[data-v-20d3b8dd] {
+  display: none;
+}
+.pageContainer.isVisible[data-v-20d3b8dd] {
+  display: block;
+}
+[data-v-20d3b8dd] .htmlContents * {
+  font-family: "Arial";
+  font-size: 18px;
+}
+[data-v-20d3b8dd] .htmlContents a {
+  color: orange;
+  text-decoration: none;
+}
+[data-v-20d3b8dd] .htmlContents a:hover {
+  color: yellow;
+}
+[data-v-20d3b8dd] .noAntiAliasGlobal {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+}
+.textAndInput[data-v-20d3b8dd] {
+  display: inline-flex;
+  width: 320px;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.textAndInput p[data-v-20d3b8dd] {
+  text-align: left;
+}
+.textAndInput input[data-v-20d3b8dd], .textAndInput select[data-v-20d3b8dd] {
+  width: 140px;
+}
+.checkboxSmall[data-v-20d3b8dd] {
+  /* Double-sized Checkboxes */
+  -ms-transform: scale(2); /* IE */
+  -moz-transform: scale(2); /* FF */
+  -webkit-transform: scale(2); /* Safari and Chrome */
+  -o-transform: scale(2); /* Opera */
+  transform: scale(2);
+  padding: 10px;
+  margin: 20px;
+}
+.popupContainer[data-v-20d3b8dd] {
+  background: rgba(0, 0, 0, 0.8);
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#curtain[data-v-20d3b8dd] {
+  background: black;
+  flex-direction: column;
+}
+.textLeftRight[data-v-20d3b8dd] {
+  display: flex;
+  justify-content: space-between;
+}
+.textLeftRight .textRight[data-v-20d3b8dd] {
+  text-align: right;
+}
+.limitMaxWidthOuter[data-v-20d3b8dd] {
+  text-align: center;
+  max-height: 100vh;
+  overflow-y: scroll;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.limitMaxWidthOuter[data-v-20d3b8dd]::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+.limitMaxWidthOuter .limitMaxWidthInner[data-v-20d3b8dd] {
+  display: inline-block;
+  width: 100%;
+  min-width: 320px;
+  max-width: 680px;
+}
+.progressBarOuter[data-v-20d3b8dd] {
+  display: inline-block;
+  background-color: #384E77;
+  margin-bottom: 16px;
+}
+.progressBarOuter .progressBarInner[data-v-20d3b8dd] {
+  height: 10px;
+  background-color: #E6F9AF;
+}
+.cupProgressBarOuter[data-v-20d3b8dd] {
+  display: inline-block;
+  background-color: #384E77;
+}
+.cupProgressBarOuter .cupProgressBarInner[data-v-20d3b8dd] {
+  height: 6px;
+  background-color: #E6F9AF;
+}
+.mapListingDiffRow[data-v-20d3b8dd] {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 7px;
+  border-radius: 10px;
+  text-align: right;
+}
+.loadingSpinner[data-v-20d3b8dd] {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+  margin: 20px;
+  width: 100px;
+  height: 100px;
+}.noAntiAlias[data-v-26a8b429] {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+}
+.noScrollbar[data-v-26a8b429] {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.noScrollbar[data-v-26a8b429]::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+.noDrag[data-v-26a8b429] {
+  user-drag: none;
+  -webkit-user-drag: none;
+}
+.noHighlight[data-v-26a8b429] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hoverGrow[data-v-26a8b429] {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.hoverGrow[data-v-26a8b429]:hover {
+  transform: scale(1.25);
+}
+.invertColor[data-v-26a8b429] {
+  filter: invert(100%);
+}
+.hoverOutline[data-v-26a8b429] {
+  cursor: pointer;
+}
+.hoverOutline[data-v-26a8b429]:hover {
+  outline: 3px solid #fff;
+}
+.zeroOpacity[data-v-26a8b429] {
+  opacity: 0;
+}
+.colorEasy[data-v-26a8b429] {
+  color: #0FC47A;
+}
+.backgroundColorEasy[data-v-26a8b429] {
+  background-color: #0FC47A;
+}
+.colorMedium[data-v-26a8b429] {
+  color: #FFDF4C;
+}
+.backgroundColorMedium[data-v-26a8b429] {
+  background-color: #FFDF4C;
+}
+.colorHard[data-v-26a8b429] {
+  color: #FF4447;
+}
+.backgroundColorHard[data-v-26a8b429] {
+  background-color: #FF4447;
+}
+.colorDarker[data-v-26a8b429] {
+  color: #333333;
+}
+.colorDark[data-v-26a8b429] {
+  color: #18314F;
+}
+.colorBright[data-v-26a8b429] {
+  color: #384E77;
+}
+.colorBrighter[data-v-26a8b429] {
+  color: #E6F9AF;
+}
+.colorPink[data-v-26a8b429] {
+  color: #C546C4;
+}
+.colorPinkDark[data-v-26a8b429] {
+  color: #F421A7;
+}
+.colorP1[data-v-26a8b429] {
+  color: #70E36D;
+}
+.colorP2[data-v-26a8b429] {
+  color: #5CBDAE;
+}
+.colorP3[data-v-26a8b429] {
+  color: #5B7CE3;
+}
+.colorWhite[data-v-26a8b429] {
+  color: #FFFFFF;
+}
+.colorGreen[data-v-26a8b429] {
+  color: #56e04c;
+}
+.backgroundColorGreen[data-v-26a8b429] {
+  background-color: #56e04c;
+}
+.colorRed[data-v-26a8b429] {
+  color: #e04c4f !important;
+}
+.backgroundColorRed[data-v-26a8b429] {
+  background-color: #e04c4f;
+}
+.colorOrange[data-v-26a8b429] {
+  color: #e0804c;
+}
+.backgroundColorOrange[data-v-26a8b429] {
+  background-color: #e0804c;
+}
+.colorRed[data-v-26a8b429] {
+  color: #e04c4f !important;
+}
+.colorRed[data-v-26a8b429] * {
+  color: #e04c4f !important;
+}
+.colorGray1[data-v-26a8b429] {
+  color: #222222;
+}
+.colorGray2[data-v-26a8b429] {
+  color: #333333;
+}
+.colorGray3[data-v-26a8b429] {
+  color: #777777;
+}
+.colorGray4[data-v-26a8b429] {
+  color: #bbbbbb;
+}
+.colorGray5[data-v-26a8b429] {
+  color: #eeeeee;
+}
+.done_z[data-v-26a8b429] * {
+  color: #CFA569 !important;
+}
+.done_z_background[data-v-26a8b429] {
+  background-color: #CFA569 !important;
+}
+.done_a[data-v-26a8b429] * {
+  color: #70E36D !important;
+}
+.done_a_background[data-v-26a8b429] {
+  background-color: #70E36D !important;
+}
+.done_b[data-v-26a8b429] * {
+  color: #5CBDAE !important;
+}
+.done_b_background[data-v-26a8b429] {
+  background-color: #5CBDAE !important;
+}
+.done_c[data-v-26a8b429] * {
+  color: #5B7CE3 !important;
+}
+.done_c_background[data-v-26a8b429] {
+  background-color: #5B7CE3 !important;
+}
+.done_d[data-v-26a8b429] * {
+  color: #965be3 !important;
+}
+.done_d_background[data-v-26a8b429] {
+  background-color: #965be3 !important;
+}
+.done_e[data-v-26a8b429] * {
+  color: #e35b9d !important;
+}
+.done_e_background[data-v-26a8b429] {
+  background-color: #e35b9d !important;
+}
+.done_f[data-v-26a8b429] * {
+  color: white;
+  text-decoration: underline;
+  text-decoration-color: #E6655C;
+  text-decoration-thickness: 3px;
+}
+.done_f_background[data-v-26a8b429] {
+  background-color: white !important;
+}
+.buttonLarge[data-v-26a8b429] {
+  user-select: none;
+  -webkit-user-select: none;
+  flex: 1;
+  flex-grow: 0;
+  font-family: "pixeled";
+  font-size: 18px;
+  display: inline-block;
+  border: 4px solid white;
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  margin: 6px 4px;
+  font-size: 18px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 0px 10px white;
+  border-radius: 10px;
+}
+.buttonLarge[data-v-26a8b429]:hover {
+  background: #8A0468;
+  box-shadow: inset 0 0 20px #C546C4;
+  color: white;
+}
+.buttonSmall[data-v-26a8b429] {
+  text-decoration: none;
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: #bbbbbb;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.buttonSmall[data-v-26a8b429]:hover {
+  background: #8A0468;
+  box-shadow: inset 0 0 20px #C546C4;
+  color: white;
+}
+.buttonSmall.isSelectedButton[data-v-26a8b429] {
+  border-color: #E6F9AF;
+  color: #E6F9AF;
+}
+.buttonSmall.isDisabledButton[data-v-26a8b429] {
+  border-color: #333333;
+  color: #333333;
+  cursor: not-allowed;
+}
+.buttonSmall.isDisabledButton[data-v-26a8b429]:hover {
+  background: none;
+  box-shadow: none;
+  color: #333333;
+}
+.textSmall[data-v-26a8b429] {
+  font-size: 10px;
+  line-height: 20px;
+  margin: 5px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.textMedium[data-v-26a8b429] {
+  font-size: 14px;
+  line-height: 28px;
+  margin: 7px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.textLarge[data-v-26a8b429] {
+  font-size: 18px;
+  line-height: 36px;
+  margin: 9px 0px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.textArial[data-v-26a8b429] {
+  font-size: 18px !important;
+  font-family: "Arial", sans-serif !important;
+  font-weight: normal !important;
+}
+.clickableText[data-v-26a8b429] {
+  text-decoration: none;
+  cursor: pointer;
+  color: #CFA569;
+}
+.clickableText[data-v-26a8b429]:hover {
+  color: white;
+}
+.inputSmall[data-v-26a8b429] {
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+  background: black;
+  border: 2px solid white;
+  color: white;
+  padding: 5px;
+  text-align: center;
+}
+.inputSmall[data-v-26a8b429]:hover {
+  border-color: #C546C4;
+}
+.inputSmall[data-v-26a8b429]:focus {
+  outline: none;
+  border-color: yellow;
+}
+.selectSmall[data-v-26a8b429] {
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+  background: black;
+  border: 2px solid white;
+  color: white;
+  padding: 5px;
+  text-align: center;
+}
+.selectSmall[data-v-26a8b429]:hover {
+  border-color: #C546C4;
+}
+.selectSmall[data-v-26a8b429]:focus {
+  outline: none;
+  border-color: yellow;
+}
+.invertImageColor[data-v-26a8b429] {
+  filter: invert(100%);
+}
+.pageContainer[data-v-26a8b429] {
+  display: none;
+}
+.pageContainer.isVisible[data-v-26a8b429] {
+  display: block;
+}
+[data-v-26a8b429] .htmlContents * {
+  font-family: "Arial";
+  font-size: 18px;
+}
+[data-v-26a8b429] .htmlContents a {
+  color: orange;
+  text-decoration: none;
+}
+[data-v-26a8b429] .htmlContents a:hover {
+  color: yellow;
+}
+[data-v-26a8b429] .noAntiAliasGlobal {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+}
+.textAndInput[data-v-26a8b429] {
+  display: inline-flex;
+  width: 320px;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.textAndInput p[data-v-26a8b429] {
+  text-align: left;
+}
+.textAndInput input[data-v-26a8b429], .textAndInput select[data-v-26a8b429] {
+  width: 140px;
+}
+.checkboxSmall[data-v-26a8b429] {
+  /* Double-sized Checkboxes */
+  -ms-transform: scale(2); /* IE */
+  -moz-transform: scale(2); /* FF */
+  -webkit-transform: scale(2); /* Safari and Chrome */
+  -o-transform: scale(2); /* Opera */
+  transform: scale(2);
+  padding: 10px;
+  margin: 20px;
+}
+.popupContainer[data-v-26a8b429] {
+  background: rgba(0, 0, 0, 0.8);
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#curtain[data-v-26a8b429] {
+  background: black;
+  flex-direction: column;
+}
+.textLeftRight[data-v-26a8b429] {
+  display: flex;
+  justify-content: space-between;
+}
+.textLeftRight .textRight[data-v-26a8b429] {
+  text-align: right;
+}
+.limitMaxWidthOuter[data-v-26a8b429] {
+  text-align: center;
+  max-height: 100vh;
+  overflow-y: scroll;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.limitMaxWidthOuter[data-v-26a8b429]::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+.limitMaxWidthOuter .limitMaxWidthInner[data-v-26a8b429] {
+  display: inline-block;
+  width: 100%;
+  min-width: 320px;
+  max-width: 680px;
+}
+.progressBarOuter[data-v-26a8b429] {
+  display: inline-block;
+  background-color: #384E77;
+  margin-bottom: 16px;
+}
+.progressBarOuter .progressBarInner[data-v-26a8b429] {
+  height: 10px;
+  background-color: #E6F9AF;
+}
+.cupProgressBarOuter[data-v-26a8b429] {
+  display: inline-block;
+  background-color: #384E77;
+}
+.cupProgressBarOuter .cupProgressBarInner[data-v-26a8b429] {
+  height: 6px;
+  background-color: #E6F9AF;
+}
+.mapListingDiffRow[data-v-26a8b429] {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 7px;
+  border-radius: 10px;
+  text-align: right;
+}.noAntiAlias[data-v-c4a98596] {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+}
+.noScrollbar[data-v-c4a98596] {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.noScrollbar[data-v-c4a98596]::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+.noDrag[data-v-c4a98596] {
+  user-drag: none;
+  -webkit-user-drag: none;
+}
+.noHighlight[data-v-c4a98596] {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hoverGrow[data-v-c4a98596] {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.hoverGrow[data-v-c4a98596]:hover {
+  transform: scale(1.25);
+}
+.invertColor[data-v-c4a98596] {
+  filter: invert(100%);
+}
+.hoverOutline[data-v-c4a98596] {
+  cursor: pointer;
+}
+.hoverOutline[data-v-c4a98596]:hover {
+  outline: 3px solid #fff;
+}
+.zeroOpacity[data-v-c4a98596] {
+  opacity: 0;
+}
+.colorEasy[data-v-c4a98596] {
+  color: #0FC47A;
+}
+.backgroundColorEasy[data-v-c4a98596] {
+  background-color: #0FC47A;
+}
+.colorMedium[data-v-c4a98596] {
+  color: #FFDF4C;
+}
+.backgroundColorMedium[data-v-c4a98596] {
+  background-color: #FFDF4C;
+}
+.colorHard[data-v-c4a98596] {
+  color: #FF4447;
+}
+.backgroundColorHard[data-v-c4a98596] {
+  background-color: #FF4447;
+}
+.colorDarker[data-v-c4a98596] {
+  color: #333333;
+}
+.colorDark[data-v-c4a98596] {
+  color: #18314F;
+}
+.colorBright[data-v-c4a98596] {
+  color: #384E77;
+}
+.colorBrighter[data-v-c4a98596] {
+  color: #E6F9AF;
+}
+.colorPink[data-v-c4a98596] {
+  color: #C546C4;
+}
+.colorPinkDark[data-v-c4a98596] {
+  color: #F421A7;
+}
+.colorP1[data-v-c4a98596] {
+  color: #70E36D;
+}
+.colorP2[data-v-c4a98596] {
+  color: #5CBDAE;
+}
+.colorP3[data-v-c4a98596] {
+  color: #5B7CE3;
+}
+.colorWhite[data-v-c4a98596] {
+  color: #FFFFFF;
+}
+.colorGreen[data-v-c4a98596] {
+  color: #56e04c;
+}
+.backgroundColorGreen[data-v-c4a98596] {
+  background-color: #56e04c;
+}
+.colorRed[data-v-c4a98596] {
+  color: #e04c4f !important;
+}
+.backgroundColorRed[data-v-c4a98596] {
+  background-color: #e04c4f;
+}
+.colorOrange[data-v-c4a98596] {
+  color: #e0804c;
+}
+.backgroundColorOrange[data-v-c4a98596] {
+  background-color: #e0804c;
+}
+.colorRed[data-v-c4a98596] {
+  color: #e04c4f !important;
+}
+.colorRed[data-v-c4a98596] * {
+  color: #e04c4f !important;
+}
+.colorGray1[data-v-c4a98596] {
+  color: #222222;
+}
+.colorGray2[data-v-c4a98596] {
+  color: #333333;
+}
+.colorGray3[data-v-c4a98596] {
+  color: #777777;
+}
+.colorGray4[data-v-c4a98596] {
+  color: #bbbbbb;
+}
+.colorGray5[data-v-c4a98596] {
+  color: #eeeeee;
+}
+.done_z[data-v-c4a98596] * {
+  color: #CFA569 !important;
+}
+.done_z_background[data-v-c4a98596] {
+  background-color: #CFA569 !important;
+}
+.done_a[data-v-c4a98596] * {
+  color: #70E36D !important;
+}
+.done_a_background[data-v-c4a98596] {
+  background-color: #70E36D !important;
+}
+.done_b[data-v-c4a98596] * {
+  color: #5CBDAE !important;
+}
+.done_b_background[data-v-c4a98596] {
+  background-color: #5CBDAE !important;
+}
+.done_c[data-v-c4a98596] * {
+  color: #5B7CE3 !important;
+}
+.done_c_background[data-v-c4a98596] {
+  background-color: #5B7CE3 !important;
+}
+.done_d[data-v-c4a98596] * {
+  color: #965be3 !important;
+}
+.done_d_background[data-v-c4a98596] {
+  background-color: #965be3 !important;
+}
+.done_e[data-v-c4a98596] * {
+  color: #e35b9d !important;
+}
+.done_e_background[data-v-c4a98596] {
+  background-color: #e35b9d !important;
+}
+.done_f[data-v-c4a98596] * {
+  color: white;
+  text-decoration: underline;
+  text-decoration-color: #E6655C;
+  text-decoration-thickness: 3px;
+}
+.done_f_background[data-v-c4a98596] {
+  background-color: white !important;
+}
+.buttonLarge[data-v-c4a98596] {
+  user-select: none;
+  -webkit-user-select: none;
+  flex: 1;
+  flex-grow: 0;
+  font-family: "pixeled";
+  font-size: 18px;
+  display: inline-block;
+  border: 4px solid white;
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  margin: 6px 4px;
+  font-size: 18px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 0px 10px white;
+  border-radius: 10px;
+}
+.buttonLarge[data-v-c4a98596]:hover {
+  background: #8A0468;
+  box-shadow: inset 0 0 20px #C546C4;
+  color: white;
+}
+.buttonSmall[data-v-c4a98596] {
+  text-decoration: none;
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: #bbbbbb;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.buttonSmall[data-v-c4a98596]:hover {
+  background: #8A0468;
+  box-shadow: inset 0 0 20px #C546C4;
+  color: white;
+}
+.buttonSmall.isSelectedButton[data-v-c4a98596] {
+  border-color: #E6F9AF;
+  color: #E6F9AF;
+}
+.buttonSmall.isDisabledButton[data-v-c4a98596] {
+  border-color: #333333;
+  color: #333333;
+  cursor: not-allowed;
+}
+.buttonSmall.isDisabledButton[data-v-c4a98596]:hover {
+  background: none;
+  box-shadow: none;
+  color: #333333;
+}
+.textSmall[data-v-c4a98596] {
+  font-size: 10px;
+  line-height: 20px;
+  margin: 5px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.textMedium[data-v-c4a98596] {
+  font-size: 14px;
+  line-height: 28px;
+  margin: 7px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.textLarge[data-v-c4a98596] {
+  font-size: 18px;
+  line-height: 36px;
+  margin: 9px 0px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.textArial[data-v-c4a98596] {
+  font-size: 18px !important;
+  font-family: "Arial", sans-serif !important;
+  font-weight: normal !important;
+}
+.clickableText[data-v-c4a98596] {
+  text-decoration: none;
+  cursor: pointer;
+  color: #CFA569;
+}
+.clickableText[data-v-c4a98596]:hover {
+  color: white;
+}
+.inputSmall[data-v-c4a98596] {
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+  background: black;
+  border: 2px solid white;
+  color: white;
+  padding: 5px;
+  text-align: center;
+}
+.inputSmall[data-v-c4a98596]:hover {
+  border-color: #C546C4;
+}
+.inputSmall[data-v-c4a98596]:focus {
+  outline: none;
+  border-color: yellow;
+}
+.selectSmall[data-v-c4a98596] {
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+  background: black;
+  border: 2px solid white;
+  color: white;
+  padding: 5px;
+  text-align: center;
+}
+.selectSmall[data-v-c4a98596]:hover {
+  border-color: #C546C4;
+}
+.selectSmall[data-v-c4a98596]:focus {
+  outline: none;
+  border-color: yellow;
+}
+.invertImageColor[data-v-c4a98596] {
+  filter: invert(100%);
+}
+.pageContainer[data-v-c4a98596] {
+  display: none;
+}
+.pageContainer.isVisible[data-v-c4a98596] {
+  display: block;
+}
+[data-v-c4a98596] .htmlContents * {
+  font-family: "Arial";
+  font-size: 18px;
+}
+[data-v-c4a98596] .htmlContents a {
+  color: orange;
+  text-decoration: none;
+}
+[data-v-c4a98596] .htmlContents a:hover {
+  color: yellow;
+}
+[data-v-c4a98596] .noAntiAliasGlobal {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+}
+.textAndInput[data-v-c4a98596] {
+  display: inline-flex;
+  width: 320px;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.textAndInput p[data-v-c4a98596] {
+  text-align: left;
+}
+.textAndInput input[data-v-c4a98596], .textAndInput select[data-v-c4a98596] {
+  width: 140px;
+}
+.checkboxSmall[data-v-c4a98596] {
+  /* Double-sized Checkboxes */
+  -ms-transform: scale(2); /* IE */
+  -moz-transform: scale(2); /* FF */
+  -webkit-transform: scale(2); /* Safari and Chrome */
+  -o-transform: scale(2); /* Opera */
+  transform: scale(2);
+  padding: 10px;
+  margin: 20px;
+}
+.popupContainer[data-v-c4a98596] {
+  background: rgba(0, 0, 0, 0.8);
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+#curtain[data-v-c4a98596] {
+  background: black;
+  flex-direction: column;
+}
+.textLeftRight[data-v-c4a98596] {
+  display: flex;
+  justify-content: space-between;
+}
+.textLeftRight .textRight[data-v-c4a98596] {
+  text-align: right;
+}
+.limitMaxWidthOuter[data-v-c4a98596] {
+  text-align: center;
+  max-height: 100vh;
+  overflow-y: scroll;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.limitMaxWidthOuter[data-v-c4a98596]::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+.limitMaxWidthOuter .limitMaxWidthInner[data-v-c4a98596] {
+  display: inline-block;
+  width: 100%;
+  min-width: 320px;
+  max-width: 680px;
+}
+.progressBarOuter[data-v-c4a98596] {
+  display: inline-block;
+  background-color: #384E77;
+  margin-bottom: 16px;
+}
+.progressBarOuter .progressBarInner[data-v-c4a98596] {
+  height: 10px;
+  background-color: #E6F9AF;
+}
+.cupProgressBarOuter[data-v-c4a98596] {
+  display: inline-block;
+  background-color: #384E77;
+}
+.cupProgressBarOuter .cupProgressBarInner[data-v-c4a98596] {
+  height: 6px;
+  background-color: #E6F9AF;
+}
+.mapListingDiffRow[data-v-c4a98596] {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 7px;
+  border-radius: 10px;
+  text-align: right;
+}
+.crashedMain[data-v-c4a98596] {
+  padding: 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.crashedMain .crashedBody[data-v-c4a98596] {
+  width: 100%;
+  max-width: 320px;
+  font-size: 18px !important;
+  font-family: "Arial", sans-serif !important;
+  font-weight: normal !important;
+}
+.crashedMain .crashedBody .crashedTitle[data-v-c4a98596] {
+  font-size: 18px;
+  line-height: 36px;
+  margin: 9px 0px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+  color: #C546C4;
+  text-align: center;
+}
+.crashedMain .crashedBody img[data-v-c4a98596] {
+  width: 100%;
+  max-width: 360px;
+}.noAntiAlias {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+}
+
+.noScrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.noScrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+.noDrag {
+  user-drag: none;
+  -webkit-user-drag: none;
+}
+
+.noHighlight {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hoverGrow {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.hoverGrow:hover {
+  transform: scale(1.25);
+}
+
+.invertColor {
+  filter: invert(100%);
+}
+
+.hoverOutline {
+  cursor: pointer;
+}
+.hoverOutline:hover {
+  outline: 3px solid #fff;
+}
+
+.zeroOpacity {
+  opacity: 0;
+}
+
+.colorEasy {
+  color: #0FC47A;
+}
+
+.backgroundColorEasy {
+  background-color: #0FC47A;
+}
+
+.colorMedium {
+  color: #FFDF4C;
+}
+
+.backgroundColorMedium {
+  background-color: #FFDF4C;
+}
+
+.colorHard {
+  color: #FF4447;
+}
+
+.backgroundColorHard {
+  background-color: #FF4447;
+}
+
+.colorDarker {
+  color: #333333;
+}
+
+.colorDark {
+  color: #18314F;
+}
+
+.colorBright {
+  color: #384E77;
+}
+
+.colorBrighter {
+  color: #E6F9AF;
+}
+
+.colorPink {
+  color: #C546C4;
+}
+
+.colorPinkDark {
+  color: #F421A7;
+}
+
+.colorP1 {
+  color: #70E36D;
+}
+
+.colorP2 {
+  color: #5CBDAE;
+}
+
+.colorP3 {
+  color: #5B7CE3;
+}
+
+.colorWhite {
+  color: #FFFFFF;
+}
+
+.colorGreen {
+  color: #56e04c;
+}
+
+.backgroundColorGreen {
+  background-color: #56e04c;
+}
+
+.colorRed {
+  color: #e04c4f !important;
+}
+
+.backgroundColorRed {
+  background-color: #e04c4f;
+}
+
+.colorOrange {
+  color: #e0804c;
+}
+
+.backgroundColorOrange {
+  background-color: #e0804c;
+}
+
+.colorRed {
+  color: #e04c4f !important;
+}
+
+.colorRed * {
+  color: #e04c4f !important;
+}
+
+.colorGray1 {
+  color: #222222;
+}
+
+.colorGray2 {
+  color: #333333;
+}
+
+.colorGray3 {
+  color: #777777;
+}
+
+.colorGray4 {
+  color: #bbbbbb;
+}
+
+.colorGray5 {
+  color: #eeeeee;
+}
+
+.done_z * {
+  color: #CFA569 !important;
+}
+
+.done_z_background {
+  background-color: #CFA569 !important;
+}
+
+.done_a * {
+  color: #70E36D !important;
+}
+
+.done_a_background {
+  background-color: #70E36D !important;
+}
+
+.done_b * {
+  color: #5CBDAE !important;
+}
+
+.done_b_background {
+  background-color: #5CBDAE !important;
+}
+
+.done_c * {
+  color: #5B7CE3 !important;
+}
+
+.done_c_background {
+  background-color: #5B7CE3 !important;
+}
+
+.done_d * {
+  color: #965be3 !important;
+}
+
+.done_d_background {
+  background-color: #965be3 !important;
+}
+
+.done_e * {
+  color: #e35b9d !important;
+}
+
+.done_e_background {
+  background-color: #e35b9d !important;
+}
+
+.done_f * {
+  color: white;
+  text-decoration: underline;
+  text-decoration-color: #E6655C;
+  text-decoration-thickness: 3px;
+}
+
+.done_f_background {
+  background-color: white !important;
+}
+
+.buttonLarge {
+  user-select: none;
+  -webkit-user-select: none;
+  flex: 1;
+  flex-grow: 0;
+  font-family: "pixeled";
+  font-size: 18px;
+  display: inline-block;
+  border: 4px solid white;
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  margin: 6px 4px;
+  font-size: 18px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 0px 10px white;
+  border-radius: 10px;
+}
+.buttonLarge:hover {
+  background: #8A0468;
+  box-shadow: inset 0 0 20px #C546C4;
+  color: white;
+}
+
+.buttonSmall {
+  text-decoration: none;
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: #bbbbbb;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.buttonSmall:hover {
+  background: #8A0468;
+  box-shadow: inset 0 0 20px #C546C4;
+  color: white;
+}
+.buttonSmall.isSelectedButton {
+  border-color: #E6F9AF;
+  color: #E6F9AF;
+}
+.buttonSmall.isDisabledButton {
+  border-color: #333333;
+  color: #333333;
+  cursor: not-allowed;
+}
+.buttonSmall.isDisabledButton:hover {
+  background: none;
+  box-shadow: none;
+  color: #333333;
+}
+
+.textSmall {
+  font-size: 10px;
+  line-height: 20px;
+  margin: 5px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+
+.textMedium {
+  font-size: 14px;
+  line-height: 28px;
+  margin: 7px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+
+.textLarge {
+  font-size: 18px;
+  line-height: 36px;
+  margin: 9px 0px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+
+.textArial {
+  font-size: 18px !important;
+  font-family: "Arial", sans-serif !important;
+  font-weight: normal !important;
+}
+
+.clickableText {
+  text-decoration: none;
+  cursor: pointer;
+  color: #CFA569;
+}
+.clickableText:hover {
+  color: white;
+}
+
+.inputSmall {
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+  background: black;
+  border: 2px solid white;
+  color: white;
+  padding: 5px;
+  text-align: center;
+}
+.inputSmall:hover {
+  border-color: #C546C4;
+}
+.inputSmall:focus {
+  outline: none;
+  border-color: yellow;
+}
+
+.selectSmall {
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+  background: black;
+  border: 2px solid white;
+  color: white;
+  padding: 5px;
+  text-align: center;
+}
+.selectSmall:hover {
+  border-color: #C546C4;
+}
+.selectSmall:focus {
+  outline: none;
+  border-color: yellow;
+}
+
+.invertImageColor {
+  filter: invert(100%);
+}
+
+.pageContainer {
+  display: none;
+}
+.pageContainer.isVisible {
+  display: block;
+}
+
+:deep(.htmlContents) * {
+  font-family: "Arial";
+  font-size: 18px;
+}
+:deep(.htmlContents) a {
+  color: orange;
+  text-decoration: none;
+}
+:deep(.htmlContents) a:hover {
+  color: yellow;
+}
+
+:deep(.noAntiAliasGlobal) {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+}
+
+.textAndInput {
+  display: inline-flex;
+  width: 320px;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.textAndInput p {
+  text-align: left;
+}
+.textAndInput input, .textAndInput select {
+  width: 140px;
+}
+
+.checkboxSmall {
+  /* Double-sized Checkboxes */
+  -ms-transform: scale(2); /* IE */
+  -moz-transform: scale(2); /* FF */
+  -webkit-transform: scale(2); /* Safari and Chrome */
+  -o-transform: scale(2); /* Opera */
+  transform: scale(2);
+  padding: 10px;
+  margin: 20px;
+}
+
+.popupContainer {
+  background: rgba(0, 0, 0, 0.8);
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#curtain {
+  background: black;
+  flex-direction: column;
+}
+
+.textLeftRight {
+  display: flex;
+  justify-content: space-between;
+}
+.textLeftRight .textRight {
+  text-align: right;
+}
+
+.limitMaxWidthOuter {
+  text-align: center;
+  max-height: 100vh;
+  overflow-y: scroll;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.limitMaxWidthOuter::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+.limitMaxWidthOuter .limitMaxWidthInner {
+  display: inline-block;
+  width: 100%;
+  min-width: 320px;
+  max-width: 680px;
+}
+
+.progressBarOuter {
+  display: inline-block;
+  background-color: #384E77;
+  margin-bottom: 16px;
+}
+.progressBarOuter .progressBarInner {
+  height: 10px;
+  background-color: #E6F9AF;
+}
+
+.cupProgressBarOuter {
+  display: inline-block;
+  background-color: #384E77;
+}
+.cupProgressBarOuter .cupProgressBarInner {
+  height: 6px;
+  background-color: #E6F9AF;
+}
+
+.mapListingDiffRow {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 7px;
+  border-radius: 10px;
+  text-align: right;
+}.noAntiAlias {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+}
+
+.noScrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.noScrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+.noDrag {
+  user-drag: none;
+  -webkit-user-drag: none;
+}
+
+.noHighlight {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hoverGrow {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.hoverGrow:hover {
+  transform: scale(1.25);
+}
+
+.invertColor {
+  filter: invert(100%);
+}
+
+.hoverOutline {
+  cursor: pointer;
+}
+.hoverOutline:hover {
+  outline: 3px solid #fff;
+}
+
+.zeroOpacity {
+  opacity: 0;
+}
+
+.colorEasy {
+  color: #0FC47A;
+}
+
+.backgroundColorEasy {
+  background-color: #0FC47A;
+}
+
+.colorMedium {
+  color: #FFDF4C;
+}
+
+.backgroundColorMedium {
+  background-color: #FFDF4C;
+}
+
+.colorHard {
+  color: #FF4447;
+}
+
+.backgroundColorHard {
+  background-color: #FF4447;
+}
+
+.colorDarker {
+  color: #333333;
+}
+
+.colorDark {
+  color: #18314F;
+}
+
+.colorBright {
+  color: #384E77;
+}
+
+.colorBrighter {
+  color: #E6F9AF;
+}
+
+.colorPink {
+  color: #C546C4;
+}
+
+.colorPinkDark {
+  color: #F421A7;
+}
+
+.colorP1 {
+  color: #70E36D;
+}
+
+.colorP2 {
+  color: #5CBDAE;
+}
+
+.colorP3 {
+  color: #5B7CE3;
+}
+
+.colorWhite {
+  color: #FFFFFF;
+}
+
+.colorGreen {
+  color: #56e04c;
+}
+
+.backgroundColorGreen {
+  background-color: #56e04c;
+}
+
+.colorRed {
+  color: #e04c4f !important;
+}
+
+.backgroundColorRed {
+  background-color: #e04c4f;
+}
+
+.colorOrange {
+  color: #e0804c;
+}
+
+.backgroundColorOrange {
+  background-color: #e0804c;
+}
+
+.colorRed {
+  color: #e04c4f !important;
+}
+
+.colorRed * {
+  color: #e04c4f !important;
+}
+
+.colorGray1 {
+  color: #222222;
+}
+
+.colorGray2 {
+  color: #333333;
+}
+
+.colorGray3 {
+  color: #777777;
+}
+
+.colorGray4 {
+  color: #bbbbbb;
+}
+
+.colorGray5 {
+  color: #eeeeee;
+}
+
+.done_z * {
+  color: #CFA569 !important;
+}
+
+.done_z_background {
+  background-color: #CFA569 !important;
+}
+
+.done_a * {
+  color: #70E36D !important;
+}
+
+.done_a_background {
+  background-color: #70E36D !important;
+}
+
+.done_b * {
+  color: #5CBDAE !important;
+}
+
+.done_b_background {
+  background-color: #5CBDAE !important;
+}
+
+.done_c * {
+  color: #5B7CE3 !important;
+}
+
+.done_c_background {
+  background-color: #5B7CE3 !important;
+}
+
+.done_d * {
+  color: #965be3 !important;
+}
+
+.done_d_background {
+  background-color: #965be3 !important;
+}
+
+.done_e * {
+  color: #e35b9d !important;
+}
+
+.done_e_background {
+  background-color: #e35b9d !important;
+}
+
+.done_f * {
+  color: white;
+  text-decoration: underline;
+  text-decoration-color: #E6655C;
+  text-decoration-thickness: 3px;
+}
+
+.done_f_background {
+  background-color: white !important;
+}
+
+.buttonLarge {
+  user-select: none;
+  -webkit-user-select: none;
+  flex: 1;
+  flex-grow: 0;
+  font-family: "pixeled";
+  font-size: 18px;
+  display: inline-block;
+  border: 4px solid white;
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  margin: 6px 4px;
+  font-size: 18px;
+  cursor: pointer;
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: 0px 0px 10px white;
+  border-radius: 10px;
+}
+.buttonLarge:hover {
+  background: #8A0468;
+  box-shadow: inset 0 0 20px #C546C4;
+  color: white;
+}
+
+.buttonSmall {
+  text-decoration: none;
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: #bbbbbb;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+}
+.buttonSmall:hover {
+  background: #8A0468;
+  box-shadow: inset 0 0 20px #C546C4;
+  color: white;
+}
+.buttonSmall.isSelectedButton {
+  border-color: #E6F9AF;
+  color: #E6F9AF;
+}
+.buttonSmall.isDisabledButton {
+  border-color: #333333;
+  color: #333333;
+  cursor: not-allowed;
+}
+.buttonSmall.isDisabledButton:hover {
+  background: none;
+  box-shadow: none;
+  color: #333333;
+}
+
+.textSmall {
+  font-size: 10px;
+  line-height: 20px;
+  margin: 5px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+
+.textMedium {
+  font-size: 14px;
+  line-height: 28px;
+  margin: 7px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+
+.textLarge {
+  font-size: 18px;
+  line-height: 36px;
+  margin: 9px 0px;
+  font-weight: normal;
+  font-family: "pixeled", Arial, sans-serif;
+}
+
+.textArial {
+  font-size: 18px !important;
+  font-family: "Arial", sans-serif !important;
+  font-weight: normal !important;
+}
+
+.clickableText {
+  text-decoration: none;
+  cursor: pointer;
+  color: #CFA569;
+}
+.clickableText:hover {
+  color: white;
+}
+
+.inputSmall {
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+  background: black;
+  border: 2px solid white;
+  color: white;
+  padding: 5px;
+  text-align: center;
+}
+.inputSmall:hover {
+  border-color: #C546C4;
+}
+.inputSmall:focus {
+  outline: none;
+  border-color: yellow;
+}
+
+.selectSmall {
+  display: inline-block;
+  font-size: 10px;
+  border: 2px solid #bbbbbb;
+  border-radius: 10px;
+  color: white;
+  cursor: pointer;
+  padding: 8px 4px;
+  margin: 5px;
+  font-family: "pixeled", Arial, sans-serif;
+  background: black;
+  border: 2px solid white;
+  color: white;
+  padding: 5px;
+  text-align: center;
+}
+.selectSmall:hover {
+  border-color: #C546C4;
+}
+.selectSmall:focus {
+  outline: none;
+  border-color: yellow;
+}
+
+.invertImageColor {
+  filter: invert(100%);
+}
+
+.pageContainer {
+  display: none;
+}
+.pageContainer.isVisible {
+  display: block;
+}
+
+:deep(.htmlContents) * {
+  font-family: "Arial";
+  font-size: 18px;
+}
+:deep(.htmlContents) a {
+  color: orange;
+  text-decoration: none;
+}
+:deep(.htmlContents) a:hover {
+  color: yellow;
+}
+
+:deep(.noAntiAliasGlobal) {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+}
+
+.textAndInput {
+  display: inline-flex;
+  width: 320px;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-between;
+}
+.textAndInput p {
+  text-align: left;
+}
+.textAndInput input, .textAndInput select {
+  width: 140px;
+}
+
+.checkboxSmall {
+  /* Double-sized Checkboxes */
+  -ms-transform: scale(2); /* IE */
+  -moz-transform: scale(2); /* FF */
+  -webkit-transform: scale(2); /* Safari and Chrome */
+  -o-transform: scale(2); /* Opera */
+  transform: scale(2);
+  padding: 10px;
+  margin: 20px;
+}
+
+.popupContainer {
+  background: rgba(0, 0, 0, 0.8);
+  position: fixed;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#curtain {
+  background: black;
+  flex-direction: column;
+}
+
+.textLeftRight {
+  display: flex;
+  justify-content: space-between;
+}
+.textLeftRight .textRight {
+  text-align: right;
+}
+
+.limitMaxWidthOuter {
+  text-align: center;
+  max-height: 100vh;
+  overflow-y: scroll;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.limitMaxWidthOuter::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+.limitMaxWidthOuter .limitMaxWidthInner {
+  display: inline-block;
+  width: 100%;
+  min-width: 320px;
+  max-width: 680px;
+}
+
+.progressBarOuter {
+  display: inline-block;
+  background-color: #384E77;
+  margin-bottom: 16px;
+}
+.progressBarOuter .progressBarInner {
+  height: 10px;
+  background-color: #E6F9AF;
+}
+
+.cupProgressBarOuter {
+  display: inline-block;
+  background-color: #384E77;
+}
+.cupProgressBarOuter .cupProgressBarInner {
+  height: 6px;
+  background-color: #E6F9AF;
+}
+
+.mapListingDiffRow {
+  background: rgba(0, 0, 0, 0.3);
+  padding: 7px;
+  border-radius: 10px;
+  text-align: right;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #1C1C1E;
+  font-family: "pixeled";
+  color: white;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 14px;
+  text-align: center;
+}
+html::-webkit-scrollbar, body::-webkit-scrollbar {
+  display: none;
+}
+
+#babylonCanvas {
+  width: 100%;
+  height: 100%;
+}
+
+#app {
+  position: relative;
+  height: 100vh;
+}
+#app .appMain {
+  height: 100%;
+}.noAntiAlias {
+  image-rendering: optimizeSpeed; /* STOP SMOOTHING, GIVE ME SPEED  */
+  image-rendering: -moz-crisp-edges; /* Firefox                        */
+  image-rendering: -o-crisp-edges; /* Opera                          */
+  image-rendering: -webkit-optimize-contrast; /* Chrome (and eventually Safari) */
+  image-rendering: pixelated; /* Universal support since 2021   */
+  image-rendering: optimize-contrast; /* CSS3 Proposed                  */
+  -ms-interpolation-mode: nearest-neighbor; /* IE8+                           */
+}
+
+.noScrollbar {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.noScrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+.noDrag {
+  user-drag: none;
+  -webkit-user-drag: none;
+}
+
+.noHighlight {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hoverGrow {
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.hoverGrow:hover {
+  transform: scale(1.25);
+}
+
+.invertColor {
+  filter: invert(100%);
+}
+
+.hoverOutline {
+  cursor: pointer;
+}
+.hoverOutline:hover {
+  outline: 3px solid #fff;
+}
+
+.zeroOpacity {
+  opacity: 0;
+}
