@@ -1,0 +1,40 @@
+name: Release extension zip
+
+# Push a tag like v0.282.1 (or run this workflow by hand) to build the unpacked
+# extension zip and attach it to a GitHub release.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build zip
+        run: |
+          VER=$(jq -r .version manifest.json)
+          NAME="IceDodo-ModMenu-v$VER"
+          mkdir "$NAME"
+          git archive HEAD | tar -x -C "$NAME"
+          rm -rf "$NAME/_metadata" "$NAME/.github" "$NAME/.DS_Store"
+          zip -qr "$NAME.zip" "$NAME"
+          echo "VER=$VER" >> "$GITHUB_ENV"
+          echo "ASSET=$NAME.zip" >> "$GITHUB_ENV"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then TAG="$GITHUB_REF_NAME"; else TAG="v$VER"; fi
+          NOTES="Unzip, open chrome://extensions, enable Developer mode, choose Load unpacked and pick the unzipped IceDodo-ModMenu-v$VER folder. Press Tab in the game (or Alt+Shift+M) to open the mod menu."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET" --clobber
+          else
+            gh release create "$TAG" "$ASSET" --target "$GITHUB_SHA" --title "Ice Dodo Mod Menu v$VER" --notes "$NOTES"
+          fi
