@@ -33,6 +33,7 @@
     ]},
 
     { id: "jumping", name: "Jumping", modules: [
+      { id: "autoJump", name: "Auto Jump", desc: "Holds the jump key for you, so you jump the moment you touch a pad.", unsafe: true, settings: [] },
       { id: "jumpBoost", name: "Jump Boost", desc: "Jump higher off jump pads.", unsafe: true,
         settings: [mult("Height", 0.25, 5, 1.5)] },
       { id: "longJump", name: "Long Jump", desc: "Carry more distance per jump.", unsafe: true,
@@ -44,6 +45,11 @@
     { id: "camera", name: "Camera", modules: [
       { id: "fov", name: "FOV", desc: "Widen or narrow the view.",
         settings: [mult("Field of view", 0.6, 2, 1.25)] },
+      { id: "zoom", name: "Zoom", desc: "Hold a key to zoom the camera in.",
+        settings: [
+          { key: "key", label: "Zoom key (hold)", type: "key", def: "KeyZ" },
+          { key: "value", label: "Zoom", type: "slider", min: 1.5, max: 8, step: 0.1, def: 3, fmt: "x" }
+        ] },
       { id: "cameraDistance", name: "Camera Distance", desc: "Pull the camera back or in.",
         settings: [{ key: "value", label: "Distance", type: "slider", min: 1, max: 5, step: 0.05, def: 3.2, fmt: "num" }] },
       { id: "cameraAngle", name: "Camera Angle", desc: "Tilt the camera up or down.",
@@ -57,6 +63,8 @@
       { id: "trail", name: "Breadcrumbs", desc: "Fading trail of where you've been.",
         settings: [{ key: "length", label: "Length", type: "slider", min: 30, max: 600, step: 10, def: 240, fmt: "int" }] },
       { id: "finishTracer", name: "Finish Tracer", desc: "Line and distance to the finish.", settings: [] },
+      { id: "noFog", name: "No Fog", desc: "Remove distance fog so you can see further.", settings: [] },
+      { id: "noParticles", name: "Hide Particles", desc: "Hide exhaust and effect particles.", settings: [] },
       { id: "wireframe", name: "Wireframe", desc: "Draw the whole scene as wireframe.", settings: [] },
       { id: "fullbright", name: "Fullbright", desc: "Brighter lighting.", settings: [] }
     ]},

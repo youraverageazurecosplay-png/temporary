@@ -51,6 +51,7 @@
     macro: false, recKey: "KeyJ", playKey: "KeyK",
     quickRestart: false, restartKey: "KeyT", autoRestart: false,
     frameStep: false, freezeKey: "KeyG", stepKey: "KeyH",
+    fovBase: 1, zoom: false, zoomKey: "KeyZ", zoomMul: 3, autoJump: false, noFog: false, noParticles: false,
     screenshot: false, shotKey: "F2", tpFinish: false, tpKey: "KeyB", wireframe: false
   };
 
@@ -66,6 +67,7 @@
   }
   function hacksOn() { return SPEC.unsafeIds.filter(isOn); }
 
+  var zoomHeld = false;
   var unlockApplied = false, unlockTries = 0;
 
   function applyConfig(c) {
@@ -76,7 +78,11 @@
     S.jumpHeight = isOn("jumpBoost") ? num("jumpBoost", "value") : 1;
     S.jumpSpeed = isOn("longJump") ? num("longJump", "value") : 1;
     S.gravity = isOn("lowGravity") ? num("lowGravity", "value") : 1;
-    S.fov = isOn("fov") ? num("fov", "value") : 1;
+    S.fovBase = isOn("fov") ? num("fov", "value") : 1;
+    S.zoom = isOn("zoom"); S.zoomKey = str("zoom", "key"); S.zoomMul = num("zoom", "value");
+    if (!S.zoom) zoomHeld = false;
+    S.fov = S.fovBase / (S.zoom && zoomHeld ? S.zoomMul : 1);
+    S.autoJump = isOn("autoJump"); S.noFog = isOn("noFog"); S.noParticles = isOn("noParticles");
     S.camRadius = isOn("cameraDistance") ? num("cameraDistance", "value") : null;
     S.camAngle = isOn("cameraAngle") ? num("cameraAngle", "value") * Math.PI / 180 : null;
     S.fullbright = isOn("fullbright");
@@ -719,7 +725,8 @@
           c.isUpPressed = !!(pb.cur & 4);   c.isDownPressed = !!(pb.cur & 8);
           run.tainted = true;
         }
-      } else if (rec.on) {
+      } else if (S.autoJump) { c.isUpPressed = true; run.tainted = true; }
+      if (!pb.on && rec.on) {
         var k = maskOf(c);
         if (k !== rec.last) { rec.ch.push([sc, k]); rec.last = k; }
         rec.len = sc + 1;
@@ -753,8 +760,23 @@
       toast("Screenshot saved");
     } catch (e) { toast("Screenshot failed"); }
   }
+  function setZoom(h) {
+    if (zoomHeld === h) return;
+    zoomHeld = h; S.fov = S.fovBase / (h ? S.zoomMul : 1); applyLive(false);
+  }
+  window.addEventListener("keydown", function (e) { if (S.zoom && e.code === S.zoomKey && !typing(e)) setZoom(true); }, true);
+  window.addEventListener("keyup", function (e) { if (e.code === S.zoomKey) setZoom(false); }, true);
+  window.addEventListener("blur", function () { setZoom(false); });
+  var fogWas = null, partWas = null;
   var wasAlive = false, deadAt = 0;
   function utilWatch() {
+    var sc = window.scene;
+    if (sc) {
+      if (S.noFog) { if (fogWas === null) fogWas = sc.fogEnabled; sc.fogEnabled = false; }
+      else if (fogWas !== null) { sc.fogEnabled = fogWas; fogWas = null; }
+      if (S.noParticles) { if (partWas === null) partWas = sc.particlesEnabled; sc.particlesEnabled = false; }
+      else if (partWas !== null) { sc.particlesEnabled = partWas; partWas = null; }
+    }
     if (S.wireframe && window.scene && !window.scene.forceWireframe) window.scene.forceWireframe = true;
     var alive = !!window.alive;
     if (wasAlive && !alive) deadAt = performance.now();

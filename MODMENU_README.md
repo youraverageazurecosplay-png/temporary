@@ -27,16 +27,20 @@ An orange dot next to a module means it counts as a hack (see Auto Safe Mode).
 | Player   | Noclip *         | Freezes the game's movement, physics and death checks. Fly with **WASD**, **Space** up, **Shift** down, **Q/E** turn |
 | Player   | Teleport to Finish * | **B** drops you on top of the finish |
 | Player   | Godmode *        | Can't die. Falling out of the map puts you back on the last solid spot. **R** still self-destructs |
+| Jumping  | Auto Jump *      | Holds the jump key for you so you jump the moment you touch a pad |
 | Jumping  | Jump Boost *     | Jump higher |
 | Jumping  | Long Jump *      | More distance per jump |
 | Jumping  | Low Gravity *    | Fall slower |
 | Camera   | FOV              | Widen/narrow the view |
+| Camera   | Zoom             | Hold **Z** to zoom the camera in (amount adjustable) |
 | Camera   | Camera Distance  | Pull the camera back or in |
 | Camera   | Camera Angle     | Tilt the camera (0-65 degrees) |
 | Render   | Outlines         | Outlines the real edges of nearby objects (visual only: gold = finish, orange = cones, green = jump pads, purple = drift pads, blue = rest) |
 | Render   | Trajectory       | Predicted arc + landing ring |
 | Render   | Breadcrumbs      | Fading trail of where you've been |
 | Render   | Finish Tracer    | Dashed line and distance to the finish |
+| Render   | No Fog           | Removes distance fog |
+| Render   | Hide Particles   | Hides exhaust and effect particles |
 | Render   | Wireframe        | Draws the whole scene as wireframe |
 | Render   | Fullbright       | Brighter lighting |
 | Practice | Checkpoint *     | **C** saves the whole game state, **V** restores it (rebind in the settings) |
