@@ -48,7 +48,10 @@
     checkpoint: false, saveKey: "KeyC", loadKey: "KeyV",
     unlock: false,
     gameSpeed: 1, noclip: false, noclipSpeed: 1, godmode: false,
-    macro: false, recKey: "KeyJ", playKey: "KeyK"
+    macro: false, recKey: "KeyJ", playKey: "KeyK",
+    quickRestart: false, restartKey: "KeyT", autoRestart: false,
+    frameStep: false, freezeKey: "KeyG", stepKey: "KeyH",
+    screenshot: false, shotKey: "F2", tpFinish: false, tpKey: "KeyB", wireframe: false
   };
 
   function mod(id) { return cfg[id] || {}; }
@@ -100,6 +103,15 @@
     S.recKey = str("macro", "recKey");
     S.playKey = str("macro", "playKey");
     if (!S.macro) { rec.on = rec.armed = false; pb.on = pb.armed = false; }
+
+    S.quickRestart = isOn("quickRestart"); S.restartKey = str("quickRestart", "key");
+    S.autoRestart = isOn("autoRestart");
+    S.frameStep = isOn("frameStep"); S.freezeKey = str("frameStep", "freezeKey"); S.stepKey = str("frameStep", "stepKey");
+    if (!S.frameStep) { fs.frozen = false; fs.steps = 0; }
+    S.screenshot = isOn("screenshot"); S.shotKey = str("screenshot", "key");
+    S.tpFinish = isOn("tpFinish"); S.tpKey = str("tpFinish", "key");
+    S.wireframe = isOn("wireframe");
+    if (!S.wireframe && window.scene && window.scene.forceWireframe) window.scene.forceWireframe = false;
 
     S.unlock = isOn("unlockUltrahard");
     window.__iceDodoForceUltrahard = S.unlock;  // read by the patched getGraduationTier
@@ -573,8 +585,10 @@
 
   // ================================================================== speedhack
   var tickAcc = 0;
+  var fs = { frozen: false, steps: 0 };   // Frame Step
   // Called once per rendered frame: how many game-logic frames to run.
   window.__iceDodoTicks = function () {
+    if (fs.frozen) { if (fs.steps > 0) { fs.steps--; return 1; } return 0; }
     var s = S.gameSpeed;
     if (s === 1) { tickAcc = 0; return 1; }
     tickAcc += s;
@@ -719,6 +733,35 @@
     if (pb.on && !window.alive) pb.on = false;
   }
 
+  // ============================================================ small utilities
+  function teleportToFinish() {
+    var list = window.endings, m = list && list[0];
+    if (!m || !m.getAbsolutePosition) { toast("No finish found on this map"); return; }
+    var bi = m.getBoundingInfo && m.getBoundingInfo(), top = bi ? bi.boundingBox.maximumWorld.y : m.getAbsolutePosition().y;
+    var c = m.getAbsolutePosition();
+    if (teleport([c.x, top + 1.5, c.z], null)) { run.tainted = true; toast("Teleported to the finish"); }
+  }
+  function takeScreenshot() {
+    try {
+      var canvas = document.getElementById("babylonCanvas");
+      if (!canvas || !window.scene) return;
+      window.scene.render();                       // the WebGL buffer is only readable right after a render
+      var url = canvas.toDataURL("image/png");
+      var a = document.createElement("a");
+      a.href = url; a.download = "icedodo-" + new Date().toISOString().replace(/[:.]/g, "-") + ".png";
+      document.body.appendChild(a); a.click(); a.remove();
+      toast("Screenshot saved");
+    } catch (e) { toast("Screenshot failed"); }
+  }
+  var wasAlive = false, deadAt = 0;
+  function utilWatch() {
+    if (S.wireframe && window.scene && !window.scene.forceWireframe) window.scene.forceWireframe = true;
+    var alive = !!window.alive;
+    if (wasAlive && !alive) deadAt = performance.now();
+    wasAlive = alive;
+    if (S.autoRestart && !alive && deadAt && performance.now() - deadAt > 700) { deadAt = 0; restartRun(); }
+  }
+
   // ============================================================== hotkeys
   function openMenu() {
     try { chrome.runtime.sendMessage({ type: "iceDodoMod.openMenu" }); } catch (e) {}
@@ -730,7 +773,22 @@
       if (!e.repeat) openMenu();
       return;
     }
-    if (e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    if (S.frameStep && e.code === S.stepKey) {
+      e.preventDefault();
+      if (!fs.frozen) { fs.frozen = true; toast("Frame Step: frozen"); }
+      fs.steps = Math.min(fs.steps + 1, 4);
+      return;
+    }
+    if (e.repeat) return;
+    if (S.frameStep && e.code === S.freezeKey) {
+      e.preventDefault(); fs.frozen = !fs.frozen; fs.steps = 0;
+      toast(fs.frozen ? "Frame Step: frozen" : "Frame Step: running");
+      return;
+    }
+    if (S.quickRestart && e.code === S.restartKey) { e.preventDefault(); if (!restartRun()) toast("Can't restart here"); return; }
+    if (S.screenshot && e.code === S.shotKey) { e.preventDefault(); takeScreenshot(); return; }
+    if (S.tpFinish && e.code === S.tpKey) { e.preventDefault(); teleportToFinish(); return; }
     if (S.checkpoint) {
       if (e.code === S.saveKey) { e.preventDefault(); saveCheckpoint(); return; }
       if (e.code === S.loadKey) { e.preventDefault(); loadCheckpoint(); return; }
@@ -1137,7 +1195,7 @@
       installHook();
       var ready = window.scene && window.camera && window.player;
       if (ready) {
-        updateMotion(dt); trackRun(); recordTrail(); macroWatch();
+        updateMotion(dt); trackRun(); recordTrail(); macroWatch(); utilWatch();
         if (S.outlines) updateOutlines(); else if (outlined.size) clearOutlines();
       } else if (outlined.size) outlined.clear();
       var any = S.trajectory || S.trail || S.finishTracer || S.infoHud || S.keystrokes || toasts.length;

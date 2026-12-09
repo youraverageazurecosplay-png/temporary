@@ -25,6 +25,7 @@ An orange dot next to a module means it counts as a hack (see Auto Safe Mode).
 | Movement | Steering *       | Turn sharper/gentler |
 | Movement | Speedhack *      | Game speed / time scale, 0.1x to 5x (also useful as slow motion for practice) |
 | Player   | Noclip *         | Freezes the game's movement, physics and death checks. Fly with **WASD**, **Space** up, **Shift** down, **Q/E** turn |
+| Player   | Teleport to Finish * | **B** drops you on top of the finish |
 | Player   | Godmode *        | Can't die. Falling out of the map puts you back on the last solid spot. **R** still self-destructs |
 | Jumping  | Jump Boost *     | Jump higher |
 | Jumping  | Long Jump *      | More distance per jump |
@@ -36,8 +37,13 @@ An orange dot next to a module means it counts as a hack (see Auto Safe Mode).
 | Render   | Trajectory       | Predicted arc + landing ring |
 | Render   | Breadcrumbs      | Fading trail of where you've been |
 | Render   | Finish Tracer    | Dashed line and distance to the finish |
+| Render   | Wireframe        | Draws the whole scene as wireframe |
 | Render   | Fullbright       | Brighter lighting |
 | Practice | Checkpoint *     | **C** saves the whole game state, **V** restores it (rebind in the settings) |
+| Practice | Quick Restart    | **T** restarts the map instantly |
+| Practice | Auto Restart     | Restarts by itself a moment after each death |
+| Practice | Frame Step *     | **G** freezes / resumes the game, **H** advances one frame (hold to repeat) |
+| Practice | Screenshot       | **F2** downloads a PNG of the game view |
 | Practice | Info HUD         | Speed, position, run time, grounded/airborne, saving state |
 | Practice | Keystrokes       | Shows the keys you're pressing |
 | Macros   | Macro Recorder   | **J** restarts the map and records your inputs until the run ends (or you press **J** again). **K** restarts and plays the latest macro for the map back. The settings panel lists macros with Play / Export / Delete / Import |

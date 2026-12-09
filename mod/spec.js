@@ -26,6 +26,8 @@
     { id: "player", name: "Player", modules: [
       { id: "noclip", name: "Noclip", desc: "Freeze the game's movement, fly with WASD, Space (up), Shift (down), Q/E (turn).", unsafe: true,
         settings: [{ key: "value", label: "Fly speed", type: "slider", min: 0.1, max: 4, step: 0.05, def: 1, fmt: "x" }] },
+      { id: "tpFinish", name: "Teleport to Finish", desc: "One key drops you at the finish.", unsafe: true,
+        settings: [{ key: "key", label: "Teleport key", type: "key", def: "KeyB" }] },
       { id: "godmode", name: "Godmode", desc: "Can't die. Falling off the map puts you back on solid ground.", unsafe: true,
         settings: [] }
     ]},
@@ -55,6 +57,7 @@
       { id: "trail", name: "Breadcrumbs", desc: "Fading trail of where you've been.",
         settings: [{ key: "length", label: "Length", type: "slider", min: 30, max: 600, step: 10, def: 240, fmt: "int" }] },
       { id: "finishTracer", name: "Finish Tracer", desc: "Line and distance to the finish.", settings: [] },
+      { id: "wireframe", name: "Wireframe", desc: "Draw the whole scene as wireframe.", settings: [] },
       { id: "fullbright", name: "Fullbright", desc: "Brighter lighting.", settings: [] }
     ]},
 
@@ -64,6 +67,16 @@
           { key: "saveKey", label: "Save key", type: "key", def: "KeyC" },
           { key: "loadKey", label: "Load key", type: "key", def: "KeyV" }
         ] },
+      { id: "quickRestart", name: "Quick Restart", desc: "One key restarts the map instantly.",
+        settings: [{ key: "key", label: "Restart key", type: "key", def: "KeyT" }] },
+      { id: "autoRestart", name: "Auto Restart", desc: "Restart automatically a moment after every death.", settings: [] },
+      { id: "frameStep", name: "Frame Step", desc: "Freeze the game and advance it one frame at a time.", unsafe: true,
+        settings: [
+          { key: "freezeKey", label: "Freeze / resume key", type: "key", def: "KeyG" },
+          { key: "stepKey", label: "Step key (hold to repeat)", type: "key", def: "KeyH" }
+        ] },
+      { id: "screenshot", name: "Screenshot", desc: "Save a PNG of the game view with one key.",
+        settings: [{ key: "key", label: "Screenshot key", type: "key", def: "F2" }] },
       { id: "infoHud", name: "Info HUD", desc: "Speed, position and run time.", settings: [] },
       { id: "keystrokes", name: "Keystrokes", desc: "Shows the keys you're pressing.", settings: [] }
     ]},
