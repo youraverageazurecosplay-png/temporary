@@ -143,7 +143,7 @@ new FExtensionBackground();
             if (existing) return;
             return chrome.windows.create({
                 url: chrome.runtime.getURL('mod/menu.html'),
-                type: 'popup', width: 880, height: 600, focused: true
+                type: 'popup', width: 960, height: 700, focused: true
             }).then(function (w) {
                 var o = {}; o[WIN_KEY] = w.id;
                 return chrome.storage.session.set(o);

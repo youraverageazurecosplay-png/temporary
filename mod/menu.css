@@ -218,3 +218,50 @@ input[type=range]:active::-webkit-slider-thumb { cursor: grabbing; transform: sc
   .columns { grid-template-columns: 1fr; }
   .hint { display: none; }
 }
+
+
+/* ------------------------------------------------------ auto safe mode bar */
+.safebar {
+  position: relative; display: flex; align-items: center; gap: 12px;
+  margin: 2px 14px 0; padding: 10px 14px; border-radius: 18px;
+  border: 1px solid var(--stroke-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25);
+  transition: background .25s, border-color .25s;
+}
+.safebar .shield { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; }
+.safebar .stext { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.safebar .stext b { font-weight: 650; }
+.safebar .stext span { color: var(--muted); font-size: 12px; }
+.safebar .chip {
+  flex: none; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 650; letter-spacing: .02em;
+}
+.safebar.ok { background: linear-gradient(135deg, rgba(48, 209, 88, .22), rgba(48, 209, 88, .07)); border-color: rgba(48, 209, 88, .35); }
+.safebar.ok .shield { background: rgba(48, 209, 88, .25); color: #30d158; }
+.safebar.ok .chip { background: rgba(48, 209, 88, .25); color: #30d158; }
+.safebar.warn { background: linear-gradient(135deg, rgba(255, 159, 10, .30), rgba(255, 159, 10, .09)); border-color: rgba(255, 159, 10, .5); }
+.safebar.warn .shield { background: rgba(255, 159, 10, .28); color: #ff9f0a; }
+.safebar.warn .chip { background: #ff9f0a; color: #1b1200; }
+@media (prefers-color-scheme: light) {
+  .safebar.ok .shield, .safebar.ok .chip { color: #1a9e45; }
+  .safebar.warn .shield { color: #c97700; }
+}
+
+/* modules that count as a hack */
+.tag {
+  display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; vertical-align: middle;
+  background: #ff9f0a; box-shadow: 0 0 6px rgba(255, 159, 10, .8);
+}
+.shieldtag { color: #ff9f0a; }
+
+/* key-bind settings */
+.setting.keyrow { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.setting.keyrow > span { color: var(--muted); font-size: 12px; }
+.keybtn {
+  min-width: 56px; padding: 4px 12px; border-radius: 9px; cursor: pointer; text-align: center; font-weight: 650;
+  background: rgba(255, 255, 255, .14); border: 1px solid var(--stroke-soft);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3);
+}
+.keybtn:hover { background: rgba(255, 255, 255, .24); }
+.keybtn.listening { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+.keybtn.bad { animation: shake .3s; background: rgba(255, 69, 58, .45); }
+@keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }

@@ -23,11 +23,17 @@
       </label>
     </header>
 
+    <section class="safebar ok" id="safebar" aria-live="polite">
+      <div class="shield"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path id="shield-mark" d="m8.8 12.3 2.3 2.3 4.2-4.6"/></svg></div>
+      <div class="stext"><b id="safe-title">Auto Safe Mode</b><span id="safe-detail"></span></div>
+      <span class="chip" id="safe-chip" title="Auto Safe Mode can't be turned off">Armed</span>
+    </section>
+
     <main class="columns" id="columns"></main>
 
     <footer class="statusbar">
       <div class="status"><i id="dot"></i><span id="status-text">Waiting for game&hellip;</span></div>
-      <div class="hint">Click to toggle &middot; right-click or <b>&rsaquo;</b> for settings</div>
+      <div class="hint">Click to toggle &middot; right-click or <b>&rsaquo;</b> for settings &middot; <span class="shieldtag">&#9679;</span> = counts as a hack</div>
       <div class="right">
         <span class="count" id="count"></span>
         <button class="pill" id="disable-all">Disable all</button>
@@ -35,6 +41,7 @@
     </footer>
   </div>
 
+  <script src="/mod/spec.js"></script>
   <script src="/mod/menu.js"></script>
 </body>
 </html>

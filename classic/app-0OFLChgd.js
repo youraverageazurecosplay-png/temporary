@@ -9954,6 +9954,7 @@ class SProgressUtils {
 }
 class FMainStateGraduation {
   static getGraduationTier(mainProgressState) {
+    if (window.__iceDodoForceUltrahard === true) return GraduationTierEnum.Ultrahard; // mod menu: Unlock Ultrahard
     if (SMiscUtils.getPercent(mainProgressState.overallProgress) >= ULTRAHARD_UNLOCK_AT_OVERALL_PERCENT) return GraduationTierEnum.Ultrahard;
     if (mainProgressState.overallProgress.completedMaps >= NEWCOMER_GRADUATE_AT_MAP_COMPLETION_COUNT) return GraduationTierEnum.Classic;
     return GraduationTierEnum.Newcomer;
