@@ -172387,6 +172387,7 @@ const _FPlayerManager = class _FPlayerManager {
       this.spectatorManager.onFrame();
       return;
     }
+    if (typeof window.__iceDodoNoclip === "function" && window.__iceDodoNoclip(this) === true) return; // mod menu: Noclip
     window.score += 1;
     this.driftManager.onFrame();
     this.moveManager.onFrame();
@@ -172699,14 +172700,20 @@ const _FWorldIntervalManager = class _FWorldIntervalManager {
   onRenderLoop() {
     if (this.isInactive()) return;
     try {
-      this.world.keysManager.recomputeControlsDict();
-      this.world.objectManager.onFrame();
-      this.world.playerManager.onFrame();
-      this.world.cannonManager.onFrame();
-      this.world.galaxyManager.onFrame();
-      this.world.headsUpDisplay.setTime();
-      this.world.opponentManager.onFrame();
-      this.world.replayManager.onFrame();
+      // mod menu: Speedhack runs the game logic several times (or skips it) per rendered frame
+      const modTicks = typeof window.__iceDodoTicks === "function" ? window.__iceDodoTicks() : 1;
+      for (let modI = 0; modI < modTicks; modI++) {
+        this.world.keysManager.recomputeControlsDict();
+        if (typeof window.__iceDodoInput === "function") window.__iceDodoInput(this.world.keysManager.controlsDict); // mod menu: macros
+        this.world.objectManager.onFrame();
+        this.world.playerManager.onFrame();
+        this.world.cannonManager.onFrame();
+        this.world.galaxyManager.onFrame();
+        this.world.headsUpDisplay.setTime();
+        this.world.opponentManager.onFrame();
+        this.world.replayManager.onFrame();
+        if (!window.alive || this.world.pauseManager.getIsPaused()) break;
+      }
       this.world.sceneManager.onFrame();
     } catch (err) {
       console.log(err);
@@ -176020,6 +176027,7 @@ class FWorld {
   gotoEnding(didWin, message) {
     if (this.worldMode == FWorldModeEnum.Spectator) return;
     if (!window.alive) return;
+    if (!didWin && typeof window.__iceDodoGod === "function" && window.__iceDodoGod(message, FDeathMessageEnum) === true) return; // mod menu: Godmode
     FPrintUtils.pink(">> FWorld gotoEnding");
     window.alive = false;
     if (curtainManager.isShown()) return FPrintUtils.logTrace("gotoEnding found curtain...");

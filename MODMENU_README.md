@@ -15,7 +15,7 @@ glass-style window, laid out like Meteor Client's ClickGUI.
 Pressing either again just focuses the existing window.
 
 ## Using it
-Six columns. **Click** a module to toggle it, **right-click** (or the `>` arrow) for its settings,
+Eight columns. **Click** a module to toggle it, **right-click** (or the `>` arrow) for its settings,
 click a column header to collapse it, use the search box to filter, **Disable all** to turn everything off.
 An orange dot next to a module means it counts as a hack (see Auto Safe Mode).
 
@@ -23,33 +23,52 @@ An orange dot next to a module means it counts as a hack (see Auto Safe Mode).
 |----------|------------------|--------------|
 | Movement | Speed *          | Run faster |
 | Movement | Steering *       | Turn sharper/gentler |
+| Movement | Speedhack *      | Game speed / time scale, 0.1x to 5x (also useful as slow motion for practice) |
+| Player   | Noclip *         | Freezes the game's movement, physics and death checks. Fly with **WASD**, **Space** up, **Shift** down, **Q/E** turn |
+| Player   | Godmode *        | Can't die. Falling out of the map puts you back on the last solid spot. **R** still self-destructs |
 | Jumping  | Jump Boost *     | Jump higher |
 | Jumping  | Long Jump *      | More distance per jump |
 | Jumping  | Low Gravity *    | Fall slower |
 | Camera   | FOV              | Widen/narrow the view |
 | Camera   | Camera Distance  | Pull the camera back or in |
 | Camera   | Camera Angle     | Tilt the camera (0-65 degrees) |
-| Render   | Outlines         | Wireframe boxes round objects (gold = finish, orange = cones, green = jump pads, purple = drift pads, blue = rest) |
+| Render   | Outlines         | Outlines the real edges of nearby objects (visual only: gold = finish, orange = cones, green = jump pads, purple = drift pads, blue = rest) |
 | Render   | Trajectory       | Predicted arc + landing ring |
 | Render   | Breadcrumbs      | Fading trail of where you've been |
 | Render   | Finish Tracer    | Dashed line and distance to the finish |
 | Render   | Fullbright       | Brighter lighting |
-| Practice | Checkpoint *     | **C** saves your spot, **V** snaps back to it (click a key button in the settings to rebind) |
+| Practice | Checkpoint *     | **C** saves the whole game state, **V** restores it (rebind in the settings) |
 | Practice | Info HUD         | Speed, position, run time, grounded/airborne, saving state |
 | Practice | Keystrokes       | Shows the keys you're pressing |
-| Progress | Unlock Ultrahard * | Opens the Ultrahard cup without the 75% completion requirement |
+| Macros   | Macro Recorder   | **J** restarts the map and records your inputs until the run ends (or you press **J** again). **K** restarts and plays the latest macro for the map back. The settings panel lists macros with Play / Export / Delete / Import |
+| Progress | Unlock Ultrahard | Opens the Ultrahard cup without the 75% requirement. **Not a hack**: finish the maps legitimately and they save normally |
 
 \* counts as a hack.
 
-## Auto Safe Mode (always on)
-Gameplay hacks never write progress. **While any hack is on, and for the rest of any run that used one**:
+### Macros
+The game takes every input from one controls object and counts frames, so a macro is the list of frames
+where L/R/U/D changed. Playback overwrites that object each frame and ignores your keyboard until it ends.
+Because the game is frame-based, playback follows the recorded path exactly (verified frame by frame). Recording
+alone is not a hack. **Playing a macro back is**, and taints the run. Macros are stored in the extension's local storage
+and can be exported to / imported from `.json` files.
+
+### Speedhack
+Runs the game's logic several times (or skips it) per rendered frame, so timers and physics stay consistent.
+
+## Auto Safe Mode
+Gameplay hacks never write progress. **While any hack is on, while a macro is playing back, and for the rest of any
+run that used one**:
 * cloud sync (`sync_to_cloud`), replay submission (`submit_replay`, `submit_project_replay`) are blocked, and
 * new completions are not saved locally either (a locally saved completion would be uploaded by the next sync).
 
 With no hacks on, nothing is touched and the game saves exactly as normal. Reading (leaderboards, replays,
 account info) is never blocked. A run stays "tainted" until you restart it or leave the map, so toggling
 a hack off right before the finish doesn't help. The banner at the top of the menu shows the current state.
-Safe mode has no off switch on purpose.
+
+**The switch on the banner turns Auto Safe Mode off, at your own risk.** It is on by default, turning it off needs a
+confirmation, and the banner turns red while it is off. With it off, hacked runs (Noclip, Godmode, Speedhack, macros,
+speed/jump changes, checkpoints) **can be uploaded to the public leaderboard**, which can get your account banned and is
+unfair to other players. Turning it back on takes effect immediately.
 
 It protects the three write endpoints above; if the game later adds new ones they would need adding to
 `BLOCKED_API_PATHS` in `scripts/modmenu.js`.
@@ -57,10 +76,21 @@ It protects the three write endpoints above; if the game later adds new ones the
 ## Notes
 * Jumping only works in this game while touching a jump pad (and score >= 10), so the jump modules
   only matter on maps that have them.
-* Checkpoint teleports you but does not rewind moving platforms or already-triggered map sections.
-* Unlock Ultrahard is client-side (one patched line in `classic/app-*.js`, `getGraduationTier`). While it is on,
-  nothing you do is saved, so it works as a sandbox for trying the hardest maps.
+* Checkpoint snapshots the frame counter, player pose and velocity, camera, the movement/jump/drift managers,
+  the map script's own number fields and the transform of every object in the scene (platforms and movers are
+  put back). State a map script keeps in private closures can't be seen from outside, so unusual maps may not
+  rewind perfectly.
+* Outlines use Babylon's built-in edge renderer. It only changes how a mesh is drawn, never its position, scale or physics.
+  Mod changes are applied to the live game without `cc.refresh()`, which used to re-apply the player's scaling and nudge it.
+* Unlock Ultrahard is client-side (one patched line in `classic/app-*.js`, `getGraduationTier`).
+* The game's own "anti copycat" timing (derived from the extension id) is untouched, so this unpacked build's
+  timing may differ from the official extension's.
 * Everything is client-side; the mod makes no network requests of its own.
+
+## Game patches
+Four small hooks in `classic/app-*.js`, each a no-op unless the mod defines the matching `window.__iceDodo*` function:
+`getGraduationTier` (Ultrahard), `gotoEnding` (Godmode), `FPlayerManager.onFrame` (Noclip) and `onRenderLoop`
+(Speedhack ticks + macro input).
 
 ## Files
 * `mod/spec.js` - module registry shared by the menu and the game script

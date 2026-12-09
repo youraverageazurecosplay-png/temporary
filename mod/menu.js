@@ -6,6 +6,7 @@
   var CONFIG_KEY = SPEC.configKey;
   var BEAT_KEY = SPEC.beatKey;
   var CATEGORIES = SPEC.categories;
+  var MACROS_KEY = SPEC.macrosKey, CMD_KEY = SPEC.cmdKey, SAFE_KEY = SPEC.safeKey;
 
   var ICONS = {
     movement: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
@@ -13,6 +14,8 @@
     camera: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
     render: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     practice: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
+    player: '<circle cx="12" cy="7" r="3.2"/><path d="M5.5 20c.6-4 3.2-6 6.5-6s5.9 2 6.5 6"/>',
+    macros: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/>',
     progress: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>'
   };
   var GEAR = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
@@ -22,6 +25,8 @@
   var refs = {};   // module id -> { root, inputs: {key: {...}}, def }
   var panels = [];
   var lastBeat = null;
+  var macros = [];
+  var safeOff = false;
 
   function $(id) { return document.getElementById(id); }
   function h(tag, cls, html) {
@@ -112,6 +117,7 @@
             if (s.type === "key") box.appendChild(buildKeySetting(m, s, ref));
             else box.appendChild(buildSlider(m, s, ref));
           });
+          if (m.custom === "macros") box.appendChild(buildMacros());
           root.appendChild(box);
         }
         list.appendChild(root);
@@ -238,29 +244,134 @@
     var hacks = SPEC.unsafeIds.filter(function (id) { return cfg[id] && cfg[id].on; });
     var names = hacks.map(function (id) { return SPEC.find(id).name; });
     var sf = isLive() && lastBeat.safe ? lastBeat.safe : null;
+    if (sf && sf.hacks) sf.hacks.forEach(function (id) {
+      var m = SPEC.find(id);
+      if (m && names.indexOf(m.name) === -1) names.push(m.name + " (playing)");
+    });
     var blocked = sf ? (sf.blockedNet || 0) + (sf.blockedLocal || 0) : 0;
     var extra = blocked ? " · " + blocked + (blocked === 1 ? " save" : " saves") + " blocked this session" : "";
-    var title, detail, chip, warn = true;
-    if (hacks.length) {
+    var title, detail, chip, state;
+    if (safeOff) {
+      state = "danger";
+      title = "Auto Safe Mode is OFF — at your own risk";
+      detail = names.length
+        ? names.join(", ") + " · this run can be saved and uploaded to the public leaderboard"
+        : "Hacked runs would be saved and uploaded to the public leaderboard";
+      chip = "Unprotected";
+    } else if (names.length) {
+      state = "warn";
       title = "Hacks on — progress saving is blocked";
       detail = names.join(", ") + " · cloud sync, replays and new completions aren’t saved" + extra;
       chip = "Safe mode active";
     } else if (sf && sf.tainted) {
+      state = "warn";
       title = "This run used hacks — still blocked";
       detail = "Restart or leave the map and progress saves normally again" + extra;
       chip = "Run tainted";
     } else {
-      warn = false;
+      state = "ok";
       title = "No hacks on — progress saves normally";
-      detail = "Auto Safe Mode kicks in the moment you turn on Speed, Jump, Gravity, Checkpoint or Unlock Ultrahard" + extra;
+      detail = "Auto Safe Mode blocks saving the moment you use Speed, Speedhack, Jump, Noclip, Godmode, Checkpoint or macro playback" + extra;
       chip = "Armed";
     }
-    bar.classList.toggle("warn", warn);
-    bar.classList.toggle("ok", !warn);
+    ["ok", "warn", "danger"].forEach(function (c) { bar.classList.toggle(c, c === state); });
     $("safe-title").textContent = title;
     $("safe-detail").textContent = detail;
     $("safe-chip").textContent = chip;
-    $("shield-mark").setAttribute("d", warn ? "M12 8.5v4.5M12 16.2v.1" : "m8.8 12.3 2.3 2.3 4.2-4.6");
+    $("shield-mark").setAttribute("d", state === "ok" ? "m8.8 12.3 2.3 2.3 4.2-4.6" : "M12 8.5v4.5M12 16.2v.1");
+    var sw = $("safe-switch");
+    sw.setAttribute("aria-checked", safeOff ? "false" : "true");
+    sw.title = safeOff ? "Auto Safe Mode: OFF (click to turn on)" : "Auto Safe Mode: on (click to turn off — at your own risk)";
+  }
+
+  function setSafeOff(off) {
+    safeOff = off;
+    var o = {}; o[SAFE_KEY] = { off: off, at: Date.now() };
+    if (hasStore) chrome.storage.local.set(o);
+    paintSafe();
+  }
+  function askSafeOff() {
+    var modal = $("modal");
+    modal.hidden = false;
+    $("m-cancel").focus();
+    function close() { modal.hidden = true; $("m-ok").onclick = $("m-cancel").onclick = null; }
+    $("m-cancel").onclick = close;
+    $("m-ok").onclick = function () { close(); setSafeOff(true); };
+  }
+
+  // -------------------------------------------------------------- macros
+  function send(type, id) {
+    var o = {}; o[CMD_KEY] = { n: Date.now(), type: type, id: id || null, r: Math.random() };
+    if (hasStore) chrome.storage.local.set(o);
+  }
+  function saveMacros() { var o = {}; o[MACROS_KEY] = macros; if (hasStore) chrome.storage.local.set(o); }
+  var macroUi = null;
+  function fmtLen(f) { return (f / 60).toFixed(1) + "s"; }
+
+  function buildMacros() {
+    var box = h("div", "macros");
+    var state = h("div", "mstate");
+    var btns = h("div", "mbtns");
+    var bRec = h("button", "pill rec", "Record"), bPlay = h("button", "pill", "Play last"), bStop = h("button", "pill", "Stop");
+    var bImp = h("button", "pill", "Import…");
+    var file = h("input"); file.type = "file"; file.accept = ".json,application/json"; file.hidden = true;
+    bRec.addEventListener("click", function (e) { e.stopPropagation(); send("record"); });
+    bPlay.addEventListener("click", function (e) { e.stopPropagation(); send("play"); });
+    bStop.addEventListener("click", function (e) { e.stopPropagation(); send("stop"); });
+    bImp.addEventListener("click", function (e) { e.stopPropagation(); file.click(); });
+    file.addEventListener("change", function () {
+      var f = file.files && file.files[0];
+      if (!f || f.size > 8e6) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        try {
+          var j = JSON.parse(rd.result), list = Array.isArray(j) ? j : [j], added = 0;
+          list.forEach(function (m) {
+            if (!m || typeof m.map !== "string" || !Array.isArray(m.ch) || !(m.len > 0)) return;
+            m.id = "i" + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36) + added;
+            macros.unshift(m); added++;
+          });
+          if (added) { saveMacros(); renderMacros(); }
+        } catch (e) {}
+        file.value = "";
+      };
+      rd.readAsText(f);
+    });
+    btns.appendChild(bRec); btns.appendChild(bPlay); btns.appendChild(bStop); btns.appendChild(bImp); btns.appendChild(file);
+    var ul = h("ul");
+    box.appendChild(state); box.appendChild(btns); box.appendChild(ul);
+    box.addEventListener("click", function (e) { e.stopPropagation(); });
+    macroUi = { state: state, ul: ul };
+    return box;
+  }
+  function renderMacros() {
+    if (!macroUi) return;
+    var cur = isLive() ? String(lastBeat.map || "") : "";
+    var ms = lastBeat && isLive() && lastBeat.macro ? lastBeat.macro.state : "idle";
+    var txt = { idle: "Idle", rec: "<b>Recording…</b> finish or press the record key to stop",
+                "rec-armed": "<b>Restarting</b> to record from frame 0", play: "<b>Playing</b> macro",
+                "play-armed": "<b>Restarting</b> to play from frame 0" }[ms] || "Idle";
+    macroUi.state.innerHTML = txt + (cur ? " · map: " + esc(cur.replace(/_/g, " ")) : " · open a map to use macros");
+    macroUi.ul.innerHTML = "";
+    if (!macros.length) { macroUi.ul.appendChild(h("li", "none", "No macros yet. Turn the module on, then press the record key in a map.")); return; }
+    macros.slice().sort(function (a, b) { return (b.map === cur) - (a.map === cur) || (b.t || 0) - (a.t || 0); }).forEach(function (m) {
+      var li = h("li");
+      li.appendChild(h("span", "mn", esc(m.name) + "<small>" + esc(m.map.replace(/_/g, " ")) + " · " + fmtLen(m.len) + "</small>"));
+      var play = h("button", null, "Play"); play.disabled = m.map !== cur; if (play.disabled) play.style.opacity = ".4";
+      play.addEventListener("click", function () { send("play", m.id); });
+      var exp = h("button", null, "Export");
+      exp.addEventListener("click", function () {
+        var blob = new Blob([JSON.stringify({ id: m.id, map: m.map, name: m.name, len: m.len, ch: m.ch, t: m.t })], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = "macro-" + m.map.replace(/[^\w-]+/g, "_") + ".json";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      });
+      var del = h("button", null, "Delete");
+      del.addEventListener("click", function () { macros = macros.filter(function (x) { return x.id !== m.id; }); saveMacros(); renderMacros(); });
+      li.appendChild(play); li.appendChild(exp); li.appendChild(del);
+      macroUi.ul.appendChild(li);
+    });
   }
 
   function paintStatus() {
@@ -273,6 +384,7 @@
     }
     $("status-text").textContent = txt;
     paintSafe();
+    renderMacros();
   }
 
   // ------------------------------------------------------------------- init
@@ -282,6 +394,10 @@
     render();
 
     $("search").addEventListener("input", applySearch);
+    $("safe-switch").addEventListener("click", function () {
+      if (safeOff) setSafeOff(false); else askSafeOff();     // turning it OFF needs a confirmation
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("modal").hidden) $("m-cancel").click(); });
     $("disable-all").addEventListener("click", function () {
       Object.keys(cfg).forEach(function (id) { cfg[id].on = false; });
       render(); save();
@@ -302,14 +418,18 @@
     });
 
     if (hasStore) {
-      chrome.storage.local.get([CONFIG_KEY, BEAT_KEY], function (r) {
+      chrome.storage.local.get([CONFIG_KEY, BEAT_KEY, SAFE_KEY, MACROS_KEY], function (r) {
         cfg = normalize(r[CONFIG_KEY]);
         lastBeat = r[BEAT_KEY] || null;
+        safeOff = !!(r[SAFE_KEY] && r[SAFE_KEY].off === true);
+        macros = Array.isArray(r[MACROS_KEY]) ? r[MACROS_KEY] : [];
         render(); paintStatus();
       });
       chrome.storage.onChanged.addListener(function (changes, area) {
         if (area !== "local") return;
         if (changes[BEAT_KEY]) { lastBeat = changes[BEAT_KEY].newValue; paintStatus(); }
+        if (changes[SAFE_KEY]) { safeOff = !!(changes[SAFE_KEY].newValue && changes[SAFE_KEY].newValue.off === true); paintSafe(); }
+        if (changes[MACROS_KEY]) { macros = Array.isArray(changes[MACROS_KEY].newValue) ? changes[MACROS_KEY].newValue : []; renderMacros(); }
         if (changes[CONFIG_KEY]) {
           var next = normalize(changes[CONFIG_KEY].newValue);
           if (JSON.stringify(next) !== JSON.stringify(cfg)) { cfg = next; render(); }

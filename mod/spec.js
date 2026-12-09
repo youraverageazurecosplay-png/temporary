@@ -18,7 +18,16 @@
       { id: "speed", name: "Speed", desc: "Run faster than normal.", unsafe: true,
         settings: [mult("Multiplier", 0.25, 4, 1.5)] },
       { id: "steer", name: "Steering", desc: "Turn sharper or gentler.", unsafe: true,
-        settings: [mult("Multiplier", 0.25, 3, 1.5)] }
+        settings: [mult("Multiplier", 0.25, 3, 1.5)] },
+      { id: "gameSpeed", name: "Speedhack", desc: "Run the whole game faster or slower (time scale).", unsafe: true,
+        settings: [{ key: "value", label: "Game speed", type: "slider", min: 0.1, max: 5, step: 0.05, def: 2, fmt: "x" }] }
+    ]},
+
+    { id: "player", name: "Player", modules: [
+      { id: "noclip", name: "Noclip", desc: "Freeze the game's movement, fly with WASD, Space (up), Shift (down), Q/E (turn).", unsafe: true,
+        settings: [{ key: "value", label: "Fly speed", type: "slider", min: 0.1, max: 4, step: 0.05, def: 1, fmt: "x" }] },
+      { id: "godmode", name: "Godmode", desc: "Can't die. Falling off the map puts you back on solid ground.", unsafe: true,
+        settings: [] }
     ]},
 
     { id: "jumping", name: "Jumping", modules: [
@@ -40,7 +49,7 @@
     ]},
 
     { id: "render", name: "Render", modules: [
-      { id: "outlines", name: "Outlines", desc: "Wireframe boxes around objects.",
+      { id: "outlines", name: "Outlines", desc: "Outline the real edges of nearby objects (visual only).",
         settings: [{ key: "range", label: "Range", type: "slider", min: 30, max: 400, step: 5, def: 150, fmt: "int" }] },
       { id: "trajectory", name: "Trajectory", desc: "Predicted path and landing marker.", settings: [] },
       { id: "trail", name: "Breadcrumbs", desc: "Fading trail of where you've been.",
@@ -50,7 +59,7 @@
     ]},
 
     { id: "practice", name: "Practice", modules: [
-      { id: "checkpoint", name: "Checkpoint", desc: "Save a spot, snap back to it.", unsafe: true,
+      { id: "checkpoint", name: "Checkpoint", desc: "Save the whole game state, snap back to it.", unsafe: true,
         settings: [
           { key: "saveKey", label: "Save key", type: "key", def: "KeyC" },
           { key: "loadKey", label: "Load key", type: "key", def: "KeyV" }
@@ -59,8 +68,16 @@
       { id: "keystrokes", name: "Keystrokes", desc: "Shows the keys you're pressing.", settings: [] }
     ]},
 
+    { id: "macros", name: "Macros", modules: [
+      { id: "macro", name: "Macro Recorder", desc: "Record a run's inputs and play them back frame by frame.",
+        settings: [
+          { key: "recKey", label: "Record / stop key", type: "key", def: "KeyJ" },
+          { key: "playKey", label: "Play / stop key", type: "key", def: "KeyK" }
+        ], custom: "macros" }
+    ]},
+
     { id: "progress", name: "Progress", modules: [
-      { id: "unlockUltrahard", name: "Unlock Ultrahard", desc: "Open the Ultrahard cup without the 75% requirement.", unsafe: true,
+      { id: "unlockUltrahard", name: "Unlock Ultrahard", desc: "Open the Ultrahard cup without the 75% requirement. Finish the maps legitimately and they save normally.",
         settings: [] }
     ]}
   ];
@@ -76,6 +93,9 @@
   root.IceDodoModSpec = {
     configKey: "iceDodoMod.config",
     beatKey: "iceDodoMod.heartbeat",
+    macrosKey: "iceDodoMod.macros",
+    cmdKey: "iceDodoMod.cmd",
+    safeKey: "iceDodoMod.safeMode",
     categories: categories,
     unsafeIds: unsafeIds,
     find: function (id) { return index[id] || null; },
@@ -89,8 +109,8 @@
       var s = this.settingDef(id, key);
       return s ? s.def : undefined;
     },
-    // Keys the game itself uses; the Checkpoint binds may not use them.
+    // Keys the game itself uses; the Checkpoint and Macro binds may not use them.
     reservedKeys: ["KeyA", "KeyD", "KeyW", "KeyS", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown",
-                   "Space", "ShiftLeft", "ShiftRight", "KeyR", "KeyP", "KeyX", "Tab", "Escape"]
+                   "Space", "ShiftLeft", "ShiftRight", "KeyR", "KeyP", "KeyX", "KeyQ", "KeyE", "Tab", "Escape"]
   };
 })(typeof self !== "undefined" ? self : window);

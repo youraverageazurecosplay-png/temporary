@@ -7,12 +7,14 @@
 // overlays (outlines, trajectory, trail, tracer, HUD, keystrokes) and runs
 // AUTO SAFE MODE. Press TAB (or the extension shortcut) to open the menu.
 //
-// Auto Safe Mode: while any "unsafe" module (speed, jump, gravity, checkpoint,
-// ultrahard unlock - see mod/spec.js) is on, and for the rest of any run that
-// used one, every write of progress is blocked:
+// Auto Safe Mode: while any "unsafe" module (speed, speedhack, jump, gravity,
+// noclip, godmode, checkpoint - see mod/spec.js) is on, while a macro is playing
+// back, and for the rest of any run that used one, every write of progress is
+// blocked. The menu has a toggle to turn Auto Safe Mode off (at your own risk):
 //   * cloud sync, replay submission (fetch to /api/sync_to_cloud etc.)
 //   * saving a new completion locally (so it can't be uploaded later)
-// With no hacks on, nothing is touched and the game behaves normally.
+// With no hacks on (or Auto Safe Mode turned off), nothing is touched and the game
+// behaves normally.
 // Nothing here makes network requests of its own.
 (function () {
   "use strict";
@@ -44,7 +46,9 @@
     trail: false, trailLength: 240, finishTracer: false,
     infoHud: false, keystrokes: false,
     checkpoint: false, saveKey: "KeyC", loadKey: "KeyV",
-    unlock: false
+    unlock: false,
+    gameSpeed: 1, noclip: false, noclipSpeed: 1, godmode: false,
+    macro: false, recKey: "KeyJ", playKey: "KeyK"
   };
 
   function mod(id) { return cfg[id] || {}; }
@@ -88,18 +92,39 @@
 
     if (hacksOn().length) run.tainted = true;   // taint immediately, don't wait for a frame
 
+    S.gameSpeed = isOn("gameSpeed") ? num("gameSpeed", "value") : 1;
+    S.noclip = isOn("noclip");
+    S.noclipSpeed = num("noclip", "value");
+    S.godmode = isOn("godmode");
+    S.macro = isOn("macro");
+    S.recKey = str("macro", "recKey");
+    S.playKey = str("macro", "playKey");
+    if (!S.macro) { rec.on = rec.armed = false; pb.on = pb.armed = false; }
+
     S.unlock = isOn("unlockUltrahard");
     window.__iceDodoForceUltrahard = S.unlock;  // read by the patched getGraduationTier
     if (S.unlock !== unlockApplied) { unlockApplied = S.unlock; unlockTries = 0; reloadMainState(); }
 
-    applyToGame();
-    beat();
+    applyLive(false);
+    beat(true);
   }
 
+  // Auto Safe Mode switch. Default ON; only an explicit, menu-confirmed OFF disables it.
+  var safeOff = false, safeLoaded = !store;
+  function applySafe(v) { safeOff = !!(v && v.off === true); safeLoaded = true; beat(true); }
+
   if (store) {
-    origGet(SPEC.configKey, function (r) { applyConfig(r && r[SPEC.configKey]); });
+    origGet([SPEC.configKey, SPEC.safeKey, SPEC.macrosKey], function (r) {
+      applySafe(r && r[SPEC.safeKey]);
+      loadMacros(r && r[SPEC.macrosKey]);
+      applyConfig(r && r[SPEC.configKey]);
+    });
     chrome.storage.onChanged.addListener(function (changes, area) {
-      if (area === "local" && changes[SPEC.configKey]) applyConfig(changes[SPEC.configKey].newValue);
+      if (area !== "local") return;
+      if (changes[SPEC.safeKey]) applySafe(changes[SPEC.safeKey].newValue);
+      if (changes[SPEC.macrosKey]) loadMacros(changes[SPEC.macrosKey].newValue);
+      if (changes[SPEC.configKey]) applyConfig(changes[SPEC.configKey].newValue);
+      if (changes[SPEC.cmdKey]) onCommand(changes[SPEC.cmdKey].newValue);
     });
   }
 
@@ -157,13 +182,48 @@
     return true;
   }
 
-  // Push the current values into the live game globals.
-  function applyToGame() {
+  // Push changed values into the live game. This deliberately does NOT call cc.refresh():
+  // that also re-applies the player's scaling and the physics impostor, which shoves the
+  // player around. Only the groups whose values actually changed are touched, and only
+  // the globals those values feed.
+  var applied = {};
+  function sig(group) {
+    switch (group) {
+      case "move": return [S.speed, S.steer, S.jumpSpeed, S.jumpHeight].join();
+      case "grav": return String(S.gravity);
+      case "cam":  return [S.fov, S.camRadius, S.camAngle].join();
+      case "light": return String(S.fullbright);
+    }
+  }
+  function applyLive(force) {
     try {
       if (!installHook()) return;
-      if (window.scene && window.camera && window.light && window.player) window.cc.refresh();
-    } catch (e) { console.warn("[modmenu] refresh failed", e); }
+      var cc = window.cc;
+      if (!(window.scene && window.camera && window.light && window.player)) { applied = {}; return; }
+      var a = window.a;
+      ["move", "grav", "cam", "light"].forEach(function (g) {
+        var sg = sig(g);
+        if (!force && applied[g] === sg) return;
+        var first = applied[g] === undefined;
+        applied[g] = sg;
+        if (first && sg === sig0[g]) return;      // nothing modified, nothing to undo
+        switch (g) {
+          case "move":
+            window.speed = cc.get("speed"); window.steer = cc.get("steer");
+            window.jumpSpeed = cc.get("jumpSpeed"); window.jumpHeight = cc.get("jumpHeight");
+            break;
+          case "grav": if (a && a.g) a.g(null, null, null); break;
+          case "cam":
+            window.plane_cam_d = null; window.plane_cam_cd = null;
+            window.radius = cc.get("radius"); window.cameraDownAngle = cc.get("cameraDownAngle");
+            if (a) { a.fov_mul2 && a.fov_mul2(null); a.cam_d && a.cam_d(null); a.cur_d && a.cur_d(null); a.cur_cd && a.cur_cd(null); }
+            break;
+          case "light": window.light.intensity = cc.get("light.intensity"); break;
+        }
+      });
+    } catch (e) { console.warn("[modmenu] live update failed", e); }
   }
+  var sig0 = { move: "1,1,1,1", grav: "1", cam: "1,null,null", light: "false" };
 
   // ============================================================ AUTO SAFE MODE
   var BLOCKED_API_PATHS = ["/api/sync_to_cloud", "/api/submit_replay", "/api/submit_project_replay"];
@@ -171,10 +231,16 @@
 
   var safe = { blockedNet: 0, blockedLocal: 0 };
   var run = { tainted: false, lastScore: 0, lastAlive: false, lastMap: "" };
+  // macro playback is a hack too, but only while it's actually driving the game
+  function hackNames() { return hacksOn().concat(pb.on ? ["macro"] : []); }
 
   // Blocking is on while a hack is on, for the rest of a run that used one, and
   // (fail-safe) until the saved config has been read.
-  function blocking() { return !cfgLoaded || run.tainted || hacksOn().length > 0; }
+  function blocking() {
+    if (!safeLoaded || !cfgLoaded) return true;   // fail safe until the settings are read
+    if (safeOff) return false;                    // the user turned Auto Safe Mode off (at their own risk)
+    return run.tainted || hacksOn().length > 0;
+  }
 
   // 1) server writes: the game funnels every request through fetch()
   function isProgressWrite(input) {
@@ -242,7 +308,7 @@
                     (alive === true && run.lastAlive === false) ||
                     map !== run.lastMap;
     if (restarted) { run.tainted = false; trail.length = 0; }
-    if (hacksOn().length) run.tainted = true;
+    if (hackNames().length) run.tainted = true;
     run.lastScore = typeof sc === "number" ? sc : 0;
     run.lastAlive = alive === true;
     run.lastMap = map;
@@ -250,27 +316,28 @@
 
   // Tell the menu window what's going on (game running? safe mode state?).
   var lastBeatAt = 0;
-  function beat() {
+  function beat(force) {
     if (!origSet) return;
     var now = Date.now();
-    if (now - lastBeatAt < 250) return;
+    if (!force && now - lastBeatAt < 250) return;
     lastBeatAt = now;
     var o = {};
     o[SPEC.beatKey] = {
       t: now,
       map: window.currentMapId || "",
       ready: !!(window.scene && window.player),
-      safe: { blocking: blocking(), hacks: hacksOn(), tainted: run.tainted,
-              blockedNet: safe.blockedNet, blockedLocal: safe.blockedLocal }
+      safe: { blocking: blocking(), off: safeOff, hacks: hackNames(), tainted: run.tainted,
+              blockedNet: safe.blockedNet, blockedLocal: safe.blockedLocal },
+      macro: { state: rec.on ? "rec" : rec.armed ? "rec-armed" : pb.on ? "play" : pb.armed ? "play-armed" : "idle",
+               frame: typeof window.score === "number" ? window.score : 0 }
     };
     try { origSet(o); } catch (e) {}
   }
   if (store) setInterval(beat, 2000);
 
-  window.__modmenu = { S: S, safe: safe, run: run, blocking: blocking, config: function () { return cfg; } };
 
-  // ========================================================== practice: checkpoint
-  var cp = null, toasts = [];
+  // ========================================================== helpers: world access
+  var toasts = [];
   function toast(msg) {
     toasts.push({ msg: msg, until: performance.now() + 1700 });
     if (toasts.length > 3) toasts.shift();
@@ -279,10 +346,108 @@
     var t = e.target, tag = t && t.tagName;
     return tag === "INPUT" || tag === "TEXTAREA" || (t && t.isContentEditable);
   }
+  function gameWorld() { var px = rootProxy(); return (px && px.world) || null; }
+
+  // Move the player somewhere instantly with no leftover velocity.
+  function teleport(pos, rot) {
+    var p = window.player, imp = p && p.legacyPhysicsImpostor;
+    if (!p || !imp) return false;
+    var V3 = BABYLON.Vector3, Q = BABYLON.Quaternion;
+    if (rot != null) window.rotation = rot;
+    p.rotationQuaternion = null;
+    p.cannonQuaternion = Q.Identity();
+    p.position = new V3(pos[0], pos[1], pos[2]);
+    p.rotation = new V3(0, 0, 0);
+    imp.resetCompletely(pos);
+    imp.setLinearVelocity(new V3(0, 0, 0));
+    imp.setAngularVelocity(new V3(0, 0, 0));
+    imp.setDeltaPosition(new V3(0, 0, 0));
+    imp.setDeltaRotation(Q.Identity());
+    try { imp._physicsEngine.getPhysicsPlugin().setTransformationFromPhysicsBody(imp); } catch (e) {}
+    tr.prev = null; tr.hv[0] = tr.hv[1] = tr.vyEst = 0;
+    return true;
+  }
+
+  // ========================================================== practice: checkpoint
+  // A checkpoint snapshots the whole game state, not just the player: the frame
+  // counter (timer), player pose + velocity, camera, the movement/jump/drift managers,
+  // the map script's own fields, and every object that moved (platforms, movers).
+  var cp = null;
+  var WIN_KEYS = ["rotation", "score", "speed", "steer", "jumpHeight", "jumpSpeed", "isTouchingDriftPad",
+                  "isSpinLocked", "cam_horizontal", "cam_vertical", "cam_depression", "cameraRightAngle", "radius", "cameraDownAngle"];
+
+  function isVec(v) { return v && typeof v === "object" && typeof v.x === "number" && typeof v.y === "number" && typeof v.z === "number" && !v.getClassName; }
+  // copy an object's plain fields: numbers, strings, booleans, vectors, short number arrays
+  function snapFields(o) {
+    var out = {};
+    if (!o || typeof o !== "object") return out;
+    Object.keys(o).forEach(function (k) {
+      var v;
+      try { v = o[k]; } catch (e) { return; }
+      var t = typeof v;
+      if (t === "number" || t === "boolean" || t === "string" || v === null) out[k] = { v: v };
+      else if (isVec(v) || (v && typeof v.clone === "function" && /Vector|Quaternion|Color/.test(v.getClassName ? v.getClassName() : ""))) out[k] = { c: v.clone() };
+      else if (Array.isArray(v) && v.length <= 64 && v.every(function (n) { return typeof n === "number"; })) out[k] = { a: v.slice() };
+    });
+    return out;
+  }
+  function restoreFields(o, snap) {
+    if (!o || !snap) return;
+    Object.keys(snap).forEach(function (k) {
+      var e = snap[k];
+      try {
+        if ("v" in e) { if (o[k] !== e.v) o[k] = e.v; }
+        else if ("c" in e) { var cur = o[k]; if (cur && typeof cur.copyFrom === "function") cur.copyFrom(e.c); else o[k] = e.c.clone(); }
+        else if ("a" in e) { var arr = o[k]; if (Array.isArray(arr)) { arr.length = 0; Array.prototype.push.apply(arr, e.a); } else o[k] = e.a.slice(); }
+      } catch (err) {}
+    });
+  }
+  function stateObjects() {
+    var w = gameWorld(), list = [];
+    list.push(["map", window.map]);
+    if (w && w.playerManager) {
+      var pm = w.playerManager;
+      list.push(["jump", pm.jumpManager]);
+      list.push(["wings", pm.jumpManager && pm.jumpManager.wingManager]);
+      list.push(["drift", pm.driftManager]);
+      try { list.push(["driftH", pm.driftManager && pm.driftManager.getDriftHandler()]); } catch (e) {}
+      list.push(["camMgr", pm.cameraManager]);
+      list.push(["move", pm.moveManager]);
+      list.push(["collide", pm.collisionManager]);
+    }
+    return list;
+  }
+  function snapMeshes() {
+    var out = [], ms = window.scene ? window.scene.meshes : [], p = window.player;
+    for (var i = 0; i < ms.length; i++) {
+      var m = ms[i];
+      if (!m || m === p) continue;
+      out.push({
+        m: m, pos: m.position.clone(), rot: m.rotation ? m.rotation.clone() : null,
+        q: m.rotationQuaternion ? m.rotationQuaternion.clone() : null,
+        sc: m.scaling.clone(), vis: m.isVisible, en: m.isEnabled(false)
+      });
+    }
+    return out;
+  }
+  function moved(a, b) { return Math.abs(a.x - b.x) > 1e-6 || Math.abs(a.y - b.y) > 1e-6 || Math.abs(a.z - b.z) > 1e-6; }
+
   function saveCheckpoint() {
-    var p = window.player;
-    if (!p) return;
-    cp = { pos: [p.position.x, p.position.y, p.position.z], rot: window.rotation || 0 };
+    var p = window.player, imp = p && p.legacyPhysicsImpostor;
+    if (!p || !imp) return;
+    var lv = null, av = null;
+    try { lv = imp.getLinearVelocity(); lv = lv && lv.clone(); av = imp.getAngularVelocity(); av = av && av.clone(); } catch (e) {}
+    cp = {
+      pos: [p.position.x, p.position.y, p.position.z], rot: window.rotation || 0,
+      lv: lv, av: av,
+      cq: p.cannonQuaternion ? p.cannonQuaternion.clone() : null,
+      pr: p.rotation ? p.rotation.clone() : null,
+      win: {}, objs: stateObjects().map(function (e) { return [e[0], e[1], snapFields(e[1])]; }),
+      meshes: snapMeshes(),
+      cam: window.camera ? { pos: window.camera.position.clone(), rot: window.camera.rotation.clone(), fov: window.camera.fov } : null,
+      gravity: window.gravity && typeof window.gravity.clone === "function" ? window.gravity.clone() : null
+    };
+    WIN_KEYS.forEach(function (k) { if (typeof window[k] === "number" || typeof window[k] === "boolean") cp.win[k] = window[k]; });
     toast("Checkpoint saved");
   }
   function loadCheckpoint() {
@@ -290,22 +455,268 @@
     if (!cp) { toast("No checkpoint saved on this map"); return; }
     if (!p || !imp) return;
     try {
-      var V3 = BABYLON.Vector3, Q = BABYLON.Quaternion;
-      window.rotation = cp.rot;
-      p.rotationQuaternion = null;
-      p.cannonQuaternion = Q.Identity();
-      p.position = new V3(cp.pos[0], cp.pos[1], cp.pos[2]);
-      p.rotation = new V3(0, 0, 0);
-      imp.resetCompletely(cp.pos);
-      imp.setLinearVelocity(new V3(0, 0, 0));
-      imp.setAngularVelocity(new V3(0, 0, 0));
-      imp.setDeltaPosition(new V3(0, 0, 0));
-      imp.setDeltaRotation(Q.Identity());
-      try { imp._physicsEngine.getPhysicsPlugin().setTransformationFromPhysicsBody(imp); } catch (e) {}
-      tr.prev = null; tr.hv[0] = tr.hv[1] = tr.vyEst = 0;
+      var V3 = BABYLON.Vector3;
+      // 1) world objects first, so the player lands in the world as it was
+      cp.meshes.forEach(function (s) {
+        var m = s.m;
+        if (!m || (m.isDisposed && m.isDisposed())) return;
+        var changed = moved(m.position, s.pos);
+        m.position.copyFrom(s.pos);
+        if (s.rot && m.rotation) m.rotation.copyFrom(s.rot);
+        if (s.q) { if (m.rotationQuaternion) m.rotationQuaternion.copyFrom(s.q); else m.rotationQuaternion = s.q.clone(); }
+        m.scaling.copyFrom(s.sc);
+        if (m.isVisible !== s.vis) m.isVisible = s.vis;
+        if (m.isEnabled(false) !== s.en) m.setEnabled(s.en);
+        var mi = m.legacyPhysicsImpostor;
+        if (mi && changed && mi.physicsBody && mi.physicsBody.position) {   // a mover: re-sync its body
+          m.computeWorldMatrix(true);
+          var ap = m.getAbsolutePosition();
+          mi.physicsBody.position.set(ap.x, ap.y, ap.z);
+          if (mi.physicsBody.velocity) mi.physicsBody.velocity.set(0, 0, 0);
+        }
+      });
+      // 2) game + map state
+      cp.objs.forEach(function (e) { restoreFields(e[1], e[2]); });
+      Object.keys(cp.win).forEach(function (k) { try { window[k] = cp.win[k]; } catch (e) {} });
+      if (cp.gravity && window.gravity && typeof window.gravity.copyFrom === "function") window.gravity.copyFrom(cp.gravity);
+      // 3) player
+      teleport(cp.pos, cp.rot);
+      if (cp.cq) p.cannonQuaternion = cp.cq.clone();
+      if (cp.pr) p.rotation = cp.pr.clone();
+      if (cp.lv) imp.setLinearVelocity(cp.lv.clone());
+      if (cp.av) imp.setAngularVelocity(cp.av.clone());
+      window.score = cp.win.score != null ? cp.win.score : window.score;
+      // 4) camera
+      if (cp.cam && window.camera) {
+        window.camera.position.copyFrom(cp.cam.pos);
+        window.camera.rotation.copyFrom(cp.cam.rot);
+        window.camera.fov = cp.cam.fov;
+        if (window.light) window.light.position = window.camera.position;
+      }
+      applied = {};            // our modifiers may have been overwritten by restored globals
+      applyLive(true);
       run.tainted = true;
       toast("Checkpoint loaded");
     } catch (e) { console.warn("[modmenu] checkpoint load failed", e); }
+  }
+
+  // =========================================================== godmode + noclip
+  var god = { safe: null };
+  // Called by the patched gotoEnding for every death. Return true to cancel it.
+  window.__iceDodoGod = function (message, E) {
+    try {
+      if (!S.godmode && !S.noclip) return false;
+      if (E && (message === E.SelfDestructed || message === E.EndOfReplay)) return false;   // your own R key still works
+      run.tainted = true;
+      if (E && (message === E.FellToDeath || message === E.LeftTheOrbit)) {
+        if (god.safe && teleport(god.safe, null)) { toast("Godmode: back on solid ground"); return true; }
+        return !!S.noclip;   // no safe spot yet: godmode lets you die, noclip never dies
+      }
+      return true;
+    } catch (e) { return false; }
+  };
+  function godTrack() {
+    var p = window.player, imp = p && p.legacyPhysicsImpostor;
+    if (!S.godmode || !imp || p.position.y < -5 || p.position.y > 60) return;
+    try {
+      var lv = imp.getLinearVelocity();
+      if (lv && Math.abs(lv.y) < 0.03) god.safe = [p.position.x, p.position.y + 0.05, p.position.z];
+    } catch (e) {}
+  }
+
+  var keys = {};
+  window.addEventListener("keydown", function (e) { keys[e.code] = true; }, true);
+  window.addEventListener("keyup", function (e) { keys[e.code] = false; }, true);
+  window.addEventListener("blur", function () { keys = {}; });
+
+  var nc = { on: false };
+  // Called at the start of every player frame (patched into FPlayerManager.onFrame).
+  // Returning true skips the game's own movement, physics checks and death checks.
+  window.__iceDodoNoclip = function () {
+    if (!S.noclip) { nc.on = false; return false; }
+    var p = window.player, cam = window.camera, imp = p && p.legacyPhysicsImpostor;
+    if (!p || !cam || !imp) return false;
+    run.tainted = true;
+    if (!nc.on) { nc.on = true; toast("Noclip: WASD move · Space up · Shift down · Q/E turn"); }
+    var sp = 0.35 * S.noclipSpeed;
+    var rot = window.rotation || 0;
+    if (keys.KeyQ) rot -= 0.035;
+    if (keys.KeyE) rot += 0.035;
+    window.rotation = rot;
+    var fx = Math.sin(rot - 3.14), fz = Math.cos(rot - 3.14);
+    var f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0);
+    var r = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
+    var u = (keys.Space ? 1 : 0) - (keys.ShiftLeft || keys.ShiftRight ? 1 : 0);
+    var dx = (fx * f + fz * r) * sp, dz = (fz * f - fx * r) * sp, dy = u * sp;
+    var V3 = BABYLON.Vector3, Q = BABYLON.Quaternion;
+    p.position.x += dx; p.position.y += dy; p.position.z += dz;
+    p.cannonQuaternion = Q.Identity();
+    p.cannonQuaternion.multiplyInPlace(Q.RotationYawPitchRoll(rot, 0, 0));
+    p.rotation = p.cannonQuaternion.toEulerAngles();
+    // keep the physics body glued to the mesh with no velocity
+    try {
+      var b = imp.physicsBody;
+      if (b && b.position) { b.position.set(p.position.x, p.position.y, p.position.z); b.velocity && b.velocity.set(0, 0, 0); b.angularVelocity && b.angularVelocity.set(0, 0, 0); }
+      imp.setLinearVelocity(new V3(0, 0, 0));
+    } catch (e) {}
+    // camera + light follow, like the game's own movement step
+    var ro = rot + (window.cameraRightAngle || 0);
+    cam.position.x = p.position.x + Math.sin(ro) * window.cam_horizontal;
+    cam.position.z = p.position.z + Math.cos(ro) * window.cam_horizontal;
+    cam.position.y = p.position.y + window.cam_vertical;
+    cam.rotation.y = 3.14 + ro;
+    cam.rotation.x = window.cam_depression;
+    if (window.light) window.light.position = cam.position;
+    try { window.map.render_update(); window.map.section_update(); } catch (e) {}
+    return true;
+  };
+
+  // ================================================================== speedhack
+  var tickAcc = 0;
+  // Called once per rendered frame: how many game-logic frames to run.
+  window.__iceDodoTicks = function () {
+    var s = S.gameSpeed;
+    if (s === 1) { tickAcc = 0; return 1; }
+    tickAcc += s;
+    var n = Math.floor(tickAcc);
+    tickAcc -= n;
+    return Math.min(n, 12);
+  };
+
+  // =================================================================== macros
+  // The game takes ALL its input from one controls object that it rebuilds every
+  // frame and counts frames in window.score, so a macro is just the frame numbers at
+  // which the L/R/U/D state changed. Playback overwrites that object each frame.
+  var BIT = { isLeftPressed: 1, isRightPressed: 2, isUpPressed: 4, isDownPressed: 8 };
+  var macros = [];
+  var rec = { on: false, armed: false, ch: [], last: -1, len: 0, map: "", at: 0 };
+  var pb = { on: false, armed: false, macro: null, i: 0, cur: 0, at: 0, last: null };
+
+  function cleanMacro(m) {
+    if (!m || typeof m !== "object" || typeof m.id !== "string" || typeof m.map !== "string" || !Array.isArray(m.ch)) return null;
+    var len = Math.floor(m.len);
+    if (!(len > 0) || len > 1e6 || m.ch.length > 2e5) return null;
+    var ch = [], lastF = -1;
+    for (var i = 0; i < m.ch.length; i++) {
+      var e = m.ch[i];
+      if (!Array.isArray(e) || e.length !== 2) return null;
+      var f = Math.floor(e[0]), k = Math.floor(e[1]);
+      if (!(f >= 0) || f < lastF || !(k >= 0 && k <= 15)) return null;
+      ch.push([f, k]); lastF = f;
+    }
+    return { id: m.id.slice(0, 64), map: m.map.slice(0, 128), name: String(m.name || m.map).slice(0, 80), len: len, ch: ch, t: +m.t || 0 };
+  }
+  function loadMacros(raw) {
+    var out = [];
+    if (Array.isArray(raw)) raw.forEach(function (m) { var c = cleanMacro(m); if (c) out.push(c); });
+    macros = out;
+  }
+  function saveMacros() {
+    if (!origSet) return;
+    var o = {}; o[SPEC.macrosKey] = macros;
+    try { origSet(o); } catch (e) {}
+  }
+  function curMap() { return window.currentMapId || ""; }
+  function maskOf(c) {
+    var k = 0;
+    for (var n in BIT) if (c[n]) k |= BIT[n];
+    return k;
+  }
+  function restartRun() {
+    var px = rootProxy(), id = curMap();
+    if (!id || !px || typeof px.restartMap !== "function") return false;
+    try { px.restartMap(id); return true; } catch (e) { return false; }
+  }
+
+  function startRecord() {
+    if (!S.macro) return;
+    if (!curMap()) { toast("Macros only work on maps from the menu"); return; }
+    pb.on = pb.armed = false;
+    rec.armed = true; rec.on = false; rec.at = performance.now();
+    toast("Recording — restarting the map…");
+    if (!restartRun()) { rec.armed = false; toast("Couldn't restart the map"); }
+  }
+  function stopRecord(why) {
+    var wasOn = rec.on;
+    rec.on = rec.armed = false;
+    if (!wasOn) return;
+    if (rec.len < 20) { toast("Macro too short, discarded"); return; }
+    var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+    var m = {
+      id: "m" + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36),
+      map: rec.map, name: rec.map.replace(/_/g, " ") + " · " + pad(d.getHours()) + ":" + pad(d.getMinutes()) + ":" + pad(d.getSeconds()),
+      len: rec.len, ch: rec.ch, t: Date.now()
+    };
+    macros.unshift(m);
+    if (macros.length > 40) macros.length = 40;
+    saveMacros();
+    toast("Macro saved (" + (rec.len / 60).toFixed(1) + "s)");
+    beat(true);
+  }
+  function pickMacro(id) {
+    var m = null;
+    if (id) macros.forEach(function (x) { if (x.id === id) m = x; });
+    if (!m) macros.forEach(function (x) { if (!m && x.map === curMap()) m = x; });
+    return m;
+  }
+  function startPlay(id) {
+    if (!S.macro) return;
+    var m = pickMacro(id);
+    if (!m) { toast("No macro saved for this map"); return; }
+    if (m.map !== curMap()) { toast("That macro is for " + m.map.replace(/_/g, " ")); return; }
+    rec.on = rec.armed = false;
+    pb.macro = m; pb.armed = true; pb.on = false; pb.at = performance.now();
+    toast("Playing “" + m.name + "” — restarting…");
+    if (!restartRun()) { pb.armed = false; toast("Couldn't restart the map"); }
+  }
+  function stopPlay() {
+    if (pb.on || pb.armed) toast("Playback stopped");
+    pb.on = pb.armed = false;
+    beat(true);
+  }
+  function onCommand(c) {
+    if (!c || typeof c !== "object" || !(Date.now() - (+c.n || 0) < 10000)) return;   // ignore stale commands
+    switch (c.type) {
+      case "record": if (rec.on || rec.armed) stopRecord(); else startRecord(); break;
+      case "play": if (pb.on || pb.armed) stopPlay(); else startPlay(c.id); break;
+      case "stop": stopRecord(); stopPlay(); break;
+    }
+  }
+
+  // Called by the patched onRenderLoop right after the game rebuilt its controls.
+  window.__iceDodoInput = function (c) {
+    try {
+      var sc = window.score;
+      if (typeof sc !== "number" || !c) return;
+      if (sc === 0) {                                   // first frame of a (re)started run
+        if (!pb.armed) pb.on = false;                   // a manual restart ends playback...
+        if (rec.on && !rec.armed) stopRecord();         // ...and ends a recording (saved)
+        if (pb.armed) { pb.armed = false; pb.on = true; pb.i = 0; pb.cur = 0; }
+        if (rec.armed) { rec.armed = false; rec.on = true; rec.ch = []; rec.last = -1; rec.len = 0; rec.map = curMap(); }
+      } else if (pb.armed && performance.now() - pb.at > 6000) pb.armed = false;
+      else if (rec.armed && performance.now() - rec.at > 6000) rec.armed = false;
+
+      if (pb.on) {
+        var m = pb.macro;
+        if (sc >= m.len || m.map !== curMap()) { pb.on = false; toast("Playback finished"); beat(true); }
+        else {
+          while (pb.i < m.ch.length && m.ch[pb.i][0] <= sc) { pb.cur = m.ch[pb.i][1]; pb.i++; }
+          c.isLeftPressed = !!(pb.cur & 1); c.isRightPressed = !!(pb.cur & 2);
+          c.isUpPressed = !!(pb.cur & 4);   c.isDownPressed = !!(pb.cur & 8);
+          run.tainted = true;
+        }
+      } else if (rec.on) {
+        var k = maskOf(c);
+        if (k !== rec.last) { rec.ch.push([sc, k]); rec.last = k; }
+        rec.len = sc + 1;
+      }
+      godTrack();
+    } catch (e) {}
+  };
+  // a recording ends when the run does (death, finish, leaving the map)
+  function macroWatch() {
+    if (rec.on && (!window.alive || rec.map !== curMap())) stopRecord();
+    if (pb.on && !window.alive) pb.on = false;
   }
 
   // ============================================================== hotkeys
@@ -319,9 +730,14 @@
       if (!e.repeat) openMenu();
       return;
     }
-    if (S.checkpoint && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) {
-      if (e.code === S.saveKey) { e.preventDefault(); saveCheckpoint(); }
-      else if (e.code === S.loadKey) { e.preventDefault(); loadCheckpoint(); }
+    if (e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (S.checkpoint) {
+      if (e.code === S.saveKey) { e.preventDefault(); saveCheckpoint(); return; }
+      if (e.code === S.loadKey) { e.preventDefault(); loadCheckpoint(); return; }
+    }
+    if (S.macro) {
+      if (e.code === S.recKey) { e.preventDefault(); if (rec.on || rec.armed) stopRecord(); else startRecord(); }
+      else if (e.code === S.playKey) { e.preventDefault(); if (pb.on || pb.armed) stopPlay(); else startPlay(); }
     }
   }, true);
 
@@ -387,60 +803,71 @@
             behind[1] + (front[1] - behind[1]) * t, NEAR];
   }
 
-  var BOX_EDGES = [[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]];
-
   function meshSet(arr) {
     var s = new Set();
     try { (arr || []).forEach(function (m) { if (m) s.add(m); }); } catch (e) {}
     return s;
   }
 
-  function drawOutlines(m, rect) {
+  // Outlines use Babylon's own edge renderer: it draws the real sharp edges of each mesh
+  // in the 3D scene (hidden behind things in front of them). It only changes how a mesh
+  // is drawn, never its position, size or physics. Meshes are switched on/off by range.
+  var outlined = new Set();
+  var outlineAt = 0;
+  var COLORS = {
+    base:   [0.35, 0.82, 1.0, 1],     // platforms / scenery
+    finish: [1.0, 0.85, 0.25, 1],
+    cone:   [1.0, 0.43, 0.25, 1],
+    pad:    [0.31, 1.0, 0.55, 1],
+    drift:  [0.78, 0.51, 1.0, 1]
+  };
+  function edgeColor(mesh, sets) {
+    var c = COLORS.base;
+    if (sets.endings.has(mesh)) c = COLORS.finish;
+    else if (sets.cones.has(mesh)) c = COLORS.cone;
+    else if (sets.pads.has(mesh)) c = COLORS.pad;
+    else if (sets.drift.has(mesh)) c = COLORS.drift;
+    return new BABYLON.Color4(c[0], c[1], c[2], c[3]);
+  }
+  function outlineEligible(mesh, player, cam) {
+    if (!mesh || mesh === player || mesh.isDisposed()) return false;
+    if (!mesh.isEnabled() || !mesh.isVisible || mesh.infiniteDistance) return false;
+    if (mesh.parent === cam || mesh.parent === player) return false;
+    if (!mesh.getTotalVertices || mesh.getTotalVertices() === 0 || mesh.getTotalVertices() > 20000) return false;
+    if (mesh.edgesRenderer && !outlined.has(mesh)) return false;       // the game already outlines this one
+    return true;
+  }
+  function clearOutlines() {
+    outlined.forEach(function (m) { try { m.disableEdgesRendering(); } catch (e) {} });
+    outlined.clear();
+  }
+  function updateOutlines() {
     var sc = window.scene, cam = window.camera, player = window.player;
-    if (!sc || !cam) return;
-    var cp = cam.position, range2 = S.outlineRange * S.outlineRange;
-    var endings = meshSet(window.endings), cones = meshSet(window.cones),
-        pads = meshSet(window.jumppads), drift = meshSet(window.driftPads);
-    var meshes = sc.meshes, drawn = 0;
-    ctx.lineWidth = 1.5;
-    for (var i = 0; i < meshes.length && drawn < 700; i++) {
+    if (!sc || !cam || !window.BABYLON) return;
+    var now = performance.now();
+    if (now - outlineAt < 300) return;
+    outlineAt = now;
+    var cp0 = cam.position, range2 = S.outlineRange * S.outlineRange;
+    var sets = { endings: meshSet(window.endings), cones: meshSet(window.cones), pads: meshSet(window.jumppads), drift: meshSet(window.driftPads) };
+    var meshes = sc.meshes, active = 0, keep = new Set();
+    for (var i = 0; i < meshes.length && active < 500; i++) {
       var mesh = meshes[i];
-      if (!mesh || mesh === player || !mesh.isEnabled() || !mesh.isVisible) continue;
-      if (mesh.infiniteDistance || mesh.parent === cam) continue;
-      if (!mesh.getTotalVertices || mesh.getTotalVertices() === 0) continue;
+      if (!outlineEligible(mesh, player, cam)) continue;
       var bi = mesh.getBoundingInfo && mesh.getBoundingInfo();
-      if (!bi) continue;
+      if (!bi || bi.boundingSphere.radiusWorld > 1500) continue;      // skyboxes and the like
       var c = bi.boundingSphere.centerWorld;
-      var dx = c.x - cp.x, dy = c.y - cp.y, dz = c.z - cp.z;
+      var dx = c.x - cp0.x, dy = c.y - cp0.y, dz = c.z - cp0.z;
       if (dx * dx + dy * dy + dz * dz > range2) continue;
-
-      var mn = bi.boundingBox.minimum, mx = bi.boundingBox.maximum;
-      var w = mesh.getWorldMatrix().m;
-      var pts = new Array(8), any = false;
-      for (var k = 0; k < 8; k++) {
-        var x = (k & 1) ? mx.x : mn.x, y = (k & 2) ? mx.y : mn.y, z = (k & 4) ? mx.z : mn.z;
-        var wx = x * w[0] + y * w[4] + z * w[8] + w[12];
-        var wy = x * w[1] + y * w[5] + z * w[9] + w[13];
-        var wz = x * w[2] + y * w[6] + z * w[10] + w[14];
-        pts[k] = clip(m, wx, wy, wz);
-        if (pts[k][2] > NEAR) any = true;
-      }
-      if (!any) continue;
-
-      var color = "rgba(90,210,255,0.85)";                          // platforms / scenery
-      if (endings.has(mesh)) color = "rgba(255,215,64,0.95)";       // finish
-      else if (cones.has(mesh)) color = "rgba(255,110,64,0.95)";    // cones / hazards
-      else if (pads.has(mesh)) color = "rgba(80,255,140,0.95)";     // jump pads
-      else if (drift.has(mesh)) color = "rgba(200,130,255,0.95)";   // drift pads
-      ctx.strokeStyle = color;
-      ctx.beginPath();
-      for (var e = 0; e < 12; e++) {
-        var s = seg(pts[BOX_EDGES[e][0]], pts[BOX_EDGES[e][1]], rect);
-        if (s) { ctx.moveTo(s[0], s[1]); ctx.lineTo(s[2], s[3]); }
-      }
-      ctx.stroke();
-      drawn++;
+      keep.add(mesh); active++;
+      try {
+        if (!outlined.has(mesh)) { mesh.enableEdgesRendering(0.95); outlined.add(mesh); }
+        mesh.edgesWidth = 6;
+        mesh.edgesColor = edgeColor(mesh, sets);
+      } catch (e) { outlined.delete(mesh); }
     }
+    outlined.forEach(function (m) {
+      if (!keep.has(m)) { try { m.disableEdgesRendering(); } catch (e) {} outlined.delete(m); }
+    });
   }
 
   // ------------------------------------------------------------- trajectory
@@ -709,8 +1136,11 @@
     try {
       installHook();
       var ready = window.scene && window.camera && window.player;
-      if (ready) { updateMotion(dt); trackRun(); recordTrail(); }
-      var any = S.outlines || S.trajectory || S.trail || S.finishTracer || S.infoHud || S.keystrokes || toasts.length;
+      if (ready) {
+        updateMotion(dt); trackRun(); recordTrail(); macroWatch();
+        if (S.outlines) updateOutlines(); else if (outlined.size) clearOutlines();
+      } else if (outlined.size) outlined.clear();
+      var any = S.trajectory || S.trail || S.finishTracer || S.infoHud || S.keystrokes || toasts.length;
       if (!any) {
         if (overlay) ctx.clearRect(0, 0, overlay.width, overlay.height);
         return;
@@ -721,7 +1151,6 @@
       if (!canvas) return;
       var rect = canvas.getBoundingClientRect();
       var m = window.scene.getTransformMatrix().m;
-      if (S.outlines) drawOutlines(m, rect);
       if (S.trail) drawTrail(m, rect);
       if (S.trajectory) drawTrajectory(m, rect, dt);
       if (S.finishTracer) drawFinishTracer(m, rect);
@@ -733,6 +1162,9 @@
     }
   }
 
+  window.__modmenu = { S: S, safe: safe, run: run, blocking: blocking, config: function () { return cfg; },
+    macros: function () { return macros; }, rec: rec, pb: pb, god: god, outlined: outlined, cmd: onCommand };
+
   // --------------------------------------------------------------- bootstrap
   function init() {
     installHook();
@@ -743,7 +1175,7 @@
         if (S.speed !== 1 || S.steer !== 1 || S.jumpHeight !== 1 || S.jumpSpeed !== 1 || S.gravity !== 1 ||
             S.fullbright || S.fov !== 1 || S.camRadius != null || S.camAngle != null) {
           var want = window.cc && window.cc.get ? window.cc.get("speed") : null;
-          if (want != null && typeof window.speed === "number" && Math.abs(window.speed - want) > 1e-9) applyToGame();
+          if (want != null && typeof window.speed === "number" && Math.abs(window.speed - want) > 1e-9) applyLive(true);
         }
         ensureUnlock();
       } catch (e) {}

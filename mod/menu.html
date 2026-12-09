@@ -26,7 +26,8 @@
     <section class="safebar ok" id="safebar" aria-live="polite">
       <div class="shield"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.1 8.2 7.5 9.5 4.4-1.3 7.5-4.9 7.5-9.5V6z"/><path id="shield-mark" d="m8.8 12.3 2.3 2.3 4.2-4.6"/></svg></div>
       <div class="stext"><b id="safe-title">Auto Safe Mode</b><span id="safe-detail"></span></div>
-      <span class="chip" id="safe-chip" title="Auto Safe Mode can't be turned off">Armed</span>
+      <span class="chip" id="safe-chip">Armed</span>
+      <button class="safeswitch" id="safe-switch" role="switch" aria-checked="true" aria-label="Auto Safe Mode" title="Auto Safe Mode: on"><i></i></button>
     </section>
 
     <main class="columns" id="columns"></main>
@@ -39,6 +40,18 @@
         <button class="pill" id="disable-all">Disable all</button>
       </div>
     </footer>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="dialog" role="alertdialog" aria-labelledby="m-title" aria-describedby="m-body">
+      <h2 id="m-title">Turn off Auto Safe Mode?</h2>
+      <p id="m-body">With it off, nothing stops hacked runs from being saved and uploaded: Noclip, Godmode, Speedhack, macro playback, speed or jump changes and checkpoints can all reach the <b>public leaderboard</b>. That can get your account banned and is unfair to other players.</p>
+      <p><b>You use this at your own risk.</b> You can turn it back on at any time.</p>
+      <div class="dbtns">
+        <button class="pill" id="m-cancel">Keep it on</button>
+        <button class="pill danger" id="m-ok">Turn off, at my own risk</button>
+      </div>
+    </div>
   </div>
 
   <script src="/mod/spec.js"></script>
