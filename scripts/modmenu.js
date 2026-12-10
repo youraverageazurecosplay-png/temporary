@@ -669,7 +669,7 @@
     if (!S.macro) return;
     if (!curMap()) { toast("Macros only work on maps from the menu"); return; }
     pb.on = pb.armed = false;
-    rec.armed = true; rec.on = false; rec.at = performance.now();
+    rec.armed = true; rec.on = false; rec.at = performance.now(); rec.map = curMap();
     toast("Recording — restarting the map…");
     if (!restartRun()) { rec.armed = false; toast("Couldn't restart the map"); }
   }
@@ -678,7 +678,7 @@
     var wasOn = rec.on;
     rec.on = rec.armed = false;
     if (!wasOn) return;
-    if (won !== true) { toast("Run not finished, recording discarded"); return; }
+    if (won !== true) { toast("Recording discarded"); return; }
     if (rec.len < 20) { toast("Macro too short, discarded"); return; }
     var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
     var m = {
@@ -716,9 +716,9 @@
   function onCommand(c) {
     if (!c || typeof c !== "object" || !(Date.now() - (+c.n || 0) < 10000)) return;   // ignore stale commands
     switch (c.type) {
-      case "record": if (rec.on || rec.armed) stopRecord(); else startRecord(); break;
+      case "record": if (rec.on || rec.armed) stopRecord(true); else startRecord(); break;
       case "play": if (pb.on || pb.armed) stopPlay(); else startPlay(c.id); break;
-      case "stop": stopRecord(); stopPlay(); break;
+      case "stop": stopRecord(true); stopPlay(); break;
       case "plan": if (S.pathfinder && window.__iceDodoPlanStart) window.__iceDodoPlanStart(); break;
       case "plan-cancel": if (window.__iceDodoPlanCancel) window.__iceDodoPlanCancel(); break;
     }
@@ -731,11 +731,11 @@
       if (typeof sc !== "number" || !c) return;
       if (sc === 0) {                                   // first frame of a (re)started run
         if (!pb.armed) pb.on = false;                   // a manual restart ends playback...
-        if (rec.on && !rec.armed) stopRecord(false);    // ...and discards a recording
+        if (rec.on && !rec.armed) { rec.on = false; rec.armed = true; rec.at = Infinity; toast("New attempt, still recording"); }   // ...restarts the attempt
         if (pb.armed) { pb.armed = false; pb.on = true; pb.i = 0; pb.cur = 0; }
         if (rec.armed) { rec.armed = false; rec.on = true; rec.ch = []; rec.last = -1; rec.len = 0; rec.map = curMap(); rec.sid = (rec.sid || 0) + 1; }
       } else if (pb.armed && performance.now() - pb.at > 6000) pb.armed = false;
-      else if (rec.armed && performance.now() - rec.at > 6000) rec.armed = false;
+      else if (rec.armed && performance.now() - rec.at > 6000) rec.armed = false;   // (re-armed attempts use at = Infinity, so they wait)
 
       if (pb.on) {
         var m = pb.macro;
@@ -760,7 +760,10 @@
     try { if (rec.on && didWin && window.__iceDodoSim !== true) { rec.len = (typeof window.score === "number" ? window.score : rec.len) + 1; stopRecord(true); } } catch (e) {}
   };
   function macroWatch() {
-    if (rec.on && (!window.alive || rec.map !== curMap())) stopRecord(false);
+    // a death or restart only starts a fresh attempt; a different map ends the recording
+    if ((rec.on || rec.armed) && rec.map && curMap() && curMap() !== rec.map) {
+      if (rec.on) stopRecord(false); else { rec.armed = false; toast("Left the map, recording cancelled"); }
+    }
     if (pb.on && !window.alive) pb.on = false;
   }
 
@@ -841,7 +844,7 @@
       if (e.code === S.loadKey) { e.preventDefault(); loadCheckpoint(); return; }
     }
     if (S.macro) {
-      if (e.code === S.recKey) { e.preventDefault(); if (rec.on || rec.armed) stopRecord(); else startRecord(); }
+      if (e.code === S.recKey) { e.preventDefault(); if (rec.on || rec.armed) stopRecord(true); else startRecord(); }
       else if (e.code === S.playKey) { e.preventDefault(); if (pb.on || pb.armed) stopPlay(); else startPlay(); }
     }
   }, true);

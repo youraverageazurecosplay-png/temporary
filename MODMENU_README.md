@@ -50,7 +50,7 @@ An orange dot next to a module means it counts as a hack (see Auto Safe Mode).
 | Practice | Screenshot       | **F2** downloads a PNG of the game view |
 | Practice | Info HUD         | Speed, position, run time, grounded/airborne, saving state |
 | Practice | Keystrokes       | Shows the keys you're pressing |
-| Macros   | Macro Recorder   | **J** restarts the map and records your inputs. A macro is saved only when you finish the map; dying, restarting or pressing **J** again discards it. Loading a Checkpoint during a recording rewinds the recording to that moment. **K** restarts and plays the latest macro for the map back. The settings panel lists macros with Play / Export / Delete / Import |
+| Macros   | Macro Recorder   | **J** restarts the map and records your inputs. Recording keeps going through deaths and restarts (each restart begins a fresh attempt). It stops and saves when you reach the finish or press **J** again; leaving the map cancels it. Loading a Checkpoint during a recording rewinds the recording to that moment. **K** restarts and plays the latest macro for the map back. The settings panel lists macros with Play / Export / Delete / Import |
 | Macros   | Pathfinder       | **N** (or the Generate button in the settings) plans a route to the finish and saves it as a macro. See below |
 | Progress | Unlock Icons     | Unlocks every skin/icon in the Skins page (cosmetic only; not a hack, progress saves normally) |
 | Progress | Unlock Ultrahard | Opens the Ultrahard cup without the 75% requirement. **Not a hack**: finish the maps legitimately and they save normally |
