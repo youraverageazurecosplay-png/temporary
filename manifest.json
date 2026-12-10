@@ -1,6 +1,6 @@
 {
    "action": {
-      "default_icon": "assets/icons/icon128.png",
+      "default_icon": "assets/icons/mod128.png",
       "default_popup": "index.html"
    },
    "background": {
@@ -18,13 +18,13 @@
       "matches": [ "https://icedodo.io/*", "https://*.icedodo.io/*" ]
    },
    "icons": {
-      "128": "assets/icons/icon128.png",
-      "16": "assets/icons/icon16.png",
-      "48": "assets/icons/icon48.png"
+      "128": "assets/icons/mod128.png",
+      "16": "assets/icons/mod16.png",
+      "48": "assets/icons/mod48.png"
    },
    "manifest_version": 3,
    "name": "Ice Dodo (Mod Menu)",
    "permissions": [ "storage" ],
    "short_name": "Ice Dodo Mod",
-   "version": "0.287.0"
+   "version": "0.288.0"
 }

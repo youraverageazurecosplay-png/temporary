@@ -90,7 +90,7 @@
     ]},
 
     { id: "macros", name: "Macros", modules: [
-      { id: "macro", name: "Macro Recorder", desc: "Record a run's inputs and play them back frame by frame.",
+      { id: "macro", name: "Macro Recorder", desc: "Record a run's inputs and play them back frame by frame. Only finished runs are saved; Checkpoints rewind the recording.",
         settings: [
           { key: "recKey", label: "Record / stop key", type: "key", def: "KeyJ" },
           { key: "playKey", label: "Play / stop key", type: "key", def: "KeyK" }
@@ -104,6 +104,8 @@
 
     { id: "progress", name: "Progress", modules: [
       { id: "unlockUltrahard", name: "Unlock Ultrahard", desc: "Open the Ultrahard cup without the 75% requirement. Finish the maps legitimately and they save normally.",
+        settings: [] },
+      { id: "unlockIcons", name: "Unlock Icons", desc: "Unlock every skin/icon without earning it. Cosmetic only; progress still saves normally.",
         settings: [] }
     ]}
   ];

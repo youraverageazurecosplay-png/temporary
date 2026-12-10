@@ -69,7 +69,7 @@
   function hacksOn() { return SPEC.unsafeIds.filter(isOn); }
 
   var zoomHeld = false;
-  var unlockApplied = false, unlockTries = 0;
+  var unlockApplied = false, unlockTries = 0, iconsApplied = false;
 
   function applyConfig(c) {
     cfg = c || {};
@@ -124,6 +124,10 @@
     S.unlock = isOn("unlockUltrahard");
     window.__iceDodoForceUltrahard = S.unlock;  // read by the patched getGraduationTier
     if (S.unlock !== unlockApplied) { unlockApplied = S.unlock; unlockTries = 0; reloadMainState(); }
+
+    S.unlockIcons = isOn("unlockIcons");
+    window.__iceDodoUnlockIcons = S.unlockIcons;  // read by the patched SkinUtils.getSkinState
+    if (S.unlockIcons !== iconsApplied) { iconsApplied = S.unlockIcons; reloadMainState(); }
 
     applyLive(false);
     beat(true);
@@ -469,6 +473,8 @@
       gravity: window.gravity && typeof window.gravity.clone === "function" ? window.gravity.clone() : null
     };
     WIN_KEYS.forEach(function (k) { if (typeof window[k] === "number" || typeof window[k] === "boolean") cp.win[k] = window[k]; });
+    cp.frame = typeof window.score === "number" ? window.score : 0;
+    cp.sid = rec.on ? rec.sid : 0;
     toast("Checkpoint saved");
   }
   function loadCheckpoint() {
@@ -513,6 +519,14 @@
         window.camera.rotation.copyFrom(cp.cam.rot);
         window.camera.fov = cp.cam.fov;
         if (window.light) window.light.position = window.camera.position;
+      }
+      if (rec.on) {            // keep a recording consistent with the rewind
+        if (cp.sid === rec.sid) {
+          var f = cp.frame;
+          while (rec.ch.length && rec.ch[rec.ch.length - 1][0] >= f) rec.ch.pop();
+          rec.last = rec.ch.length ? rec.ch[rec.ch.length - 1][1] : -1;
+          rec.len = f;
+        } else { rec.on = rec.armed = false; toast("Checkpoint is from before this recording, recording cancelled"); }
       }
       applied = {};            // our modifiers may have been overwritten by restored globals
       applyLive(true);
@@ -612,7 +626,7 @@
   // which the L/R/U/D state changed. Playback overwrites that object each frame.
   var BIT = { isLeftPressed: 1, isRightPressed: 2, isUpPressed: 4, isDownPressed: 8 };
   var macros = [];
-  var rec = { on: false, armed: false, ch: [], last: -1, len: 0, map: "", at: 0 };
+  var rec = { on: false, armed: false, ch: [], last: -1, len: 0, map: "", at: 0, sid: 0 };
   var pb = { on: false, armed: false, macro: null, i: 0, cur: 0, at: 0, last: null };
 
   function cleanMacro(m) {
@@ -659,10 +673,12 @@
     toast("Recording — restarting the map…");
     if (!restartRun()) { rec.armed = false; toast("Couldn't restart the map"); }
   }
-  function stopRecord(why) {
+  // A recording is only kept when the run is finished (won); deaths, restarts and leaving the map discard it.
+  function stopRecord(won) {
     var wasOn = rec.on;
     rec.on = rec.armed = false;
     if (!wasOn) return;
+    if (won !== true) { toast("Run not finished, recording discarded"); return; }
     if (rec.len < 20) { toast("Macro too short, discarded"); return; }
     var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
     var m = {
@@ -715,9 +731,9 @@
       if (typeof sc !== "number" || !c) return;
       if (sc === 0) {                                   // first frame of a (re)started run
         if (!pb.armed) pb.on = false;                   // a manual restart ends playback...
-        if (rec.on && !rec.armed) stopRecord();         // ...and ends a recording (saved)
+        if (rec.on && !rec.armed) stopRecord(false);    // ...and discards a recording
         if (pb.armed) { pb.armed = false; pb.on = true; pb.i = 0; pb.cur = 0; }
-        if (rec.armed) { rec.armed = false; rec.on = true; rec.ch = []; rec.last = -1; rec.len = 0; rec.map = curMap(); }
+        if (rec.armed) { rec.armed = false; rec.on = true; rec.ch = []; rec.last = -1; rec.len = 0; rec.map = curMap(); rec.sid = (rec.sid || 0) + 1; }
       } else if (pb.armed && performance.now() - pb.at > 6000) pb.armed = false;
       else if (rec.armed && performance.now() - rec.at > 6000) rec.armed = false;
 
@@ -740,8 +756,11 @@
     } catch (e) {}
   };
   // a recording ends when the run does (death, finish, leaving the map)
+  window.__iceDodoEnded = function (didWin) {
+    try { if (rec.on && didWin && window.__iceDodoSim !== true) { rec.len = (typeof window.score === "number" ? window.score : rec.len) + 1; stopRecord(true); } } catch (e) {}
+  };
   function macroWatch() {
-    if (rec.on && (!window.alive || rec.map !== curMap())) stopRecord();
+    if (rec.on && (!window.alive || rec.map !== curMap())) stopRecord(false);
     if (pb.on && !window.alive) pb.on = false;
   }
 

@@ -8915,6 +8915,7 @@ class SkinUtils {
   static async getSkinState(skinId, mainProgressState) {
     const skinState = await SkinUtils.getRawSkinState(skinId, mainProgressState);
     skinState.percent = SNumberUtils.clampPercentBetween0and1(skinState.percent);
+    if (window.__iceDodoUnlockIcons === true) skinState.percent = 1; // mod menu: Unlock Icons (cosmetic)
     return skinState;
   }
   static isPuzzleSkin(skinId) {
@@ -176029,6 +176030,7 @@ class FWorld {
     if (!window.alive) return;
     if (window.__iceDodoSim === true) { if (!window.__iceDodoSimEnd) window.__iceDodoSimEnd = { win: !!didWin, msg: message }; return; } // mod menu: pathfinder simulation
     if (!didWin && typeof window.__iceDodoGod === "function" && window.__iceDodoGod(message, FDeathMessageEnum) === true) return; // mod menu: Godmode
+    if (typeof window.__iceDodoEnded === "function") { try { window.__iceDodoEnded(!!didWin, message); } catch (e) {} } // mod menu: macro recorder
     FPrintUtils.pink(">> FWorld gotoEnding");
     window.alive = false;
     if (curtainManager.isShown()) return FPrintUtils.logTrace("gotoEnding found curtain...");
