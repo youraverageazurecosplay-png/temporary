@@ -52,6 +52,7 @@
     quickRestart: false, restartKey: "KeyT", autoRestart: false,
     frameStep: false, freezeKey: "KeyG", stepKey: "KeyH",
     fovBase: 1, zoom: false, zoomKey: "KeyZ", zoomMul: 3, autoJump: false, noFog: false, noParticles: false,
+    pathfinder: false, pathKey: "KeyN", pathTime: 240,
     screenshot: false, shotKey: "F2", tpFinish: false, tpKey: "KeyB", wireframe: false
   };
 
@@ -114,6 +115,7 @@
     S.autoRestart = isOn("autoRestart");
     S.frameStep = isOn("frameStep"); S.freezeKey = str("frameStep", "freezeKey"); S.stepKey = str("frameStep", "stepKey");
     if (!S.frameStep) { fs.frozen = false; fs.steps = 0; }
+    S.pathfinder = isOn("pathfinder"); S.pathKey = str("pathfinder", "genKey"); S.pathTime = num("pathfinder", "time");
     S.screenshot = isOn("screenshot"); S.shotKey = str("screenshot", "key");
     S.tpFinish = isOn("tpFinish"); S.tpKey = str("tpFinish", "key");
     S.wireframe = isOn("wireframe");
@@ -347,7 +349,8 @@
       safe: { blocking: blocking(), off: safeOff, hacks: hackNames(), tainted: run.tainted,
               blockedNet: safe.blockedNet, blockedLocal: safe.blockedLocal },
       macro: { state: rec.on ? "rec" : rec.armed ? "rec-armed" : pb.on ? "play" : pb.armed ? "play-armed" : "idle",
-               frame: typeof window.score === "number" ? window.score : 0 }
+               frame: typeof window.score === "number" ? window.score : 0 },
+      plan: window.__iceDodoPlan ? { state: window.__iceDodoPlan.state, msg: window.__iceDodoPlan.msg, pct: window.__iceDodoPlan.pct } : null
     };
     try { origSet(o); } catch (e) {}
   }
@@ -700,6 +703,8 @@
       case "record": if (rec.on || rec.armed) stopRecord(); else startRecord(); break;
       case "play": if (pb.on || pb.armed) stopPlay(); else startPlay(c.id); break;
       case "stop": stopRecord(); stopPlay(); break;
+      case "plan": if (S.pathfinder && window.__iceDodoPlanStart) window.__iceDodoPlanStart(); break;
+      case "plan-cancel": if (window.__iceDodoPlanCancel) window.__iceDodoPlanCancel(); break;
     }
   }
 
@@ -808,6 +813,7 @@
       toast(fs.frozen ? "Frame Step: frozen" : "Frame Step: running");
       return;
     }
+    if (S.pathfinder && e.code === S.pathKey && window.__iceDodoPlanStart) { e.preventDefault(); window.__iceDodoPlanStart(); return; }
     if (S.quickRestart && e.code === S.restartKey) { e.preventDefault(); if (!restartRun()) toast("Can't restart here"); return; }
     if (S.screenshot && e.code === S.shotKey) { e.preventDefault(); takeScreenshot(); return; }
     if (S.tpFinish && e.code === S.tpKey) { e.preventDefault(); teleportToFinish(); return; }
@@ -1244,6 +1250,22 @@
 
   window.__modmenu = { S: S, safe: safe, run: run, blocking: blocking, config: function () { return cfg; },
     macros: function () { return macros; }, rec: rec, pb: pb, god: god, outlined: outlined, cmd: onCommand };
+
+  function addMacro(m) {
+    var c = cleanMacro(m);
+    if (!c) return null;
+    macros.unshift(c);
+    if (macros.length > 40) macros.length = 40;
+    saveMacros(); beat(true);
+    return c;
+  }
+  // internals shared with scripts/pathfinder.js
+  window.__modmenuInternals = {
+    S: S, run: run, fs: fs, rec: rec, pb: pb, snapFields: snapFields, restoreFields: restoreFields, stateObjects: stateObjects,
+    snapMeshes: snapMeshes, teleport: teleport, gameWorld: gameWorld, rootProxy: rootProxy, curMap: curMap,
+    restartRun: restartRun, toast: toast, addMacro: addMacro, applyLive: applyLive, WIN_KEYS: WIN_KEYS,
+    startPlay: startPlay, beat: beat, hackFlag: function () { run.tainted = true; }
+  };
 
   // --------------------------------------------------------------- bootstrap
   function init() {

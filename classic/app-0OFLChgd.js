@@ -176027,6 +176027,7 @@ class FWorld {
   gotoEnding(didWin, message) {
     if (this.worldMode == FWorldModeEnum.Spectator) return;
     if (!window.alive) return;
+    if (window.__iceDodoSim === true) { if (!window.__iceDodoSimEnd) window.__iceDodoSimEnd = { win: !!didWin, msg: message }; return; } // mod menu: pathfinder simulation
     if (!didWin && typeof window.__iceDodoGod === "function" && window.__iceDodoGod(message, FDeathMessageEnum) === true) return; // mod menu: Godmode
     FPrintUtils.pink(">> FWorld gotoEnding");
     window.alive = false;

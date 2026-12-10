@@ -94,7 +94,12 @@
         settings: [
           { key: "recKey", label: "Record / stop key", type: "key", def: "KeyJ" },
           { key: "playKey", label: "Play / stop key", type: "key", def: "KeyK" }
-        ], custom: "macros" }
+        ], custom: "macros" },
+      { id: "pathfinder", name: "Pathfinder", desc: "Plans a route to the finish (moving platforms, cones, pads) and saves it as a macro.",
+        settings: [
+          { key: "genKey", label: "Generate / cancel key", type: "key", def: "KeyN" },
+          { key: "time", label: "Time budget (seconds)", type: "slider", min: 30, max: 1800, step: 10, def: 300, fmt: "num" }
+        ], custom: "pathfinder" }
     ]},
 
     { id: "progress", name: "Progress", modules: [

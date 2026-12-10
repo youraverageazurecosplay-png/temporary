@@ -51,6 +51,7 @@ An orange dot next to a module means it counts as a hack (see Auto Safe Mode).
 | Practice | Info HUD         | Speed, position, run time, grounded/airborne, saving state |
 | Practice | Keystrokes       | Shows the keys you're pressing |
 | Macros   | Macro Recorder   | **J** restarts the map and records your inputs until the run ends (or you press **J** again). **K** restarts and plays the latest macro for the map back. The settings panel lists macros with Play / Export / Delete / Import |
+| Macros   | Pathfinder       | **N** (or the Generate button in the settings) plans a route to the finish and saves it as a macro. See below |
 | Progress | Unlock Ultrahard | Opens the Ultrahard cup without the 75% requirement. **Not a hack**: finish the maps legitimately and they save normally |
 
 \* counts as a hack.
@@ -61,6 +62,23 @@ where L/R/U/D changed. Playback overwrites that object each frame and ignores yo
 Because the game is frame-based, playback follows the recorded path exactly (verified frame by frame). Recording
 alone is not a hack. **Playing a macro back is**, and taints the run. Macros are stored in the extension's local storage
 and can be exported to / imported from `.json` files.
+
+### Pathfinder
+Generates a macro that drives the map to the finish. It uses the game itself as the simulator: the live game is frozen
+and its own per-frame logic (objects, player, physics) is stepped without rendering, so moving platforms, cones, killers,
+jump pads and drift pads are handled by the real engine, not by a guess.
+1. It scans the scene and builds a grid of the walkable surfaces (moving platforms are sampled over time), then runs
+   Dijkstra from the finish with penalties around cones and killers to get a guide path.
+2. A pure-pursuit controller follows that path inside the simulator.
+3. When a simulated run dies it rewinds to an earlier snapshot and searches short input segments (lateral offsets,
+   hard turns, jumps), accepting a fix only if it also survives a slightly nudged start (the physics isn't bit-exact).
+4. The route is replayed from a fresh map until a pass needs no repairs; only then is it marked verified. The macro appears in the
+   Macro Recorder list as "Pathfinder · <map>"; play it with the play key (K), which counts as a hack like any playback.
+
+The slider sets a time budget. Planning is CPU-heavy (the game's physics runs ~3x per frame): expect seconds to minutes depending on the
+map and your machine. Press N again (or Cancel) to stop. Limits: it follows one route, doesn't use triggers/teleports on purpose,
+and tricks that need frame-perfect jumps may not be found ("Stuck at frame N"). Maps that use `Math.random` for gameplay can't be reproduced.
+Tested end to end on the Welcome Map (generated macro reached the finish in the real game).
 
 ### Speedhack
 Runs the game's logic several times (or skips it) per rendered frame, so timers and physics stay consistent.
@@ -98,9 +116,9 @@ It protects the three write endpoints above; if the game later adds new ones the
 * Everything is client-side; the mod makes no network requests of its own.
 
 ## Game patches
-Four small hooks in `classic/app-*.js`, each a no-op unless the mod defines the matching `window.__iceDodo*` function:
+Five small hooks in `classic/app-*.js`, each a no-op unless the mod defines the matching `window.__iceDodo*` function:
 `getGraduationTier` (Ultrahard), `gotoEnding` (Godmode), `FPlayerManager.onFrame` (Noclip) and `onRenderLoop`
-(Speedhack ticks + macro input).
+(Speedhack ticks + macro input). `gotoEnding` also records the result instead of ending the run while the Pathfinder simulates.
 
 ## Files
 * `mod/spec.js` - module registry shared by the menu and the game script

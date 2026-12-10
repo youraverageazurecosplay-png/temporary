@@ -118,6 +118,7 @@
             else box.appendChild(buildSlider(m, s, ref));
           });
           if (m.custom === "macros") box.appendChild(buildMacros());
+          if (m.custom === "pathfinder") box.appendChild(buildPathfinder());
           root.appendChild(box);
         }
         list.appendChild(root);
@@ -344,7 +345,32 @@
     macroUi = { state: state, ul: ul };
     return box;
   }
+  var pathUi = null;
+  function buildPathfinder() {
+    var box = h("div", "macros");
+    var state = h("div", "mstate");
+    var btns = h("div", "mbtns");
+    var bGo = h("button", "pill rec", "Generate path"), bStop = h("button", "pill", "Cancel");
+    bGo.addEventListener("click", function (e) { e.stopPropagation(); send("plan"); });
+    bStop.addEventListener("click", function (e) { e.stopPropagation(); send("plan-cancel"); });
+    btns.appendChild(bGo); btns.appendChild(bStop);
+    var bar = h("div"); bar.style.cssText = "height:5px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;margin-bottom:6px";
+    var fill = h("div"); fill.style.cssText = "height:100%;width:0;background:#30d158;transition:width .3s"; bar.appendChild(fill);
+    box.appendChild(btns); box.appendChild(bar); box.appendChild(state);
+    box.addEventListener("click", function (e) { e.stopPropagation(); });
+    pathUi = { state: state, fill: fill };
+    return box;
+  }
+  function renderPath() {
+    if (!pathUi) return;
+    var p = lastBeat && isLive() ? lastBeat.plan : null;
+    if (!p || p.state === "idle" && !p.msg) { pathUi.state.textContent = "Open a map, then Generate. The result appears under Macro Recorder; play it with the play key."; pathUi.fill.style.width = "0"; return; }
+    pathUi.state.innerHTML = (p.state === "running" ? "<b>Planning…</b> " : p.state === "done" ? "<b>Done.</b> " : p.state === "error" ? "<b>Failed:</b> " : "") + esc(p.msg || "");
+    pathUi.fill.style.width = (p.state === "done" ? 100 : p.pct || 0) + "%";
+    pathUi.fill.style.background = p.state === "error" ? "#ff453a" : "#30d158";
+  }
   function renderMacros() {
+    renderPath();
     if (!macroUi) return;
     var cur = isLive() ? String(lastBeat.map || "") : "";
     var ms = lastBeat && isLive() && lastBeat.macro ? lastBeat.macro.state : "idle";
