@@ -474,7 +474,8 @@
     };
     WIN_KEYS.forEach(function (k) { if (typeof window[k] === "number" || typeof window[k] === "boolean") cp.win[k] = window[k]; });
     cp.frame = typeof window.score === "number" ? window.score : 0;
-    cp.sid = rec.on ? rec.sid : 0;
+    cp.rch = rec.on ? rec.ch.filter(function (e) { return e[0] < cp.frame; }).map(function (e) { return [e[0], e[1]]; }) : null;   // the inputs that led here
+    cp.rmap = curMap();
     toast("Checkpoint saved");
   }
   function loadCheckpoint() {
@@ -520,14 +521,11 @@
         window.camera.fov = cp.cam.fov;
         if (window.light) window.light.position = window.camera.position;
       }
-      if (rec.on) {            // keep a recording consistent with the rewind
-        if (cp.sid === rec.sid) {
-          var f = cp.frame;
-          while (rec.ch.length && rec.ch[rec.ch.length - 1][0] >= f) rec.ch.pop();
-          rec.last = rec.ch.length ? rec.ch[rec.ch.length - 1][1] : -1;
-          rec.len = f;
-        } else { rec.on = rec.armed = false; toast("Checkpoint is from before this recording, recording cancelled"); }
-      }
+      if ((rec.on || rec.armed) && cp.rch && cp.rmap === curMap()) {   // rewind the recording to this checkpoint (works across deaths/restarts)
+        rec.ch = cp.rch.map(function (e) { return [e[0], e[1]]; });
+        rec.last = rec.ch.length ? rec.ch[rec.ch.length - 1][1] : -1;
+        rec.len = cp.frame; rec.map = cp.rmap; rec.armed = false; rec.on = true;
+      } else if (rec.on || rec.armed) toast("This checkpoint was saved while not recording, so the macro may not replay exactly");
       applied = {};            // our modifiers may have been overwritten by restored globals
       applyLive(true);
       run.tainted = true;
